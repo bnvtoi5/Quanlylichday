@@ -72,7 +72,18 @@ export default function TeacherScheduleGridModal({
     [data.calendar]
   );
 
-  // Build lookup: cellKey ("w-S2") -> array of entries
+  const dayOffMap = useMemo(() => {
+    const m = new Map();
+    for (const d of data.calendar?.dayOffs || []) {
+      const sessList = d.session === 'SC' ? ['S', 'C'] : [d.session];
+      for (const s of sessList) {
+        m.set(`${d.week}-${s}${d.day}`, d.label || 'Nghỉ lễ');
+      }
+    }
+    return m;
+  }, [data.calendar]);
+
+  // Build lookup: cellKey ("w-S2") -> array of entries (excluding holiday day-offs from taught hours!)
   const { cellMap, weekHours, totalSessions, conflictCells, activeCourses } = useMemo(() => {
     const courses = (data.assignments || []).filter((a) => {
       if (!a.activeInProgress || a.status === 'transfer') return false;
@@ -115,6 +126,7 @@ export default function TeacherScheduleGridModal({
           if (wkObj?.holiday) continue;
           for (const sl of atomicSlots) {
             const key = `${w}-${sl}`;
+            const isDayOff = dayOffMap.has(key);
             if (!map.has(key)) map.set(key, []);
             const arr = map.get(key);
             const dupSibling = arr.find(
@@ -130,10 +142,14 @@ export default function TeacherScheduleGridModal({
                 effectiveRoom,
                 isRoomOverride,
                 isPaired,
+                isDayOff,
                 colorClass: colorMap.get(`${a.className}||${a.group}||${a.subject}`) || CARD_PALETTES[0],
               });
-              wHours[w] = (wHours[w] || 0) + 4;
-              sessCount++;
+              // Do NOT count fixed holiday day-offs as taught sessions/hours!
+              if (!isDayOff) {
+                wHours[w] = (wHours[w] || 0) + 4;
+                sessCount++;
+              }
             }
           }
         }
@@ -141,8 +157,8 @@ export default function TeacherScheduleGridModal({
     }
 
     let cCells = 0;
-    for (const arr of map.values()) {
-      if (arr.length > 1) cCells++;
+    for (const [k, arr] of map.entries()) {
+      if (!dayOffMap.has(k) && arr.length > 1) cCells++;
     }
 
     return {
@@ -152,18 +168,7 @@ export default function TeacherScheduleGridModal({
       conflictCells: cCells,
       activeCourses: courses,
     };
-  }, [data.assignments, teacherId, includeRealTeacher, weeks]);
-
-  const dayOffMap = useMemo(() => {
-    const m = new Map();
-    for (const d of data.calendar?.dayOffs || []) {
-      const sessList = d.session === 'SC' ? ['S', 'C'] : [d.session];
-      for (const s of sessList) {
-        m.set(`${d.week}-${s}${d.day}`, d.label || 'Nghỉ lễ');
-      }
-    }
-    return m;
-  }, [data.calendar]);
+  }, [data.assignments, teacherId, includeRealTeacher, weeks, dayOffMap]);
 
   const peakWeekHours = useMemo(() => {
     const vals = Object.values(weekHours);
@@ -349,7 +354,7 @@ export default function TeacherScheduleGridModal({
         </div>
 
         {/* Grid Body */}
-        <div className={`flex-1 p-2.5 bg-white ${fitMode ? 'overflow-y-auto overflow-x-hidden' : 'overflow-auto'}`}>
+        <div className={`flex-1 px-2.5 py-3 bg-white ${fitMode ? 'overflow-y-auto overflow-x-hidden' : 'overflow-auto'}`}>
           {rowDefs.length === 0 ? (
             <div className="py-16 text-center text-slate-400 text-sm">
               Giáo viên này chưa có buổi dạy nào được xếp lịch trong học kỳ.
@@ -476,29 +481,37 @@ export default function TeacherScheduleGridModal({
                           );
                         }
 
+                        if (run.dayOffLabel) {
+                          const affectedNames = run.entries
+                            .map((x) => `${x.assignment.className} (${x.assignment.subject})`)
+                            .join(', ');
+                          return (
+                            <td
+                              key={key}
+                              colSpan={run.span}
+                              className="border border-slate-200 bg-amber-50/90 align-middle p-0.5 text-center"
+                              title={`NGHỈ LỄ (KHÔNG DẠY): ${run.dayOffLabel}${affectedNames ? `\nBuổi nghỉ của: ${affectedNames} (đã tính bù vào lịch)` : ''}`}
+                            >
+                              <div className="px-1 py-0.5 rounded bg-amber-200 text-amber-950 text-[8.5px] font-extrabold leading-tight">
+                                {fitMode ? 'Nghỉ lễ' : `Nghỉ: ${run.dayOffLabel}`}
+                              </div>
+                              {run.entries.length > 0 && (
+                                <div className="mt-0.5 text-[8px] text-amber-800/75 line-through truncate">
+                                  {run.entries[0].assignment.className}
+                                </div>
+                              )}
+                            </td>
+                          );
+                        }
+
                         return (
                           <td
                             key={key}
                             colSpan={run.span}
                             className={`border border-slate-200 align-middle ${
                               fitMode ? 'p-0.5' : 'p-1 align-top'
-                            } ${
-                              isConflict
-                                ? 'bg-rose-50'
-                                : run.dayOffLabel
-                                ? 'bg-amber-50/75'
-                                : ''
-                            }`}
+                            } ${isConflict ? 'bg-rose-50' : ''}`}
                           >
-                            {run.dayOffLabel && (
-                              <div
-                                className="mb-0.5 px-1 py-0.5 rounded bg-amber-200/90 text-amber-950 text-[8.5px] font-bold text-center truncate"
-                                title={`Nghỉ lễ: ${run.dayOffLabel}`}
-                              >
-                                {fitMode ? 'Lễ' : `Lễ: ${run.dayOffLabel}`}
-                              </div>
-                            )}
-
                             <div className="space-y-1">
                               {run.entries.map((item, eIdx) => {
                                 const weekBadge =
