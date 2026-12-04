@@ -182,6 +182,21 @@ export function GanttTimelineRowCells({
           const handoffNote = seg.handoffWeek
             ? `\nChuyển giao đồng giảng trong Tuần ${seg.handoffWeek} (nối sát, không dư buổi)`
             : '';
+          const segRoomNote = seg.room ? `\nPhòng riêng chặng này: ${seg.room}` : '';
+          const segSlotNote = seg.slot ? ` · Buổi: ${seg.slot}` : '';
+
+          // If multiple segments share the exact same week range (e.g. W12 S4 P3.5 + W12 S6 P3.7), stack cleanly
+          const sameSpanSiblings = (segments || []).filter(
+            (s2) => !s2.isTransfer && Number(s2.startWeek) === startW && Number(s2.endWeek) === endW
+          );
+          const stackCount = sameSpanSiblings.length;
+          const stackPos = stackCount > 1 ? sameSpanSiblings.indexOf(seg) : 0;
+          const stackPosClass =
+            stackCount > 1
+              ? stackPos === 0
+                ? 'top-0 bottom-1/2'
+                : 'top-1/2 bottom-0'
+              : 'top-0.5 bottom-0.5';
 
           return (
             <button
@@ -190,16 +205,19 @@ export function GanttTimelineRowCells({
               onClick={onClickBar}
               title={
                 showMergeBadge
-                  ? `Tuần ${seg.startWeek} → Tuần ${seg.endWeek}: ${seg.label}\n${remainderInfo.tooltip}`
-                  : `Tuần ${seg.startWeek} → Tuần ${seg.endWeek}: ${seg.label}${handoffNote}`
+                  ? `Tuần ${seg.startWeek} → Tuần ${seg.endWeek}: ${seg.label}${segSlotNote}${segRoomNote}\n${remainderInfo.tooltip}`
+                  : `Tuần ${seg.startWeek} → Tuần ${seg.endWeek}: ${seg.label}${segSlotNote}${segRoomNote}${handoffNote}`
               }
               style={{
                 left: `calc(${leftPct}% + 1px)`,
                 width: `calc(${spanPct}% - 2px)`,
               }}
-              className={`absolute top-0.5 bottom-0.5 rounded-[3px] border-b-2 border px-1 flex items-center justify-between gap-0.5 text-[9.5px] font-bold leading-none transition-all hover:brightness-95 hover:shadow-sm cursor-pointer overflow-hidden whitespace-nowrap ${barStyle}`}
+              className={`absolute ${stackPosClass} rounded-[3px] border-b-2 border px-1 flex items-center justify-between gap-0.5 text-[9.5px] font-bold leading-none transition-all hover:brightness-95 hover:shadow-sm cursor-pointer overflow-hidden whitespace-nowrap ${barStyle}`}
             >
-              <span className="truncate">{seg.label}</span>
+              <span className="truncate">
+                {seg.label}
+                {seg.room ? ` [${seg.room}]` : ''}
+              </span>
               <span className="shrink-0 flex items-center gap-0.5">
                 {showMergeBadge && (
                   <span className="no-print text-[8.5px] font-extrabold px-1 py-0.5 rounded bg-emerald-600 text-white leading-none">

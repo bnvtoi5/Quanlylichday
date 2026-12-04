@@ -103,6 +103,13 @@ export default function AssignmentModal({
             label: buildSegmentLabel(s.weeks, nextHpw),
           };
         }
+        if (key === 'room') {
+          const trimmed = String(rawVal || '').trim();
+          const next = { ...s };
+          if (trimmed) next.room = trimmed;
+          else delete next.room;
+          return next;
+        }
         const next = { ...s, [key]: key === 'label' ? rawVal : Number(rawVal) || 0 };
         if (key === 'startWeek' || key === 'weeks') {
           const sw = Math.max(1, Number(next.startWeek) || 1);
@@ -523,14 +530,33 @@ export default function AssignmentModal({
                   />
                 </div>
                 <div className="col-span-2">
-                  <label className="block text-[10px] font-semibold text-slate-500 mb-0.5">Từ tuần</label>
+                  <label
+                    className="block text-[10px] font-semibold text-amber-700 mb-0.5 truncate"
+                    title="Đổi phòng riêng cho chặng này (để trống = dùng phòng chính ở trên)"
+                  >
+                    Phòng (tùy chọn)
+                  </label>
+                  <input
+                    list="room-catalog-options"
+                    value={seg.room || ''}
+                    onChange={(e) => updateSegment(idx, 'room', e.target.value)}
+                    placeholder={form.room ? `=${form.room}` : 'Theo chính'}
+                    className={`w-full px-1.5 py-1.5 border rounded font-mono text-center ${
+                      seg.room
+                        ? 'border-amber-300 bg-amber-50/60 text-amber-900 font-semibold'
+                        : 'border-slate-200 text-slate-600'
+                    }`}
+                  />
+                </div>
+                <div className="col-span-1">
+                  <label className="block text-[10px] font-semibold text-slate-500 mb-0.5">Từ T</label>
                   <input
                     type="number"
                     min="1"
                     max={data.calendar.totalWeeks || 35}
                     value={seg.startWeek}
                     onChange={(e) => updateSegment(idx, 'startWeek', e.target.value)}
-                    className="w-full px-1.5 py-1.5 border border-slate-200 rounded font-mono text-center"
+                    className="w-full px-1 py-1.5 border border-slate-200 rounded font-mono text-center"
                   />
                 </div>
                 <div className="col-span-1">
@@ -543,14 +569,14 @@ export default function AssignmentModal({
                     className="w-full px-1 py-1.5 border border-slate-200 rounded font-mono text-center"
                   />
                 </div>
-                <div className="col-span-2">
-                  <label className="block text-[10px] font-semibold text-slate-500 mb-0.5">Đến tuần</label>
+                <div className="col-span-1">
+                  <label className="block text-[10px] font-semibold text-slate-500 mb-0.5">Đến T</label>
                   <input
                     type="number"
                     min="1"
                     value={seg.endWeek}
                     onChange={(e) => updateSegment(idx, 'endWeek', e.target.value)}
-                    className="w-full px-1.5 py-1.5 border border-slate-200 rounded font-mono text-center"
+                    className="w-full px-1 py-1.5 border border-slate-200 rounded font-mono text-center"
                   />
                 </div>
                 <div className="col-span-1">

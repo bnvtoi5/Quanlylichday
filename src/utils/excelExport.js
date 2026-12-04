@@ -193,12 +193,22 @@ function paintTimelineRow(ws, rowIdx, segments, weeks, tlStartCol, assignment = 
         right: c === endCol ? { style: 'thin', color: { argb: 'FF334155' } } : undefined,
       };
     }
-    ws.getCell(rowIdx, startCol).value = seg.label;
+    const segRoomTag =
+      seg.room && assignment?.room && seg.room.trim().toLowerCase() !== assignment.room.trim().toLowerCase()
+        ? ` [P.${seg.room.trim()}]`
+        : '';
+    const segText = `${seg.label || ''}${segRoomTag}`;
+    const existingStartVal = ws.getCell(rowIdx, startCol).value;
+    ws.getCell(rowIdx, startCol).value =
+      existingStartVal && existingStartVal !== '▶' ? `${existingStartVal} + ${segText}` : segText;
     ws.getCell(rowIdx, startCol).alignment = { horizontal: 'left', vertical: 'middle' };
     if (endCol > startCol) {
-      ws.getCell(rowIdx, endCol).value = '▶';
-      ws.getCell(rowIdx, endCol).alignment = { horizontal: 'right', vertical: 'middle' };
-      ws.getCell(rowIdx, endCol).font = { name: FONT_NAME, size: 8, bold: true, color: { argb: barBorderArgb } };
+      const existingEndVal = ws.getCell(rowIdx, endCol).value;
+      if (!existingEndVal) {
+        ws.getCell(rowIdx, endCol).value = '▶';
+        ws.getCell(rowIdx, endCol).alignment = { horizontal: 'right', vertical: 'middle' };
+        ws.getCell(rowIdx, endCol).font = { name: FONT_NAME, size: 8, bold: true, color: { argb: barBorderArgb } };
+      }
     }
   }
 }

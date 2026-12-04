@@ -1,6 +1,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import {
   Briefcase,
+  CalendarDays,
   Download,
   Edit3,
   FilePlus2,
@@ -27,6 +28,7 @@ import {
 import SubjectProgressCell from './SubjectProgressCell';
 import OfficialSignatures from './OfficialSignatures';
 import { SheetZoomControls, useSheetZoom } from './SheetZoomBar';
+import TeacherScheduleGridModal from './TeacherScheduleGridModal';
 
 export default function TeacherPlanView({
   data,
@@ -49,6 +51,7 @@ export default function TeacherPlanView({
   onExportBatch,
 }) {
   const [search, setSearch] = useState('');
+  const [scheduleGridTeacherId, setScheduleGridTeacherId] = useState(null);
   const containerRef = useRef(null);
   const tableRef = useRef(null);
 
@@ -485,6 +488,13 @@ export default function TeacherPlanView({
                                     >
                                       Sửa GV
                                     </button>
+                                    <button
+                                      onClick={() => setScheduleGridTeacherId(blk.teacher.id)}
+                                      className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-semibold inline-flex items-center gap-0.5 cursor-pointer"
+                                      title="Xem lịch chi tiết theo Thứ × Buổi × Tuần (giống bảng Phòng Đào Tạo)"
+                                    >
+                                      <CalendarDays className="w-2.5 h-2.5" /> Lịch
+                                    </button>
                                   </div>
                                 </td>
                               </>
@@ -630,6 +640,13 @@ export default function TeacherPlanView({
                                     >
                                       Sửa GV
                                     </button>
+                                    <button
+                                      onClick={() => setScheduleGridTeacherId(blk.teacher.id)}
+                                      className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-semibold inline-flex items-center gap-0.5 cursor-pointer"
+                                      title="Xem lịch chi tiết theo Thứ × Buổi × Tuần (giống bảng Phòng Đào Tạo)"
+                                    >
+                                      <CalendarDays className="w-2.5 h-2.5" /> Lịch
+                                    </button>
                                   </div>
                                 </td>
                               </>
@@ -774,6 +791,15 @@ export default function TeacherPlanView({
           <OfficialSignatures meta={data.meta} dateText={activeBatch.submittedDate} />
         )}
       </div>
+
+      {scheduleGridTeacherId && (
+        <TeacherScheduleGridModal
+          data={data}
+          initialTeacherId={scheduleGridTeacherId}
+          onClose={() => setScheduleGridTeacherId(null)}
+          onEditAssignment={onEditAssignment}
+        />
+      )}
     </div>
   );
 }

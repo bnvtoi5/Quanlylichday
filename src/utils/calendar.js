@@ -163,7 +163,7 @@ export function isHolidayWeek(weekNum, calendar) {
 /**
  * Expand (startWeek, weeksCount, hpw, slot) into 1 or more segments automatically skipping holiday weeks!
  */
-export function expandSegmentAvoidingHolidays(startWeek, weeksCount, hpw, calendar, slot = '') {
+export function expandSegmentAvoidingHolidays(startWeek, weeksCount, hpw, calendar, slot = '', room = '') {
   let w = Math.max(1, Number(startWeek) || 1);
   let remaining = Math.max(1, Number(weeksCount) || 1);
   const teachingWeeks = [];
@@ -198,6 +198,7 @@ export function expandSegmentAvoidingHolidays(startWeek, weeksCount, hpw, calend
     hoursPerWeek: hpw,
     label: buildSegmentLabel(g.weeks, hpw),
     ...(slot ? { slot } : {}),
+    ...(room ? { room } : {}),
   }));
 }
 
@@ -369,7 +370,7 @@ export function smartAutoSplitSegments(totalHours, segments, scheduleSlot, calen
     const slot0 = s0.slot || slotParts[0] || '';
     const hpw = getHoursFromSlot(slot0) || Number(s0.hoursPerWeek) || 8;
     const wks = smartWeekCount(totalHours, hpw);
-    return expandSegmentAvoidingHolidays(s0.startWeek || 1, wks, hpw, calendar, slot0);
+    return expandSegmentAvoidingHolidays(s0.startWeek || 1, wks, hpw, calendar, slot0, s0.room || '');
   }
 
   // Multi-segment (2+ chặng): preserve fixed earlier segments, auto-calculate the last segment from remaining hours!
@@ -383,7 +384,7 @@ export function smartAutoSplitSegments(totalHours, segments, scheduleSlot, calen
     const hpw = Number(seg.hoursPerWeek) || getHoursFromSlot(segSlot) || 4;
     const wks = Math.max(1, Number(seg.weeks) || 1);
     const sw = i === 0 ? Math.max(1, Number(seg.startWeek) || 1) : Math.max(nextStart, Number(seg.startWeek) || nextStart);
-    const expanded = expandSegmentAvoidingHolidays(sw, wks, hpw, calendar, segSlot);
+    const expanded = expandSegmentAvoidingHolidays(sw, wks, hpw, calendar, segSlot, seg.room || '');
     result.push(...expanded);
     usedHours += wks * hpw;
     const lastExp = expanded[expanded.length - 1];
@@ -397,14 +398,25 @@ export function smartAutoSplitSegments(totalHours, segments, scheduleSlot, calen
   const lastHpw = Number(lastSeg.hoursPerWeek) || getHoursFromSlot(lastSlot) || 8;
   const remainingHours = Math.max(0, totalHours - usedHours);
   const lastWks = remainingHours > 0 ? smartWeekCount(remainingHours, lastHpw) : 1;
-  const expandedLast = expandSegmentAvoidingHolidays(nextStart, lastWks, lastHpw, calendar, lastSlot);
+  const expandedLast = expandSegmentAvoidingHolidays(nextStart, lastWks, lastHpw, calendar, lastSlot, lastSeg.room || '');
   result.push(...expandedLast);
 
   return result;
 }
 
 /**
- * Detect Room & Teacher schedule conflicts among active assignments — accurate per segment & per-segment slot!
+ * Resolve the effective room for a specific segment (segment.room override -> assignment.room fallback)
+ */
+export function getRoomForSegment(assignment, segIndex = 0) {
+  const seg = (assignment?.segments || [])[segIndex];
+  if (seg && typeof seg.room === 'string' && seg.room.trim()) {
+    return seg.room.trim();
+  }
+  return (assignment?.room || '').trim();
+}
+
+/**
+ * Detect Room & Teacher schedule conflicts among active assignments — accurate per segment, per-segment slot, AND per-segment room!
  */
 export function detectConflicts(assignments, teachers) {
   const active = assignments.filter((a) => a.activeInProgress && a.status !== 'transfer');
@@ -431,41 +443,53 @@ export function detectConflicts(assignments, teachers) {
       if (segsB.length === 0) continue;
 
       const overlapEntries = [];
+      const roomOverlapsByKey = new Map();
+
       segsA.forEach((sa, idxA) => {
         const slotsA = parseScheduleSlots(getSlotForSegment(a, idxA));
         if (slotsA.size === 0) return;
+        const roomA = getRoomForSegment(a, idxA);
         segsB.forEach((sb, idxB) => {
           const start = Math.max(sa.startWeek, sb.startWeek);
           const end = Math.min(sa.endWeek, sb.endWeek);
           if (start > end) return;
           const slotsB = parseScheduleSlots(getSlotForSegment(b, idxB));
           const common = [...slotsA].filter((s) => slotsB.has(s));
-          if (common.length > 0) {
-            overlapEntries.push({ start, end, slots: common });
+          if (common.length === 0) return;
+
+          overlapEntries.push({ start, end, slots: common });
+
+          const roomB = getRoomForSegment(b, idxB);
+          if (
+            roomA &&
+            roomB &&
+            roomA.toUpperCase() !== 'VH' &&
+            roomA.toLowerCase() === roomB.toLowerCase()
+          ) {
+            const rKey = roomA.toLowerCase();
+            if (!roomOverlapsByKey.has(rKey)) {
+              roomOverlapsByKey.set(rKey, { roomDisplay: roomA, entries: [] });
+            }
+            roomOverlapsByKey.get(rKey).entries.push({ start, end, slots: common });
           }
         });
       });
 
       if (overlapEntries.length === 0) continue;
 
-      const weekRangeStr = overlapEntries
-        .map((w) => (w.start === w.end ? `T${w.start}` : `T${w.start}-T${w.end}`))
-        .join(', ');
-      const allCommonSlots = [...new Set(overlapEntries.flatMap((e) => e.slots))];
+      const formatWeeks = (entries) =>
+        entries
+          .map((w) => (w.start === w.end ? `T${w.start}` : `T${w.start}-T${w.end}`))
+          .join(', ');
 
-      // 1. Room conflict
-      if (
-        a.room &&
-        b.room &&
-        a.room !== 'VH' &&
-        a.room.trim().toLowerCase() === b.room.trim().toLowerCase()
-      ) {
+      // 1. Room conflict (per-segment room aware!)
+      for (const [rKey, info] of roomOverlapsByKey.entries()) {
         conflicts.push({
-          id: `room-${a.id}-${b.id}`,
+          id: `room-${a.id}-${b.id}-${rKey}`,
           kind: 'room',
-          resource: `Phòng ${a.room}`,
-          slots: allCommonSlots,
-          weeks: weekRangeStr,
+          resource: `Phòng ${info.roomDisplay}`,
+          slots: [...new Set(info.entries.flatMap((e) => e.slots))],
+          weeks: formatWeeks(info.entries),
           a,
           b,
           teacherA: teacherMap[a.teacherId]?.name || a.teacherId,
@@ -484,8 +508,8 @@ export function detectConflicts(assignments, teachers) {
           id: `teacher-${a.id}-${b.id}`,
           kind: 'teacher',
           resource: teacherMap[a.teacherId]?.name || a.teacherId,
-          slots: allCommonSlots,
-          weeks: weekRangeStr,
+          slots: [...new Set(overlapEntries.flatMap((e) => e.slots))],
+          weeks: formatWeeks(overlapEntries),
           a,
           b,
           teacherA: teacherMap[a.teacherId]?.name || a.teacherId,
@@ -936,9 +960,17 @@ export function autoAssignRooms(assignments, rooms, { mode = 'empty_only' } = {}
 
   for (const a of active) {
     const curRoom = (a.room || '').trim();
-    if (mode === 'empty_only' && curRoom && curRoom.toUpperCase() !== 'VH') {
+    const segRooms = (a.segments || [])
+      .map((s) => (s.room || '').trim())
+      .filter((r) => r && r.toUpperCase() !== 'VH');
+    if (mode === 'empty_only' && ((curRoom && curRoom.toUpperCase() !== 'VH') || segRooms.length > 0)) {
       lockedIds.add(a.id);
-      recordBooking(curRoom, a);
+      const distinctRooms = [...new Set([curRoom, ...segRooms].filter((r) => r && r.toUpperCase() !== 'VH'))];
+      for (const rn of distinctRooms) {
+        // Record only the segments that actually occupy this room
+        const roomSegs = (a.segments || []).filter((s, idx) => getRoomForSegment(a, idx).toLowerCase() === rn.toLowerCase());
+        recordBooking(rn, { ...a, segments: roomSegs.length ? roomSegs : a.segments });
+      }
     } else {
       toAssign.push(a);
     }
