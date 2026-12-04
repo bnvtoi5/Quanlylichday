@@ -8,7 +8,9 @@ import {
   getHoursFromSlot,
   getRemainderInfo,
   getRequiredRoomType,
+  getRoomForSegment,
   getSlotForSegment,
+  parseScheduleSlots,
   smartAutoSplitSegments,
 } from '../utils/calendar';
 
@@ -182,6 +184,99 @@ export default function AssignmentModal({
 
   const catalogRooms = useMemo(() => getDefaultRoomsFromData(data), [data]);
   const inferredRoomType = getRequiredRoomType(form);
+
+  // Pre-compute active bookings of all OTHER assignments (excluding self & co-teaching siblings)
+  const otherActiveBookings = useMemo(() => {
+    const selfSubj = (form.subject || '').trim().toLowerCase();
+    const list = [];
+    for (const a of data.assignments || []) {
+      if (!a.activeInProgress || a.status === 'transfer') continue;
+      if (a.id === form.id) continue;
+      if (
+        a.className === form.className &&
+        Number(a.group) === Number(form.group) &&
+        (a.subject || '').trim().toLowerCase() === selfSubj
+      ) {
+        continue;
+      }
+      const segs = (a.segments || []).filter((s) => !s.isTransfer);
+      segs.forEach((seg, idx) => {
+        const rm = getRoomForSegment(a, idx);
+        if (!rm || rm.toUpperCase() === 'VH') return;
+        const slots = parseScheduleSlots(getSlotForSegment(a, idx));
+        if (slots.size === 0) return;
+        list.push({
+          roomLower: rm.toLowerCase(),
+          startWeek: Number(seg.startWeek) || 1,
+          endWeek: Number(seg.endWeek) || 1,
+          slots,
+          className: a.className,
+          group: a.group,
+          subject: a.subject,
+        });
+      });
+    }
+    return list;
+  }, [data.assignments, form.id, form.className, form.group, form.subject]);
+
+  // Evaluate every catalog room's availability against a given array of { startWeek, endWeek, slot } segments
+  const evaluateRoomsForSegments = (targetSegs) => {
+    const parsedTargets = (targetSegs || [])
+      .filter((s) => !s.isTransfer)
+      .map((s) => ({
+        startWeek: Number(s.startWeek) || 1,
+        endWeek: Number(s.endWeek) || Number(s.startWeek) || 1,
+        slots: parseScheduleSlots(s.slot || form.scheduleSlot || ''),
+      }))
+      .filter((t) => t.slots.size > 0);
+
+    const hasSchedule = parsedTargets.length > 0;
+
+    return catalogRooms.map((r) => {
+      const rLower = (r.name || '').trim().toLowerCase();
+      const matchesType = r.type === inferredRoomType || r.type === 'BOTH';
+      if (!hasSchedule) {
+        return { ...r, isFree: true, matchesType, conflictSummary: '' };
+      }
+
+      const hits = [];
+      for (const b of otherActiveBookings) {
+        if (b.roomLower !== rLower) continue;
+        for (const t of parsedTargets) {
+          const sw = Math.max(t.startWeek, b.startWeek);
+          const ew = Math.min(t.endWeek, b.endWeek);
+          if (sw > ew) continue;
+          let overlapSlot = null;
+          for (const sl of t.slots) {
+            if (b.slots.has(sl)) {
+              overlapSlot = sl;
+              break;
+            }
+          }
+          if (overlapSlot) {
+            const wStr = sw === ew ? `T${sw}` : `T${sw}-${ew}`;
+            hits.push(`${b.className} ${wStr}`);
+            break;
+          }
+        }
+      }
+
+      const uniqueHits = [...new Set(hits)];
+      return {
+        ...r,
+        isFree: uniqueHits.length === 0,
+        matchesType,
+        conflictSummary: uniqueHits.slice(0, 2).join(', ') + (uniqueHits.length > 2 ? '…' : ''),
+      };
+    });
+  };
+
+  // Main room availability checks all segments that inherit the main room (or all segments if none inherit)
+  const mainRoomOptions = useMemo(() => {
+    const inheriting = (form.segments || []).filter((s) => !s.isTransfer && !(s.room && s.room.trim()));
+    return evaluateRoomsForSegments(inheriting.length > 0 ? inheriting : form.segments);
+  }, [catalogRooms, otherActiveBookings, form.segments, form.scheduleSlot, inferredRoomType]);
+
   const totalHrs = (Number(form.theoryHours) || 0) + (Number(form.practiceHours) || 0);
   const plannedHrs = (form.segments || []).reduce(
     (s, seg) => s + (Number(seg.weeks) || 0) * (Number(seg.hoursPerWeek) || 0),
@@ -398,20 +493,54 @@ export default function AssignmentModal({
                   {inferredRoomType}
                 </button>
               </label>
-              <input
-                list="room-catalog-options"
-                value={form.room}
+              <select
+                value={form.room || ''}
                 onChange={(e) => updateField('room', e.target.value)}
-                placeholder="Trống = tự xếp"
-                className="w-full px-2 py-2 border border-slate-200 rounded-lg font-mono"
-              />
-              <datalist id="room-catalog-options">
-                {catalogRooms.map((r) => (
-                  <option key={r.id || r.name} value={r.name}>
-                    {r.name} ({r.type}{r.capacity ? ` · ${r.capacity} chỗ` : ''})
-                  </option>
-                ))}
-              </datalist>
+                className="w-full px-2 py-2 border border-slate-200 rounded-lg font-mono bg-white text-xs cursor-pointer"
+                title="Chọn phòng học — hệ thống tự kiểm tra phòng đang trống theo đúng tuần & buổi của môn"
+              >
+                <option value="">— Chưa xếp —</option>
+                {form.room &&
+                  !mainRoomOptions.some(
+                    (r) => r.name.toLowerCase() === String(form.room).trim().toLowerCase()
+                  ) && <option value={form.room}>{form.room} (hiện tại)</option>}
+
+                {mainRoomOptions.some((r) => r.isFree && r.matchesType) && (
+                  <optgroup label={`✓ Đang trống (phòng ${inferredRoomType})`}>
+                    {mainRoomOptions
+                      .filter((r) => r.isFree && r.matchesType)
+                      .map((r) => (
+                        <option key={r.id || r.name} value={r.name}>
+                          {r.name} ({r.type} · đang trống)
+                        </option>
+                      ))}
+                  </optgroup>
+                )}
+
+                {mainRoomOptions.some((r) => r.isFree && !r.matchesType) && (
+                  <optgroup label="Đang trống (khác loại TH/LT)">
+                    {mainRoomOptions
+                      .filter((r) => r.isFree && !r.matchesType)
+                      .map((r) => (
+                        <option key={r.id || r.name} value={r.name}>
+                          {r.name} ({r.type} · đang trống)
+                        </option>
+                      ))}
+                  </optgroup>
+                )}
+
+                {mainRoomOptions.some((r) => !r.isFree) && (
+                  <optgroup label="⛔ Đang bận khung giờ này">
+                    {mainRoomOptions
+                      .filter((r) => !r.isFree)
+                      .map((r) => (
+                        <option key={r.id || r.name} value={r.name}>
+                          {r.name} ({r.type} · bận: {r.conflictSummary})
+                        </option>
+                      ))}
+                  </optgroup>
+                )}
+              </select>
             </div>
             <div>
               <label className="block font-semibold text-slate-700 mb-1">Nhóm</label>
@@ -513,7 +642,14 @@ export default function AssignmentModal({
               </div>
             </div>
 
-            {form.segments.map((seg, idx) => (
+            {form.segments.map((seg, idx) => {
+              const segRoomOptions = evaluateRoomsForSegments([seg]);
+              const mainRmStatus = form.room
+                ? segRoomOptions.find(
+                    (r) => r.name.toLowerCase() === String(form.room).trim().toLowerCase()
+                  )
+                : null;
+              return (
               <div
                 key={idx}
                 className="grid grid-cols-12 gap-1.5 items-end bg-white p-2.5 rounded-lg border border-slate-200"
@@ -532,21 +668,62 @@ export default function AssignmentModal({
                 <div className="col-span-2">
                   <label
                     className="block text-[10px] font-semibold text-amber-700 mb-0.5 truncate"
-                    title="Đổi phòng riêng cho chặng này (để trống = dùng phòng chính ở trên)"
+                    title="Đổi phòng riêng cho chặng này (tự kiểm tra phòng đang trống theo đúng tuần & buổi của chặng)"
                   >
-                    Phòng (tùy chọn)
+                    Phòng chặng
                   </label>
-                  <input
-                    list="room-catalog-options"
+                  <select
                     value={seg.room || ''}
                     onChange={(e) => updateSegment(idx, 'room', e.target.value)}
-                    placeholder={form.room ? `=${form.room}` : 'Theo chính'}
-                    className={`w-full px-1.5 py-1.5 border rounded font-mono text-center ${
+                    className={`w-full px-1 py-1.5 border rounded font-mono text-[11px] cursor-pointer ${
                       seg.room
                         ? 'border-amber-300 bg-amber-50/60 text-amber-900 font-semibold'
-                        : 'border-slate-200 text-slate-600'
+                        : 'border-slate-200 bg-white text-slate-600'
                     }`}
-                  />
+                  >
+                    <option value="">
+                      {form.room
+                        ? `=${form.room}${mainRmStatus ? (mainRmStatus.isFree ? ' (trống)' : ' (bận!)') : ''}`
+                        : 'Theo chính'}
+                    </option>
+                    {seg.room &&
+                      !segRoomOptions.some(
+                        (r) => r.name.toLowerCase() === String(seg.room).trim().toLowerCase()
+                      ) && <option value={seg.room}>{seg.room}</option>}
+                    {segRoomOptions.some((r) => r.isFree && r.matchesType) && (
+                      <optgroup label={`✓ Đang trống (${inferredRoomType})`}>
+                        {segRoomOptions
+                          .filter((r) => r.isFree && r.matchesType)
+                          .map((r) => (
+                            <option key={r.id || r.name} value={r.name}>
+                              {r.name} ({r.type} · đang trống)
+                            </option>
+                          ))}
+                      </optgroup>
+                    )}
+                    {segRoomOptions.some((r) => r.isFree && !r.matchesType) && (
+                      <optgroup label="Đang trống (khác loại)">
+                        {segRoomOptions
+                          .filter((r) => r.isFree && !r.matchesType)
+                          .map((r) => (
+                            <option key={r.id || r.name} value={r.name}>
+                              {r.name} ({r.type} · đang trống)
+                            </option>
+                          ))}
+                      </optgroup>
+                    )}
+                    {segRoomOptions.some((r) => !r.isFree) && (
+                      <optgroup label="⛔ Đang bận chặng này">
+                        {segRoomOptions
+                          .filter((r) => !r.isFree)
+                          .map((r) => (
+                            <option key={r.id || r.name} value={r.name}>
+                              {r.name} (bận: {r.conflictSummary})
+                            </option>
+                          ))}
+                      </optgroup>
+                    )}
+                  </select>
                 </div>
                 <div className="col-span-1">
                   <label className="block text-[10px] font-semibold text-slate-500 mb-0.5">Từ T</label>
@@ -609,7 +786,8 @@ export default function AssignmentModal({
                   )}
                 </div>
               </div>
-            ))}
+              );
+            })}
 
             {/* Live remainder explanation banner */}
             {remainderInfo.kind === 'merge_last' && (
