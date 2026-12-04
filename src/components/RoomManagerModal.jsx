@@ -17,13 +17,15 @@ import {
 const OFFICIAL_DS_PHONG = [
   { id: 'room-3-4', name: '3.4', type: 'TH', capacity: 30, note: 'Phòng Thực hành (CSDL / Web PHP)' },
   { id: 'room-3-5', name: '3.5', type: 'TH', capacity: 30, note: 'Phòng Thực hành (Tin học / Đa năng)' },
-  { id: 'room-3-6', name: '3.6', type: 'TH', capacity: 30, note: 'Phòng Thực hành (Mạng)' },
+  { id: 'room-3-6', name: '3.6', type: 'TH', capacity: 30, note: 'Phòng Thực hành (Mạng — Độc quyền T. Lê Quang Ái)' },
   { id: 'room-3-7', name: '3.7', type: 'TH', capacity: 30, note: 'Phòng Thực hành (Web / Lập trình)' },
   { id: 'room-4-5', name: '4.5', type: 'TH', capacity: 30, note: 'Phòng Thực hành (Linux / Đồ họa)' },
   { id: 'room-2-6', name: '2.6', type: 'TH', capacity: 30, note: 'Phòng Thực hành (Tin học / Đa năng)' },
   { id: 'room-4-4', name: '4.4', type: 'LT', capacity: 40, note: 'Phòng Lý thuyết / Phần cứng' },
   { id: 'room-3-8', name: '3.8', type: 'LT', capacity: 40, note: 'Phòng Lý thuyết' },
   { id: 'room-3-9', name: '3.9', type: 'LT', capacity: 40, note: 'Phòng Lý thuyết' },
+  { id: 'room-4-15', name: '4.15', type: 'LT', capacity: 40, note: 'Phòng Lý thuyết (bổ sung mới)' },
+  { id: 'room-4-10', name: '4.10', type: 'LT', capacity: 40, note: 'Phòng Lý thuyết (dự phòng / nhường VH)' },
   { id: 'room-tuyen-sinh', name: 'tuyển sinh', type: 'LT', capacity: 40, note: 'Phòng Lý thuyết dự phòng' },
 ];
 
