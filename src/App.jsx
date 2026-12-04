@@ -639,48 +639,72 @@ export default function App() {
     <div className="min-h-screen flex flex-col bg-slate-50">
       {/* Top App Bar */}
       <header className="no-print sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-2xs">
-        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-          {/* Brand */}
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-xs shrink-0">
-              <GraduationCap className="w-5 h-5" />
-            </div>
-            <div className="min-w-0">
-              <div className="font-extrabold text-sm text-slate-900 truncate flex items-center gap-2">
-                <span>KHGV & Tiến Độ — CNTT</span>
-                {/* Isolated HK1 / HK2 Semester Switcher */}
-                <div className="inline-flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200 shrink-0">
-                  {(['HK1', 'HK2']).map((sem) => (
-                    <button
-                      key={sem}
-                      type="button"
-                      onClick={() => handleSwitchSemester(sem)}
-                      className={`px-2.5 py-0.5 rounded-md text-[11px] font-extrabold transition cursor-pointer ${
-                        activeSemester === sem
-                          ? sem === 'HK1'
-                            ? 'bg-indigo-600 text-white shadow-2xs'
-                            : 'bg-emerald-600 text-white shadow-2xs'
-                          : 'text-slate-600 hover:text-slate-900'
-                      }`}
-                    >
-                      {sem}
-                    </button>
-                  ))}
+        <div className="max-w-[1600px] mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-2.5">
+          {/* Left: Compact Brand + Prominent HK1 / HK2 Switcher (never clipped!) */}
+          <div className="flex items-center gap-2.5 shrink-0">
+            <div className="flex items-center gap-2.5">
+              <div
+                className={`w-9 h-9 rounded-xl text-white flex items-center justify-center shadow-xs shrink-0 transition-colors ${
+                  activeSemester === 'HK2' ? 'bg-emerald-600' : 'bg-indigo-600'
+                }`}
+              >
+                <GraduationCap className="w-5 h-5" />
+              </div>
+              <div className="leading-tight">
+                <div className="font-extrabold text-sm text-slate-900 whitespace-nowrap">
+                  KHGV CNTT
+                </div>
+                <div className="text-[11px] text-slate-500 font-medium whitespace-nowrap">
+                  {data.meta.academicYear} ·{' '}
+                  <span className={activeSemester === 'HK2' ? 'text-emerald-700 font-semibold' : 'text-indigo-700 font-semibold'}>
+                    {Number(data.meta.currentWeek) === 0 ? 'Chưa bắt đầu' : `Tuần ${data.meta.currentWeek}`}
+                  </span>
                 </div>
               </div>
-              <div className="text-[11px] text-slate-500 flex items-center gap-1.5 truncate">
-                <span className={`font-semibold ${activeSemester === 'HK2' ? 'text-emerald-700' : 'text-indigo-700'}`}>
-                  {data.meta.semesterLabel} · {data.meta.academicYear}
-                </span>
-                <span>•</span>
-                <span>{Number(data.meta.currentWeek) === 0 ? 'Chưa bắt đầu HK' : `Tuần ${data.meta.currentWeek}`}</span>
-                <span className="hidden sm:inline text-emerald-600 font-medium">• Tự lưu riêng từng HK</span>
-              </div>
+            </div>
+
+            <div className="h-7 w-px bg-slate-200 hidden sm:block" />
+
+            {/* Prominent, Tactile HK1 / HK2 Switcher */}
+            <div
+              role="group"
+              aria-label="Chuyển học kỳ"
+              className="inline-flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200/90 shadow-2xs shrink-0"
+            >
+              {[
+                { key: 'HK1', label: 'Học kỳ 1', short: 'HK1' },
+                { key: 'HK2', label: 'Học kỳ 2', short: 'HK2' },
+              ].map((sem) => {
+                const isActive = activeSemester === sem.key;
+                return (
+                  <button
+                    key={sem.key}
+                    type="button"
+                    onClick={() => handleSwitchSemester(sem.key)}
+                    title={`Chuyển sang dữ liệu ${sem.label} (${data.meta.academicYear})`}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-extrabold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 ${
+                      isActive
+                        ? sem.key === 'HK1'
+                          ? 'bg-indigo-600 text-white shadow-sm'
+                          : 'bg-emerald-600 text-white shadow-sm'
+                        : 'text-slate-600 hover:text-slate-900 hover:bg-white/70'
+                    }`}
+                  >
+                    <span
+                      className={`w-1.5 h-1.5 rounded-full ${
+                        isActive ? 'bg-white' : sem.key === 'HK1' ? 'bg-indigo-400' : 'bg-emerald-400'
+                      }`}
+                    />
+                    <span className="hidden sm:inline">{sem.label}</span>
+                    <span className="sm:hidden">{sem.short}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          {/* Primary Nav Tabs (Desktop) */}
-          <nav className="hidden xl:flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+          {/* Center: Primary Nav Tabs (Desktop) */}
+          <nav className="hidden xl:flex items-center gap-0.5 bg-slate-100/90 p-1 rounded-xl border border-slate-200/60 shrink-0">
             {navItems.map((item) => {
               const Icon = item.icon;
               const active = activeTab === item.id;
@@ -691,54 +715,57 @@ export default function App() {
                     setActiveTab(item.id);
                     if (item.id === 'tiendo') setClassJumpFilter('ALL');
                   }}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${
+                  className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap transition cursor-pointer ${
                     active
-                      ? 'bg-white text-indigo-700 shadow-2xs'
+                      ? activeSemester === 'HK2'
+                        ? 'bg-white text-emerald-700 shadow-2xs'
+                        : 'bg-white text-indigo-700 shadow-2xs'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
-                  <Icon className="w-3.5 h-3.5" />
+                  <Icon className="w-3.5 h-3.5 shrink-0" />
                   {item.label}
                 </button>
               );
             })}
           </nav>
 
-          {/* Action Buttons */}
-          <div className="flex items-center gap-2 shrink-0">
+          {/* Right: Clean Action Buttons */}
+          <div className="flex items-center gap-1.5 shrink-0">
             <button
               onClick={() => setShowAiModal(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:brightness-110 text-white text-xs font-bold shadow-xs transition cursor-pointer"
+              title="Nhập / xuất JSON chuẩn hoặc cập nhật lịch bằng AI"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:brightness-110 text-white text-xs font-bold shadow-xs transition cursor-pointer whitespace-nowrap"
             >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">AI Update / JSON</span>
+              <Sparkles className="w-3.5 h-3.5 shrink-0" />
+              <span className="hidden sm:inline">AI / JSON</span>
             </button>
 
             <button
               onClick={handleExportFull}
-              title="Xuất trọn bộ file Excel (.xlsx) gồm Tiến độ lớp và tất cả đợt nộp"
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs transition cursor-pointer"
+              title="Xuất trọn bộ file Excel (.xlsx) chuẩn mẫu HK1 gồm Tiến độ lớp và tất cả đợt nộp"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs transition cursor-pointer whitespace-nowrap"
             >
-              <FileSpreadsheet className="w-3.5 h-3.5" />
-              <span className="hidden md:inline">Xuất Excel trọn bộ</span>
+              <FileSpreadsheet className="w-3.5 h-3.5 shrink-0" />
+              <span className="hidden md:inline">Xuất Excel</span>
             </button>
 
             <button
               onClick={() => setShowRoomModal(true)}
-              title="Quản lý danh mục phòng TH/LT & tự động xếp phòng không trùng lịch"
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-semibold transition cursor-pointer"
+              title="Quản lý 10 phòng chuẩn TH/LT & tự động xếp phòng không trùng lịch"
+              className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-semibold transition cursor-pointer whitespace-nowrap"
             >
-              <Building2 className="w-3.5 h-3.5" />
-              <span className="hidden lg:inline">Xếp phòng</span>
+              <Building2 className="w-3.5 h-3.5 shrink-0" />
+              <span className="hidden 2xl:inline">Xếp phòng</span>
             </button>
 
             <button
               onClick={() => setShowConfigModal(true)}
-              title="Cấu hình Học kỳ I/II, ngày Thứ 2 bắt đầu, tuần nghỉ Tết & Ban ký duyệt"
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold transition cursor-pointer"
+              title="Cấu hình Học kỳ, ngày Thứ 2 bắt đầu, tuần nghỉ/TVH & Ban ký duyệt"
+              className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold transition cursor-pointer whitespace-nowrap"
             >
-              <Settings className="w-3.5 h-3.5" />
-              <span className="hidden lg:inline">Cấu hình HK</span>
+              <Settings className="w-3.5 h-3.5 shrink-0" />
+              <span className="hidden 2xl:inline">Cấu hình</span>
             </button>
 
             <button
