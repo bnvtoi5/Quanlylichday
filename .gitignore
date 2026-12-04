@@ -1,8 +1,15 @@
+# Dependencies
 node_modules/
-build/
+
+# Build output
 dist/
-coverage/
-.DS_Store
+
+# Local env & logs
+.env
+.env.local
 *.log
-.env*
-!.env.example
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/

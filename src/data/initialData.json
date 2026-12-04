@@ -1,0 +1,2997 @@
+{
+  "schemaVersion": "1.0",
+  "meta": {
+    "schoolName": "TRƯỜNG TRUNG CẤP KINH TẾ - KỸ THUẬT SỐ 2",
+    "facultyName": "KHOA CÔNG NGHỆ THÔNG TIN",
+    "semester": "HK1",
+    "semesterLabel": "HỌC KỲ I",
+    "academicYear": "2026 - 2027",
+    "location": "Đồng Nai",
+    "currentWeek": 13,
+    "statusLegend": {
+      "done": "Đã xong hoặc tuần hiện tại sẽ xong",
+      "teaching": "Đang giảng dạy",
+      "unscheduled": "Chưa lên lịch",
+      "transfer": "Chuyển khoa khác"
+    },
+    "signatories": {
+      "principalTitle": "HIỆU TRƯỞNG",
+      "principalName": "NGUYỄN THANH PHONG",
+      "academicTitle": "PHÒNG ĐÀO TẠO & ĐBCL",
+      "academicName": "LƯƠNG XUÂN QUANG",
+      "deanTitle": "TRƯỞNG KHOA",
+      "deanName": "LÊ QUANG ÁI"
+    }
+  },
+  "calendar": {
+    "startDate": "2026-09-07",
+    "totalWeeks": 26,
+    "progressWeeks": 23,
+    "holidays": [
+      {
+        "id": "tet-2027",
+        "label": "TẾT ÂM LỊCH 2027",
+        "startWeek": 21,
+        "endWeek": 23,
+        "color": "#FFCC99"
+      }
+    ]
+  },
+  "classes": [
+    "LTMT24TH",
+    "CNTT24TH",
+    "QTM24TH",
+    "LTMT25TH",
+    "CNTT25TH",
+    "QTM25TH",
+    "LTMT26TH",
+    "CNTT26TH",
+    "QTM26TH",
+    "CĐT26TH",
+    "VTHC26TH"
+  ],
+  "batches": [
+    {
+      "id": "co-huu-chinh",
+      "type": "co_huu",
+      "name": "KH GV Cơ hữu (Bản chính)",
+      "docTitle": "KẾ HOẠCH GIÁO VIÊN",
+      "submittedDate": "Đồng Nai, ngày ... tháng ... năm 2026",
+      "isSupplement": false,
+      "description": "Bản nộp đầu tiên cho Phòng Đào tạo gồm 6 GV cơ hữu & lãnh đạo."
+    },
+    {
+      "id": "co-huu-bs-1",
+      "type": "co_huu",
+      "name": "KH GV Cơ hữu (Bổ sung)",
+      "docTitle": "KẾ HOẠCH GIÁO VIÊN BỔ SUNG",
+      "submittedDate": "Đồng Nai, ngày 3 tháng 9 năm 2026",
+      "isSupplement": true,
+      "description": "Bổ sung 2 GV cơ hữu mới (Lê Phạm Bá Học, Nguyễn Thành Lộc) — tách riêng để không phải nộp lại bản chính."
+    },
+    {
+      "id": "hop-dong-chinh",
+      "type": "hop_dong",
+      "name": "KH GV Hợp đồng (Bản chính)",
+      "docTitle": "KẾ HOẠCH GIÁO VIÊN THỈNH GIẢNG",
+      "submittedDate": "Đồng Nai, ngày ... tháng ... năm 2026",
+      "isSupplement": false,
+      "description": "Bản nộp đầu tiên cho Phòng Đào tạo gồm 16 GV thỉnh giảng & GV chủ nhiệm hợp đồng."
+    },
+    {
+      "id": "hop-dong-bs-2",
+      "type": "hop_dong",
+      "name": "KH GV Hợp đồng (Đợt 2 - Thay GV)",
+      "docTitle": "KẾ HOẠCH GIÁO VIÊN THỈNH GIẢNG",
+      "submittedDate": "Đồng Nai, ngày ... tháng ... năm 2026",
+      "isSupplement": true,
+      "description": "Thay thế GV môn Nguyên lý HĐH (Nguyễn Thanh Tuấn thay cô Sanh & thầy Thắng) — nộp riêng."
+    },
+    {
+      "id": "chuyen-khoa",
+      "type": "chuyen",
+      "name": "Chuyển khoa khác",
+      "docTitle": "KẾ HOẠCH GIÁO VIÊN CHUYỂN",
+      "submittedDate": "Đồng Nai, ngày ... tháng ... năm 2026",
+      "isSupplement": false,
+      "description": "Môn học chuyển sang khoa khác giảng dạy (AVCN -> Khoa Văn hóa)."
+    }
+  ],
+  "teachers": [
+    {
+      "id": "nguyen-thanh-phong",
+      "name": "Nguyễn Thanh Phong",
+      "shortName": "T.Phong",
+      "type": "co_huu",
+      "defaultBatchId": "co-huu-chinh",
+      "standardHours": 17.5,
+      "convertedStandardHours": 17.5,
+      "note": "Vượt giờ chuyển qua HK2"
+    },
+    {
+      "id": "luong-xuan-quang",
+      "name": "Lương Xuân Quang",
+      "shortName": "T.Quang",
+      "type": "co_huu",
+      "defaultBatchId": "co-huu-chinh",
+      "standardHours": 30,
+      "convertedStandardHours": 30,
+      "note": ""
+    },
+    {
+      "id": "le-quang-ai",
+      "name": "Lê Quang Ái",
+      "shortName": "T.Ái",
+      "type": "co_huu",
+      "defaultBatchId": "co-huu-chinh",
+      "standardHours": 216,
+      "convertedStandardHours": 264,
+      "note": ""
+    },
+    {
+      "id": "nguyen-tan-duc",
+      "name": "Nguyễn Tấn Đức",
+      "shortName": "T.Đức",
+      "type": "co_huu",
+      "defaultBatchId": "co-huu-chinh",
+      "standardHours": 216,
+      "convertedStandardHours": 264,
+      "note": ""
+    },
+    {
+      "id": "bui-duc-tuan",
+      "name": "Bùi Đức Tuấn",
+      "shortName": "T.Tuấn",
+      "type": "co_huu",
+      "defaultBatchId": "co-huu-chinh",
+      "standardHours": 216,
+      "convertedStandardHours": 264,
+      "note": ""
+    },
+    {
+      "id": "tran-dao-minh-hai",
+      "name": "Trần Đào Minh Hải",
+      "shortName": "T.Hải",
+      "type": "co_huu",
+      "defaultBatchId": "co-huu-chinh",
+      "standardHours": 216,
+      "convertedStandardHours": 264,
+      "note": ""
+    },
+    {
+      "id": "le-pham-ba-hoc",
+      "name": "Lê Phạm Bá Học",
+      "shortName": "T.Học",
+      "type": "co_huu",
+      "defaultBatchId": "co-huu-bs-1",
+      "standardHours": 216,
+      "convertedStandardHours": 264,
+      "note": "85% T9,T10"
+    },
+    {
+      "id": "nguyen-thanh-loc",
+      "name": "Nguyễn Thành Lộc",
+      "shortName": "T.Lộc",
+      "type": "co_huu",
+      "defaultBatchId": "co-huu-bs-1",
+      "standardHours": 216,
+      "convertedStandardHours": 264,
+      "note": "85% T9,T10"
+    },
+    {
+      "id": "pham-thi-duyen",
+      "name": "Phạm Thị Duyên",
+      "shortName": "C.Duyên",
+      "type": "hop_dong",
+      "defaultBatchId": "hop-dong-chinh",
+      "standardHours": 0,
+      "convertedStandardHours": 0,
+      "note": ""
+    },
+    {
+      "id": "nguyen-cao-thong",
+      "name": "Nguyễn Cao Thông",
+      "shortName": "T.Thông",
+      "type": "hop_dong",
+      "defaultBatchId": "hop-dong-chinh",
+      "standardHours": 0,
+      "convertedStandardHours": 0,
+      "note": ""
+    },
+    {
+      "id": "vo-trieu-bao",
+      "name": "Võ Triệu Bảo",
+      "shortName": "T.Bảo",
+      "type": "hop_dong",
+      "defaultBatchId": "hop-dong-chinh",
+      "standardHours": 0,
+      "convertedStandardHours": 0,
+      "note": ""
+    },
+    {
+      "id": "nguyen-thi-tuyet-anh",
+      "name": "Nguyễn Thị Tuyết Anh",
+      "shortName": "C.T.Anh",
+      "type": "hop_dong",
+      "defaultBatchId": "hop-dong-chinh",
+      "standardHours": 0,
+      "convertedStandardHours": 0,
+      "note": ""
+    },
+    {
+      "id": "dao-thuy-ha-quyen",
+      "name": "Đào Thụy Hạ Quyên",
+      "shortName": "C.Quyên",
+      "type": "hop_dong",
+      "defaultBatchId": "hop-dong-chinh",
+      "standardHours": 0,
+      "convertedStandardHours": 0,
+      "note": ""
+    },
+    {
+      "id": "do-van-thien",
+      "name": "Đỗ Văn Thiện",
+      "shortName": "T.Thiện",
+      "type": "hop_dong",
+      "defaultBatchId": "hop-dong-chinh",
+      "standardHours": 0,
+      "convertedStandardHours": 0,
+      "note": ""
+    },
+    {
+      "id": "vu-thi-hanh",
+      "name": "Vũ Thị Hạnh",
+      "shortName": "C.Hạnh",
+      "type": "hop_dong",
+      "defaultBatchId": "hop-dong-chinh",
+      "standardHours": 0,
+      "convertedStandardHours": 0,
+      "note": ""
+    },
+    {
+      "id": "cao-thi-hong-sanh",
+      "name": "Cao Thị Hồng Sanh",
+      "shortName": "C.Sanh",
+      "type": "hop_dong",
+      "defaultBatchId": "hop-dong-chinh",
+      "standardHours": 0,
+      "convertedStandardHours": 0,
+      "note": ""
+    },
+    {
+      "id": "tran-van-dai",
+      "name": "Trần Văn Đại",
+      "shortName": "T.Đại",
+      "type": "hop_dong",
+      "defaultBatchId": "hop-dong-chinh",
+      "standardHours": 0,
+      "convertedStandardHours": 0,
+      "note": ""
+    },
+    {
+      "id": "trinh-dinh-thang",
+      "name": "Trịnh Đình Thắng",
+      "shortName": "T.Thắng",
+      "type": "hop_dong",
+      "defaultBatchId": "hop-dong-chinh",
+      "standardHours": 0,
+      "convertedStandardHours": 0,
+      "note": ""
+    },
+    {
+      "id": "vo-thi-kim-lien",
+      "name": "Võ Thị Kim Liên",
+      "shortName": "C.Liên",
+      "type": "hop_dong",
+      "defaultBatchId": "hop-dong-chinh",
+      "standardHours": 0,
+      "convertedStandardHours": 0,
+      "note": ""
+    },
+    {
+      "id": "cao-hung-thien-bao",
+      "name": "Cao Hùng Thiên Bảo",
+      "shortName": "T.Th.Bảo",
+      "type": "hop_dong",
+      "defaultBatchId": "hop-dong-chinh",
+      "standardHours": 0,
+      "convertedStandardHours": 0,
+      "note": ""
+    },
+    {
+      "id": "mai-hoai-vuong-linh",
+      "name": "Mai Hoài Vương Linh",
+      "shortName": "C.Linh",
+      "type": "hop_dong",
+      "defaultBatchId": "hop-dong-chinh",
+      "standardHours": 0,
+      "convertedStandardHours": 0,
+      "note": ""
+    },
+    {
+      "id": "nguyen-thi-lan",
+      "name": "Nguyễn Thị Lan",
+      "shortName": "C.Lan",
+      "type": "hop_dong",
+      "defaultBatchId": "hop-dong-chinh",
+      "standardHours": 0,
+      "convertedStandardHours": 0,
+      "note": ""
+    },
+    {
+      "id": "dao-thi-duyen",
+      "name": "Đào Thị Duyên",
+      "shortName": "C.Đ.Duyên",
+      "type": "hop_dong",
+      "defaultBatchId": "hop-dong-chinh",
+      "standardHours": 0,
+      "convertedStandardHours": 0,
+      "note": ""
+    },
+    {
+      "id": "tran-nhu-nguyen",
+      "name": "Trần Như Nguyện",
+      "shortName": "C.Nguyện",
+      "type": "hop_dong",
+      "defaultBatchId": "hop-dong-chinh",
+      "standardHours": 0,
+      "convertedStandardHours": 0,
+      "note": ""
+    },
+    {
+      "id": "nguyen-thanh-tuan",
+      "name": "Nguyễn Thanh Tuấn",
+      "shortName": "T.Th.Tuấn",
+      "type": "hop_dong",
+      "defaultBatchId": "hop-dong-bs-2",
+      "standardHours": 0,
+      "convertedStandardHours": 0,
+      "note": ""
+    },
+    {
+      "id": "khoa-van-hoa",
+      "name": "Khoa Văn hóa",
+      "shortName": "Khoa VH",
+      "type": "chuyen",
+      "defaultBatchId": "chuyen-khoa",
+      "standardHours": 0,
+      "convertedStandardHours": 0,
+      "note": ""
+    }
+  ],
+  "duties": [
+    {
+      "id": "duty-001",
+      "teacherId": "le-quang-ai",
+      "batchId": "co-huu-chinh",
+      "category": "thuc_tap_dn",
+      "label": "Thực tập tại doanh nghiệp",
+      "hours": 0,
+      "className": "",
+      "studentCount": 0,
+      "statusText": "Không tham gia",
+      "note": ""
+    },
+    {
+      "id": "duty-002",
+      "teacherId": "le-quang-ai",
+      "batchId": "co-huu-chinh",
+      "category": "chuc_vu",
+      "label": "TRƯỞNG KHOA",
+      "hours": 65,
+      "className": "",
+      "studentCount": 0,
+      "statusText": "",
+      "note": ""
+    },
+    {
+      "id": "duty-003",
+      "teacherId": "nguyen-tan-duc",
+      "batchId": "co-huu-chinh",
+      "category": "thuc_tap_dn",
+      "label": "Thực tập tại doanh nghiệp",
+      "hours": 0,
+      "className": "",
+      "studentCount": 0,
+      "statusText": "Không tham gia",
+      "note": ""
+    },
+    {
+      "id": "duty-004",
+      "teacherId": "nguyen-tan-duc",
+      "batchId": "co-huu-chinh",
+      "category": "chu_nhiem",
+      "label": "Chủ nhiệm",
+      "hours": 67.5,
+      "className": "QTM24TH",
+      "studentCount": 30,
+      "statusText": "",
+      "note": ""
+    },
+    {
+      "id": "duty-005",
+      "teacherId": "bui-duc-tuan",
+      "batchId": "co-huu-chinh",
+      "category": "thuc_tap_dn",
+      "label": "Thực tập tại doanh nghiệp",
+      "hours": 48,
+      "className": "",
+      "studentCount": 0,
+      "statusText": "Tham gia",
+      "note": ""
+    },
+    {
+      "id": "duty-006",
+      "teacherId": "bui-duc-tuan",
+      "batchId": "co-huu-chinh",
+      "category": "chu_nhiem",
+      "label": "Chủ nhiệm",
+      "hours": 67.5,
+      "className": "CNTT25TH",
+      "studentCount": 37,
+      "statusText": "",
+      "note": ""
+    },
+    {
+      "id": "duty-007",
+      "teacherId": "tran-dao-minh-hai",
+      "batchId": "co-huu-chinh",
+      "category": "chu_nhiem",
+      "label": "Chủ nhiệm",
+      "hours": 67.5,
+      "className": "LTMT24TH",
+      "studentCount": 25,
+      "statusText": "",
+      "note": ""
+    },
+    {
+      "id": "duty-008",
+      "teacherId": "tran-dao-minh-hai",
+      "batchId": "co-huu-chinh",
+      "category": "thuc_tap_dn",
+      "label": "Thực tập tại doanh nghiệp",
+      "hours": 0,
+      "className": "",
+      "studentCount": 0,
+      "statusText": "Không tham gia",
+      "note": ""
+    },
+    {
+      "id": "duty-009",
+      "teacherId": "le-pham-ba-hoc",
+      "batchId": "co-huu-bs-1",
+      "category": "tap_su",
+      "label": "Thời gian tập sự",
+      "hours": 43,
+      "className": "",
+      "studentCount": 0,
+      "statusText": "",
+      "note": ""
+    },
+    {
+      "id": "duty-010",
+      "teacherId": "le-pham-ba-hoc",
+      "batchId": "co-huu-bs-1",
+      "category": "thuc_tap_dn",
+      "label": "Thực tập tại doanh nghiệp",
+      "hours": 0,
+      "className": "",
+      "studentCount": 0,
+      "statusText": "Không tham gia",
+      "note": ""
+    },
+    {
+      "id": "duty-011",
+      "teacherId": "nguyen-thanh-loc",
+      "batchId": "co-huu-bs-1",
+      "category": "chu_nhiem",
+      "label": "Chủ nhiệm",
+      "hours": 67.5,
+      "className": "LTMT25TH",
+      "studentCount": 30,
+      "statusText": "",
+      "note": ""
+    },
+    {
+      "id": "duty-012",
+      "teacherId": "nguyen-thanh-loc",
+      "batchId": "co-huu-bs-1",
+      "category": "tap_su",
+      "label": "Thời gian tập sự",
+      "hours": 43,
+      "className": "",
+      "studentCount": 0,
+      "statusText": "",
+      "note": ""
+    },
+    {
+      "id": "duty-013",
+      "teacherId": "nguyen-thanh-loc",
+      "batchId": "co-huu-bs-1",
+      "category": "thuc_tap_dn",
+      "label": "Thực tập tại doanh nghiệp",
+      "hours": 0,
+      "className": "",
+      "studentCount": 0,
+      "statusText": "Không tham gia",
+      "note": ""
+    },
+    {
+      "id": "duty-014",
+      "teacherId": "mai-hoai-vuong-linh",
+      "batchId": "hop-dong-chinh",
+      "category": "chu_nhiem",
+      "label": "CHỦ NHIỆM",
+      "hours": 67.5,
+      "className": "QTM25TH",
+      "studentCount": 38,
+      "statusText": "",
+      "note": ""
+    },
+    {
+      "id": "duty-015",
+      "teacherId": "mai-hoai-vuong-linh",
+      "batchId": "hop-dong-chinh",
+      "category": "chu_nhiem",
+      "label": "CHỦ NHIỆM",
+      "hours": 67.5,
+      "className": "LTMT26TH",
+      "studentCount": 50,
+      "statusText": "",
+      "note": ""
+    },
+    {
+      "id": "duty-016",
+      "teacherId": "nguyen-thi-lan",
+      "batchId": "hop-dong-chinh",
+      "category": "chu_nhiem",
+      "label": "CHỦ NHIỆM",
+      "hours": 67.5,
+      "className": "CNTT24TH",
+      "studentCount": 39,
+      "statusText": "",
+      "note": ""
+    },
+    {
+      "id": "duty-017",
+      "teacherId": "nguyen-thi-lan",
+      "batchId": "hop-dong-chinh",
+      "category": "chu_nhiem",
+      "label": "CHỦ NHIỆM",
+      "hours": 67.5,
+      "className": "QTM26TH",
+      "studentCount": 50,
+      "statusText": "",
+      "note": ""
+    },
+    {
+      "id": "duty-018",
+      "teacherId": "dao-thi-duyen",
+      "batchId": "hop-dong-chinh",
+      "category": "chu_nhiem",
+      "label": "CHỦ NHIỆM",
+      "hours": 67.5,
+      "className": "CNTT26TH",
+      "studentCount": 50,
+      "statusText": "",
+      "note": ""
+    }
+  ],
+  "assignments": [
+    {
+      "id": "asgn-001",
+      "className": "LTMT25TH",
+      "group": 1,
+      "studentCount": 31,
+      "coefficient": 1,
+      "subject": "Cơ sở dữ liệu",
+      "theoryHours": 0,
+      "practiceHours": 35,
+      "room": "304",
+      "teacherId": "nguyen-thanh-phong",
+      "originalTeacherShort": "T.Phong",
+      "scheduleSlot": "C5,6",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 10,
+          "endWeek": 19,
+          "weeks": 9,
+          "hoursPerWeek": 8,
+          "label": "9T x 8G = 72G"
+        }
+      ],
+      "status": "teaching",
+      "isTeacherChanged": false,
+      "changeNote": "Vượt giờ chuyển qua HK2",
+      "batchId": "co-huu-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-002",
+      "className": "VTHC26TH",
+      "group": 1,
+      "studentCount": 25,
+      "coefficient": 1,
+      "subject": "TIN HỌC CĂN BẢN",
+      "theoryHours": 15,
+      "practiceHours": 30,
+      "room": "206",
+      "teacherId": "luong-xuan-quang",
+      "originalTeacherShort": "T.Quang",
+      "scheduleSlot": "",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 10,
+          "endWeek": 20,
+          "weeks": 11,
+          "hoursPerWeek": 4,
+          "label": "11T x 4G = 44G"
+        }
+      ],
+      "status": "unscheduled",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "co-huu-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-003",
+      "className": "VTHC26TH",
+      "group": 2,
+      "studentCount": 25,
+      "coefficient": 1,
+      "subject": "TIN HỌC CĂN BẢN",
+      "theoryHours": 15,
+      "practiceHours": 30,
+      "room": "206",
+      "teacherId": "luong-xuan-quang",
+      "originalTeacherShort": "T.Quang",
+      "scheduleSlot": "",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 10,
+          "endWeek": 20,
+          "weeks": 11,
+          "hoursPerWeek": 4,
+          "label": "11T x 4G = 44G"
+        }
+      ],
+      "status": "unscheduled",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "co-huu-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-004",
+      "className": "LTMT24TH",
+      "group": 1,
+      "studentCount": 23,
+      "coefficient": 1,
+      "subject": "Lập trình window",
+      "theoryHours": 45,
+      "practiceHours": 105,
+      "room": "3.6",
+      "teacherId": "le-quang-ai",
+      "originalTeacherShort": "T.Ái",
+      "scheduleSlot": "SC2,3",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 1,
+          "endWeek": 10,
+          "weeks": 10,
+          "hoursPerWeek": 16,
+          "label": "10T x 16G= 160G"
+        }
+      ],
+      "status": "done",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "co-huu-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-005",
+      "className": "QTM25TH",
+      "group": 1,
+      "studentCount": 18,
+      "coefficient": 1,
+      "subject": "Mạng máy tính",
+      "theoryHours": 30,
+      "practiceHours": 45,
+      "room": "3.6",
+      "teacherId": "le-quang-ai",
+      "originalTeacherShort": "T.Ái",
+      "scheduleSlot": "C6,7",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 1,
+          "endWeek": 9,
+          "weeks": 9,
+          "hoursPerWeek": 8,
+          "label": "9T x 8G = 72G"
+        }
+      ],
+      "status": "done",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "co-huu-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-006",
+      "className": "QTM25TH",
+      "group": 2,
+      "studentCount": 20,
+      "coefficient": 1,
+      "subject": "Mạng máy tính",
+      "theoryHours": 30,
+      "practiceHours": 45,
+      "room": "3.6",
+      "teacherId": "le-quang-ai",
+      "originalTeacherShort": "T.Ái",
+      "scheduleSlot": "S6,7",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 1,
+          "endWeek": 9,
+          "weeks": 9,
+          "hoursPerWeek": 8,
+          "label": "9T x 8G = 72G"
+        }
+      ],
+      "status": "done",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "co-huu-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-007",
+      "className": "QTM24TH",
+      "group": 1,
+      "studentCount": 25,
+      "coefficient": 1,
+      "subject": "An toàn VSCN",
+      "theoryHours": 30,
+      "practiceHours": 0,
+      "room": "4.4",
+      "teacherId": "nguyen-tan-duc",
+      "originalTeacherShort": "T.Đức",
+      "scheduleSlot": "S4",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 1,
+          "endWeek": 11,
+          "weeks": 11,
+          "hoursPerWeek": 4,
+          "label": "11T x 4G = 44G"
+        }
+      ],
+      "status": "done",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "co-huu-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "LT"
+    },
+    {
+      "id": "asgn-008",
+      "className": "LTMT25TH",
+      "group": 1,
+      "studentCount": 31,
+      "coefficient": 1,
+      "subject": "Lập trình hướng đối tượng",
+      "theoryHours": 30,
+      "practiceHours": 45,
+      "room": "4.5",
+      "teacherId": "nguyen-tan-duc",
+      "originalTeacherShort": "T.Đức",
+      "scheduleSlot": "SC6",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 1,
+          "endWeek": 9,
+          "weeks": 9,
+          "hoursPerWeek": 8,
+          "label": "9T x 8G = 72G"
+        }
+      ],
+      "status": "done",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "co-huu-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-009",
+      "className": "CNTT25TH",
+      "group": 1,
+      "studentCount": 16,
+      "coefficient": 1,
+      "subject": "Lắp ráp cài đặt máy tính",
+      "theoryHours": 30,
+      "practiceHours": 60,
+      "room": "4.4",
+      "teacherId": "nguyen-tan-duc",
+      "originalTeacherShort": "T.Đức",
+      "scheduleSlot": "S5,7",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 1,
+          "endWeek": 11,
+          "weeks": 11,
+          "hoursPerWeek": 8,
+          "label": "11T x 8G = 88G"
+        }
+      ],
+      "status": "teaching",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "co-huu-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "LT"
+    },
+    {
+      "id": "asgn-010",
+      "className": "CNTT26TH",
+      "group": 2,
+      "studentCount": 25,
+      "coefficient": 1,
+      "subject": "Tin học căn bản",
+      "theoryHours": 15,
+      "practiceHours": 30,
+      "room": "4.5",
+      "teacherId": "nguyen-tan-duc",
+      "originalTeacherShort": "T.Đức",
+      "scheduleSlot": "S6",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 9,
+          "endWeek": 19,
+          "weeks": 11,
+          "hoursPerWeek": 4,
+          "label": "11T x 4G = 44G"
+        }
+      ],
+      "status": "teaching",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "co-huu-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-011",
+      "className": "CĐT26TH",
+      "group": 1,
+      "studentCount": 19,
+      "coefficient": 1,
+      "subject": "Tin học căn bản",
+      "theoryHours": 15,
+      "practiceHours": 0,
+      "room": "4.5",
+      "teacherId": "nguyen-tan-duc",
+      "originalTeacherShort": "T.Đức",
+      "scheduleSlot": "SC5",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 12,
+          "endWeek": 17,
+          "weeks": 6,
+          "hoursPerWeek": 8,
+          "label": "6T x 8G = 48G"
+        }
+      ],
+      "status": "teaching",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "co-huu-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-012",
+      "className": "CĐT26TH",
+      "group": 4,
+      "studentCount": 20,
+      "coefficient": 1,
+      "subject": "Tin học căn bản",
+      "theoryHours": 15,
+      "practiceHours": 30,
+      "room": "4.5",
+      "teacherId": "nguyen-tan-duc",
+      "originalTeacherShort": "T.Đức",
+      "scheduleSlot": "C6",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 10,
+          "endWeek": 20,
+          "weeks": 11,
+          "hoursPerWeek": 4,
+          "label": "11T x 4G = 44G"
+        }
+      ],
+      "status": "teaching",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "co-huu-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-013",
+      "className": "LTMT24TH",
+      "group": 1,
+      "studentCount": 23,
+      "coefficient": 1,
+      "subject": "Lập trình Web",
+      "theoryHours": 45,
+      "practiceHours": 75,
+      "room": "3.7",
+      "teacherId": "bui-duc-tuan",
+      "originalTeacherShort": "T.Tuấn",
+      "scheduleSlot": "SC2,3,4",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 10,
+          "endWeek": 14,
+          "weeks": 5,
+          "hoursPerWeek": 24,
+          "label": "5T x 24G = 120G"
+        }
+      ],
+      "status": "teaching",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "co-huu-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-014",
+      "className": "CNTT24TH",
+      "group": 1,
+      "studentCount": 18,
+      "coefficient": 1,
+      "subject": "Thiết kế Web",
+      "theoryHours": 20,
+      "practiceHours": 0,
+      "room": "3.7",
+      "teacherId": "bui-duc-tuan",
+      "originalTeacherShort": "T.Tuấn",
+      "scheduleSlot": "C2,3,4",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 1,
+          "endWeek": 9,
+          "weeks": 9,
+          "hoursPerWeek": 12,
+          "label": "9T x 12G = 108G"
+        }
+      ],
+      "status": "done",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "co-huu-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-015",
+      "className": "CNTT24TH",
+      "group": 2,
+      "studentCount": 21,
+      "coefficient": 1,
+      "subject": "Thiết kế Web",
+      "theoryHours": 30,
+      "practiceHours": 75,
+      "room": "3.7",
+      "teacherId": "bui-duc-tuan",
+      "originalTeacherShort": "T.Tuấn",
+      "scheduleSlot": "S2,3,4",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 1,
+          "endWeek": 9,
+          "weeks": 9,
+          "hoursPerWeek": 12,
+          "label": "9T x 12G = 108G"
+        }
+      ],
+      "status": "done",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "co-huu-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-016",
+      "className": "CNTT24TH",
+      "group": 1,
+      "studentCount": 18,
+      "coefficient": 1,
+      "subject": "Lập trình window",
+      "theoryHours": 45,
+      "practiceHours": 75,
+      "room": "3.4",
+      "teacherId": "tran-dao-minh-hai",
+      "originalTeacherShort": "T.Hải",
+      "scheduleSlot": "S2,3,4",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 1,
+          "endWeek": 10,
+          "weeks": 10,
+          "hoursPerWeek": 12,
+          "label": "10T x 12G = 120G"
+        }
+      ],
+      "status": "done",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "co-huu-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-017",
+      "className": "LTMT25TH",
+      "group": 1,
+      "studentCount": 31,
+      "coefficient": 1,
+      "subject": "Cơ sở dữ liệu",
+      "theoryHours": 30,
+      "practiceHours": 10,
+      "room": "3.4",
+      "teacherId": "tran-dao-minh-hai",
+      "originalTeacherShort": "T.Hải",
+      "scheduleSlot": "S5,6",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 10,
+          "endWeek": 19,
+          "weeks": 9,
+          "hoursPerWeek": 8,
+          "label": "9T x 8G = 72G"
+        }
+      ],
+      "status": "teaching",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "co-huu-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-018",
+      "className": "QTM25TH",
+      "group": 1,
+      "studentCount": 18,
+      "coefficient": 1,
+      "subject": "Cơ sở dữ liệu",
+      "theoryHours": 30,
+      "practiceHours": 45,
+      "room": "3.4",
+      "teacherId": "tran-dao-minh-hai",
+      "originalTeacherShort": "T.Hải",
+      "scheduleSlot": "S5,6",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 1,
+          "endWeek": 9,
+          "weeks": 9,
+          "hoursPerWeek": 8,
+          "label": "9T x 8G = 72G"
+        }
+      ],
+      "status": "done",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "co-huu-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-019",
+      "className": "QTM25TH",
+      "group": 2,
+      "studentCount": 20,
+      "coefficient": 1,
+      "subject": "Cơ sở dữ liệu",
+      "theoryHours": 20,
+      "practiceHours": 45,
+      "room": "3.4",
+      "teacherId": "tran-dao-minh-hai",
+      "originalTeacherShort": "T.Hải",
+      "scheduleSlot": "C5,6",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 1,
+          "endWeek": 9,
+          "weeks": 9,
+          "hoursPerWeek": 8,
+          "label": "9T x 8G = 72G"
+        }
+      ],
+      "status": "done",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "co-huu-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-020",
+      "className": "LTMT26TH",
+      "group": 2,
+      "studentCount": 22,
+      "coefficient": 1,
+      "subject": "Tin học căn bản",
+      "theoryHours": 15,
+      "practiceHours": 30,
+      "room": "2.6",
+      "teacherId": "le-pham-ba-hoc",
+      "originalTeacherShort": "T.Học",
+      "scheduleSlot": "S7",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 16,
+          "endWeek": 20,
+          "weeks": 5,
+          "hoursPerWeek": 16,
+          "label": "5T x 16G = 80G"
+        }
+      ],
+      "status": "done",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "co-huu-bs-1",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-021",
+      "className": "LTMT26TH",
+      "group": 1,
+      "studentCount": 23,
+      "coefficient": 1,
+      "subject": "Tin học Mos",
+      "theoryHours": 15,
+      "practiceHours": 45,
+      "room": "2.6",
+      "teacherId": "le-pham-ba-hoc",
+      "originalTeacherShort": "T.Học",
+      "scheduleSlot": "C7",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 1,
+          "endWeek": 15,
+          "weeks": 15,
+          "hoursPerWeek": 4,
+          "label": "15T x 4G = 60G"
+        }
+      ],
+      "status": "teaching",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "co-huu-bs-1",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-022",
+      "className": "CNTT26TH",
+      "group": 1,
+      "studentCount": 25,
+      "coefficient": 1,
+      "subject": "Tin học căn bản",
+      "theoryHours": 15,
+      "practiceHours": 30,
+      "room": "2.6",
+      "teacherId": "le-pham-ba-hoc",
+      "originalTeacherShort": "T.Học",
+      "scheduleSlot": "S6",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 1,
+          "endWeek": 15,
+          "weeks": 15,
+          "hoursPerWeek": 4,
+          "label": "15T x 4G = 60G"
+        }
+      ],
+      "status": "done",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "co-huu-bs-1",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-023",
+      "className": "CNTT26TH",
+      "group": 2,
+      "studentCount": 25,
+      "coefficient": 1,
+      "subject": "Tin học Mos",
+      "theoryHours": 15,
+      "practiceHours": 45,
+      "room": "2.6",
+      "teacherId": "le-pham-ba-hoc",
+      "originalTeacherShort": "T.Học",
+      "scheduleSlot": "C6",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 1,
+          "endWeek": 8,
+          "weeks": 8,
+          "hoursPerWeek": 8,
+          "label": "8T x 8G = 64G"
+        }
+      ],
+      "status": "teaching",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "co-huu-bs-1",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-024",
+      "className": "CNTT26TH",
+      "group": 1,
+      "studentCount": 25,
+      "coefficient": 1,
+      "subject": "Kỹ thuật lập trình",
+      "theoryHours": 30,
+      "practiceHours": 30,
+      "room": "3.5",
+      "teacherId": "le-pham-ba-hoc",
+      "originalTeacherShort": "T.Học",
+      "scheduleSlot": "C5",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 9,
+          "endWeek": 19,
+          "weeks": 11,
+          "hoursPerWeek": 4,
+          "label": "11T x 4G = 44G"
+        }
+      ],
+      "status": "teaching",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "co-huu-bs-1",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-025",
+      "className": "QTM26TH",
+      "group": 2,
+      "studentCount": 20,
+      "coefficient": 1,
+      "subject": "Tin học căn bản",
+      "theoryHours": 15,
+      "practiceHours": 30,
+      "room": "2.6",
+      "teacherId": "le-pham-ba-hoc",
+      "originalTeacherShort": "T.Lộc",
+      "scheduleSlot": "S5",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 1,
+          "endWeek": 8,
+          "weeks": 8,
+          "hoursPerWeek": 8,
+          "label": "8T x 8G = 64G"
+        }
+      ],
+      "status": "done",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "co-huu-bs-1",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-026",
+      "className": "CNTT26TH",
+      "group": 1,
+      "studentCount": 25,
+      "coefficient": 1,
+      "subject": "Lắp ráp cài đặt máy tính",
+      "theoryHours": 30,
+      "practiceHours": 0,
+      "room": "4.10",
+      "teacherId": "nguyen-thanh-loc",
+      "originalTeacherShort": "T.Lộc",
+      "scheduleSlot": "SC56",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 16,
+          "endWeek": 20,
+          "weeks": 5,
+          "hoursPerWeek": 16,
+          "label": "5T x 16G = 80G"
+        }
+      ],
+      "status": "unscheduled",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "co-huu-bs-1",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-027",
+      "className": "QTM26TH",
+      "group": 1,
+      "studentCount": 25,
+      "coefficient": 1,
+      "subject": "Tin học căn bản",
+      "theoryHours": 15,
+      "practiceHours": 30,
+      "room": "3.5",
+      "teacherId": "nguyen-thanh-loc",
+      "originalTeacherShort": "T.Lộc",
+      "scheduleSlot": "S6",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 1,
+          "endWeek": 15,
+          "weeks": 15,
+          "hoursPerWeek": 4,
+          "label": "15T x 4G = 60G"
+        }
+      ],
+      "status": "done",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "co-huu-bs-1",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-028",
+      "className": "QTM26TH",
+      "group": 2,
+      "studentCount": 25,
+      "coefficient": 1,
+      "subject": "Tin học căn bản",
+      "theoryHours": 15,
+      "practiceHours": 30,
+      "room": "3.7",
+      "teacherId": "nguyen-thanh-loc",
+      "originalTeacherShort": "T.Lộc",
+      "scheduleSlot": "C6",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 1,
+          "endWeek": 15,
+          "weeks": 15,
+          "hoursPerWeek": 4,
+          "label": "15T x 4G = 60G"
+        }
+      ],
+      "status": "done",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "co-huu-bs-1",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-029",
+      "className": "QTM26TH",
+      "group": 2,
+      "studentCount": 25,
+      "coefficient": 1,
+      "subject": "Tin học Mos",
+      "theoryHours": 15,
+      "practiceHours": 45,
+      "room": "4.10",
+      "teacherId": "nguyen-thanh-loc",
+      "originalTeacherShort": "T.Lộc",
+      "scheduleSlot": "SC7",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 1,
+          "endWeek": 8,
+          "weeks": 8,
+          "hoursPerWeek": 8,
+          "label": "8T x 8G = 64G"
+        }
+      ],
+      "status": "done",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "co-huu-bs-1",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-030",
+      "className": "QTM24TH",
+      "group": 1,
+      "studentCount": 25,
+      "coefficient": 1,
+      "subject": "An toàn mạng",
+      "theoryHours": 30,
+      "practiceHours": 30,
+      "room": "4.4",
+      "teacherId": "nguyen-thanh-loc",
+      "originalTeacherShort": "T.Thắng",
+      "scheduleSlot": "C2,4",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 1,
+          "endWeek": 8,
+          "weeks": 8,
+          "hoursPerWeek": 8,
+          "label": "8T x 8G = 64G"
+        }
+      ],
+      "status": "done",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "co-huu-bs-1",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "LT"
+    },
+    {
+      "id": "asgn-031",
+      "className": "CĐT26TH",
+      "group": 3,
+      "studentCount": 19,
+      "coefficient": 1,
+      "subject": "Tin học căn bản",
+      "theoryHours": 15,
+      "practiceHours": 0,
+      "room": "2.6",
+      "teacherId": "nguyen-thanh-loc",
+      "originalTeacherShort": "T.Lộc",
+      "scheduleSlot": "S7",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 9,
+          "endWeek": 19,
+          "weeks": 11,
+          "hoursPerWeek": 4,
+          "label": "11T x 4G = 44G"
+        }
+      ],
+      "status": "teaching",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "co-huu-bs-1",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-032",
+      "className": "QTM24TH",
+      "group": 1,
+      "studentCount": 25,
+      "coefficient": 1,
+      "subject": "Đồ hoạ ứng dụng",
+      "theoryHours": 15,
+      "practiceHours": 30,
+      "room": "4.5",
+      "teacherId": "pham-thi-duyen",
+      "originalTeacherShort": "C.Duyên",
+      "scheduleSlot": "C3",
+      "teacherAvailableSlot": "S2,3,4",
+      "segments": [
+        {
+          "startWeek": 1,
+          "endWeek": 11,
+          "weeks": 11,
+          "hoursPerWeek": 4,
+          "label": "11T x 4G = 44G"
+        }
+      ],
+      "status": "done",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "hop-dong-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-033",
+      "className": "LTMT25TH",
+      "group": 1,
+      "studentCount": 31,
+      "coefficient": 1,
+      "subject": "Mạng căn bản",
+      "theoryHours": 30,
+      "practiceHours": 30,
+      "room": "3.6",
+      "teacherId": "pham-thi-duyen",
+      "originalTeacherShort": "C.Duyên",
+      "scheduleSlot": "SC5",
+      "teacherAvailableSlot": "C2,3,4",
+      "segments": [
+        {
+          "startWeek": 1,
+          "endWeek": 8,
+          "weeks": 8,
+          "hoursPerWeek": 8,
+          "label": "8T x 8G = 64G"
+        }
+      ],
+      "status": "done",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "hop-dong-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-034",
+      "className": "LTMT25TH",
+      "group": 1,
+      "studentCount": 31,
+      "coefficient": 1,
+      "subject": "Đồ họa ứng dụng",
+      "theoryHours": 45,
+      "practiceHours": 75,
+      "room": "4.5",
+      "teacherId": "pham-thi-duyen",
+      "originalTeacherShort": "C.Duyên",
+      "scheduleSlot": "SC7",
+      "teacherAvailableSlot": "S2,3,4",
+      "segments": [
+        {
+          "startWeek": 1,
+          "endWeek": 15,
+          "weeks": 15,
+          "hoursPerWeek": 8,
+          "label": "15T x 8G = 120G"
+        }
+      ],
+      "status": "teaching",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "hop-dong-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-035",
+      "className": "QTM25TH",
+      "group": 1,
+      "studentCount": 18,
+      "coefficient": 1,
+      "subject": "Hệ quản trị CSDL SQL",
+      "theoryHours": 30,
+      "practiceHours": 45,
+      "room": "3.6",
+      "teacherId": "pham-thi-duyen",
+      "originalTeacherShort": "C.Duyên",
+      "scheduleSlot": "S5,6",
+      "teacherAvailableSlot": "C2,3,4",
+      "segments": [
+        {
+          "startWeek": 10,
+          "endWeek": 18,
+          "weeks": 9,
+          "hoursPerWeek": 8,
+          "label": "9T x 8G = 72G"
+        }
+      ],
+      "status": "teaching",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "hop-dong-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-036",
+      "className": "CNTT24TH",
+      "group": 1,
+      "studentCount": 18,
+      "coefficient": 1,
+      "subject": "Hệ quản trị CSDL MS Access",
+      "theoryHours": 30,
+      "practiceHours": 75,
+      "room": "3.6",
+      "teacherId": "nguyen-cao-thong",
+      "originalTeacherShort": "T.Ái",
+      "scheduleSlot": "S2,3,4",
+      "teacherAvailableSlot": "SC5,6, S7",
+      "segments": [
+        {
+          "startWeek": 11,
+          "endWeek": 19,
+          "weeks": 9,
+          "hoursPerWeek": 12,
+          "label": "9T x 12G = 108G"
+        }
+      ],
+      "status": "teaching",
+      "isTeacherChanged": false,
+      "changeNote": "Thay thầy Trần Khắc Sâm",
+      "batchId": "hop-dong-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-037",
+      "className": "CNTT24TH",
+      "group": 2,
+      "studentCount": 21,
+      "coefficient": 1,
+      "subject": "Hệ quản trị CSDL MS Access",
+      "theoryHours": 30,
+      "practiceHours": 75,
+      "room": "3.6",
+      "teacherId": "nguyen-cao-thong",
+      "originalTeacherShort": "T.Ái",
+      "scheduleSlot": "C2,3,4",
+      "teacherAvailableSlot": "C2,3,4",
+      "segments": [
+        {
+          "startWeek": 11,
+          "endWeek": 19,
+          "weeks": 9,
+          "hoursPerWeek": 12,
+          "label": "9T x 12G = 108G"
+        }
+      ],
+      "status": "teaching",
+      "isTeacherChanged": false,
+      "changeNote": "Thay thầy Trần Khắc Sâm",
+      "batchId": "hop-dong-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-038",
+      "className": "CNTT24TH",
+      "group": 2,
+      "studentCount": 21,
+      "coefficient": 1,
+      "subject": "Lập trình Window",
+      "theoryHours": 45,
+      "practiceHours": 75,
+      "room": "3.4",
+      "teacherId": "vo-trieu-bao",
+      "originalTeacherShort": "T.Hải",
+      "scheduleSlot": "C2,3,4",
+      "teacherAvailableSlot": "C2,3",
+      "segments": [
+        {
+          "startWeek": 1,
+          "endWeek": 10,
+          "weeks": 10,
+          "hoursPerWeek": 12,
+          "label": "10T x 12G = 120G"
+        }
+      ],
+      "status": "done",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "hop-dong-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-039",
+      "className": "QTM24TH",
+      "group": 1,
+      "studentCount": 25,
+      "coefficient": 1,
+      "subject": "QTHT WebServer&Mail Server",
+      "theoryHours": 40,
+      "practiceHours": 65,
+      "room": "3.4",
+      "teacherId": "vo-trieu-bao",
+      "originalTeacherShort": "T.Hải",
+      "scheduleSlot": "S2,3,4",
+      "teacherAvailableSlot": "S2,3",
+      "segments": [
+        {
+          "startWeek": 12,
+          "endWeek": 20,
+          "weeks": 9,
+          "hoursPerWeek": 12,
+          "label": "9T x 12G = 108G"
+        }
+      ],
+      "status": "teaching",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "hop-dong-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-040",
+      "className": "QTM25TH",
+      "group": 2,
+      "studentCount": 20,
+      "coefficient": 1,
+      "subject": "Cơ sở dữ liệu",
+      "theoryHours": 10,
+      "practiceHours": 0,
+      "room": "3.4",
+      "teacherId": "vo-trieu-bao",
+      "originalTeacherShort": "T.Hải",
+      "scheduleSlot": "C5,6",
+      "teacherAvailableSlot": "C5,6",
+      "segments": [
+        {
+          "startWeek": 1,
+          "endWeek": 9,
+          "weeks": 9,
+          "hoursPerWeek": 8,
+          "label": "9T x 8G = 72G"
+        }
+      ],
+      "status": "done",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "hop-dong-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-041",
+      "className": "LTMT24TH",
+      "group": 1,
+      "studentCount": 23,
+      "coefficient": 1,
+      "subject": "HQT CSDL (MS SQL SERVER)",
+      "theoryHours": 30,
+      "practiceHours": 45,
+      "room": "2.6",
+      "teacherId": "nguyen-thi-tuyet-anh",
+      "originalTeacherShort": "C.T.Anh",
+      "scheduleSlot": "SC4",
+      "teacherAvailableSlot": "S5",
+      "segments": [
+        {
+          "startWeek": 1,
+          "endWeek": 9,
+          "weeks": 9,
+          "hoursPerWeek": 8,
+          "label": "9T x 8G = 72G"
+        }
+      ],
+      "status": "done",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "hop-dong-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-042",
+      "className": "QTM24TH",
+      "group": 1,
+      "studentCount": 25,
+      "coefficient": 1,
+      "subject": "Lập trình trực quan Access",
+      "theoryHours": 30,
+      "practiceHours": 90,
+      "room": "2.6",
+      "teacherId": "nguyen-thi-tuyet-anh",
+      "originalTeacherShort": "C.T.Anh",
+      "scheduleSlot": "SC3,4",
+      "teacherAvailableSlot": "S7",
+      "segments": [
+        {
+          "startWeek": 12,
+          "endWeek": 19,
+          "weeks": 8,
+          "hoursPerWeek": 16,
+          "label": "8T x 16G = 128G"
+        }
+      ],
+      "status": "teaching",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "hop-dong-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-043",
+      "className": "LTMT26TH",
+      "group": 1,
+      "studentCount": 23,
+      "coefficient": 1,
+      "subject": "Tin học căn bản",
+      "theoryHours": 15,
+      "practiceHours": 30,
+      "room": "3.5",
+      "teacherId": "dao-thuy-ha-quyen",
+      "originalTeacherShort": "C.Quyên",
+      "scheduleSlot": "S7",
+      "teacherAvailableSlot": "C3,4",
+      "segments": [
+        {
+          "startWeek": 1,
+          "endWeek": 11,
+          "weeks": 11,
+          "hoursPerWeek": 4,
+          "label": "11T x 4G = 44G"
+        }
+      ],
+      "status": "done",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "hop-dong-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-044",
+      "className": "LTMT26TH",
+      "group": 2,
+      "studentCount": 22,
+      "coefficient": 1,
+      "subject": "Tin học Mos",
+      "theoryHours": 15,
+      "practiceHours": 45,
+      "room": "3.5",
+      "teacherId": "dao-thuy-ha-quyen",
+      "originalTeacherShort": "C.Quyên",
+      "scheduleSlot": "C6",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 1,
+          "endWeek": 15,
+          "weeks": 15,
+          "hoursPerWeek": 4,
+          "label": "15T x 4G = 60G"
+        }
+      ],
+      "status": "teaching",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "hop-dong-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-045",
+      "className": "CNTT26TH",
+      "group": 2,
+      "studentCount": 25,
+      "coefficient": 1,
+      "subject": "Cấu trúc dữ liệu và giải thuật",
+      "theoryHours": 30,
+      "practiceHours": 45,
+      "room": "2.6",
+      "teacherId": "dao-thuy-ha-quyen",
+      "originalTeacherShort": "C.Quyên",
+      "scheduleSlot": "C5",
+      "teacherAvailableSlot": "S3",
+      "segments": [
+        {
+          "startWeek": 1,
+          "endWeek": 19,
+          "weeks": 19,
+          "hoursPerWeek": 4,
+          "label": "19T x 4G = 76G"
+        }
+      ],
+      "status": "teaching",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "hop-dong-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-046",
+      "className": "CNTT24TH",
+      "group": 1,
+      "studentCount": 18,
+      "coefficient": 1,
+      "subject": "Thiết kế WEB",
+      "theoryHours": 10,
+      "practiceHours": 75,
+      "room": "3.7",
+      "teacherId": "do-van-thien",
+      "originalTeacherShort": "T.Tuấn",
+      "scheduleSlot": "C2,3,4",
+      "teacherAvailableSlot": "C2,3",
+      "segments": [
+        {
+          "startWeek": 1,
+          "endWeek": 9,
+          "weeks": 9,
+          "hoursPerWeek": 12,
+          "label": "9T x 12G = 108G"
+        }
+      ],
+      "status": "done",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "hop-dong-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-047",
+      "className": "CNTT25TH",
+      "group": 1,
+      "studentCount": 16,
+      "coefficient": 1,
+      "subject": "Lập trình HĐT (Console)",
+      "theoryHours": 30,
+      "practiceHours": 30,
+      "room": "3.7",
+      "teacherId": "do-van-thien",
+      "originalTeacherShort": "T.Tuấn",
+      "scheduleSlot": "S5,6,7",
+      "teacherAvailableSlot": "S5,6,7",
+      "segments": [
+        {
+          "startWeek": 10,
+          "endWeek": 14,
+          "weeks": 5,
+          "hoursPerWeek": 12,
+          "label": "5T x 12G = 60G"
+        }
+      ],
+      "status": "unscheduled",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "hop-dong-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-048",
+      "className": "CNTT25TH",
+      "group": 2,
+      "studentCount": 19,
+      "coefficient": 1,
+      "subject": "Lập trình HĐT (Console)",
+      "theoryHours": 30,
+      "practiceHours": 30,
+      "room": "3.7",
+      "teacherId": "do-van-thien",
+      "originalTeacherShort": "T.Tuấn",
+      "scheduleSlot": "C5,6,7",
+      "teacherAvailableSlot": "C2,3,4",
+      "segments": [
+        {
+          "startWeek": 10,
+          "endWeek": 14,
+          "weeks": 5,
+          "hoursPerWeek": 12,
+          "label": "5T x 12G = 60G"
+        }
+      ],
+      "status": "unscheduled",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "hop-dong-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-049",
+      "className": "LTMT26TH",
+      "group": 2,
+      "studentCount": 22,
+      "coefficient": 1,
+      "subject": "Kỹ thuật lập trình",
+      "theoryHours": 30,
+      "practiceHours": 30,
+      "room": "3.8",
+      "teacherId": "vu-thi-hanh",
+      "originalTeacherShort": "C.Hạnh",
+      "scheduleSlot": "C7;SC7",
+      "teacherAvailableSlot": "S3",
+      "segments": [
+        {
+          "startWeek": 9,
+          "endWeek": 11,
+          "weeks": 3,
+          "hoursPerWeek": 4,
+          "label": "3Tx4G=12G"
+        },
+        {
+          "startWeek": 12,
+          "endWeek": 17,
+          "weeks": 6,
+          "hoursPerWeek": 8,
+          "label": "6T x 8G = 48G"
+        }
+      ],
+      "status": "unscheduled",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "hop-dong-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "LT"
+    },
+    {
+      "id": "asgn-050",
+      "className": "QTM26TH",
+      "group": 1,
+      "studentCount": 25,
+      "coefficient": 1,
+      "subject": "Tin học Mos",
+      "theoryHours": 15,
+      "practiceHours": 45,
+      "room": "3.5",
+      "teacherId": "vu-thi-hanh",
+      "originalTeacherShort": "C.Hạnh",
+      "scheduleSlot": "SC7",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 1,
+          "endWeek": 8,
+          "weeks": 8,
+          "hoursPerWeek": 8,
+          "label": "8T x 8G = 64G"
+        }
+      ],
+      "status": "done",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "hop-dong-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-051",
+      "className": "CNTT25TH",
+      "group": 1,
+      "studentCount": 16,
+      "coefficient": 1,
+      "subject": "Nguyên lý hệ điều hành",
+      "theoryHours": 30,
+      "practiceHours": 45,
+      "room": "4.4",
+      "teacherId": "cao-thi-hong-sanh",
+      "originalTeacherShort": "Sanh",
+      "scheduleSlot": "C5,6,7",
+      "teacherAvailableSlot": "S6",
+      "segments": [
+        {
+          "startWeek": 10,
+          "endWeek": 15,
+          "weeks": 6,
+          "hoursPerWeek": 12,
+          "label": "6T x 12G = 72G"
+        }
+      ],
+      "status": "teaching",
+      "isTeacherChanged": true,
+      "changeNote": "",
+      "batchId": "hop-dong-chinh",
+      "activeInProgress": false,
+      "supersededByBatchId": "hop-dong-bs-2",
+      "roomType": "LT"
+    },
+    {
+      "id": "asgn-052",
+      "className": "CNTT25TH",
+      "group": 2,
+      "studentCount": 19,
+      "coefficient": 1,
+      "subject": "Nguyên lý hệ điều hành",
+      "theoryHours": 30,
+      "practiceHours": 45,
+      "room": "4.4",
+      "teacherId": "cao-thi-hong-sanh",
+      "originalTeacherShort": "Sanh",
+      "scheduleSlot": "S5,6,7",
+      "teacherAvailableSlot": "C6",
+      "segments": [
+        {
+          "startWeek": 10,
+          "endWeek": 15,
+          "weeks": 6,
+          "hoursPerWeek": 12,
+          "label": "6T x 12G = 72G"
+        }
+      ],
+      "status": "unscheduled",
+      "isTeacherChanged": true,
+      "changeNote": "",
+      "batchId": "hop-dong-chinh",
+      "activeInProgress": false,
+      "supersededByBatchId": "hop-dong-bs-2",
+      "roomType": "LT"
+    },
+    {
+      "id": "asgn-053",
+      "className": "CNTT25TH",
+      "group": 2,
+      "studentCount": 19,
+      "coefficient": 1,
+      "subject": "Lắp ráp và cài đặt máy tính",
+      "theoryHours": 30,
+      "practiceHours": 60,
+      "room": "4.4",
+      "teacherId": "tran-van-dai",
+      "originalTeacherShort": "T.Đại",
+      "scheduleSlot": "C5,7",
+      "teacherAvailableSlot": "S2",
+      "segments": [
+        {
+          "startWeek": 1,
+          "endWeek": 11,
+          "weeks": 11,
+          "hoursPerWeek": 8,
+          "label": "11T x 8G = 88G"
+        }
+      ],
+      "status": "teaching",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "hop-dong-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "LT"
+    },
+    {
+      "id": "asgn-054",
+      "className": "CNTT26TH",
+      "group": 2,
+      "studentCount": 25,
+      "coefficient": 1,
+      "subject": "Lắp ráp cài đặt máy tính",
+      "theoryHours": 30,
+      "practiceHours": 45,
+      "room": "4.10",
+      "teacherId": "tran-van-dai",
+      "originalTeacherShort": "T.Đức",
+      "scheduleSlot": "SC7",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 12,
+          "endWeek": 20,
+          "weeks": 9,
+          "hoursPerWeek": 8,
+          "label": "9T x 8G = 72G"
+        }
+      ],
+      "status": "unscheduled",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "hop-dong-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-055",
+      "className": "CĐT26TH",
+      "group": 1,
+      "studentCount": 19,
+      "coefficient": 1,
+      "subject": "Tin học căn bản",
+      "theoryHours": 0,
+      "practiceHours": 30,
+      "room": "4.5",
+      "teacherId": "tran-van-dai",
+      "originalTeacherShort": "T.Đức",
+      "scheduleSlot": "SC5",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 12,
+          "endWeek": 17,
+          "weeks": 6,
+          "hoursPerWeek": 8,
+          "label": "6T x 8G = 48G"
+        }
+      ],
+      "status": "teaching",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "hop-dong-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-056",
+      "className": "QTM25TH",
+      "group": 1,
+      "studentCount": 18,
+      "coefficient": 1,
+      "subject": "Nguyên lý hệ điều hành",
+      "theoryHours": 30,
+      "practiceHours": 45,
+      "room": "3.8",
+      "teacherId": "trinh-dinh-thang",
+      "originalTeacherShort": "T.Thắng",
+      "scheduleSlot": "C5,6,7",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 10,
+          "endWeek": 15,
+          "weeks": 6,
+          "hoursPerWeek": 12,
+          "label": "6T x 12G = 72G"
+        }
+      ],
+      "status": "unscheduled",
+      "isTeacherChanged": true,
+      "changeNote": "",
+      "batchId": "hop-dong-chinh",
+      "activeInProgress": false,
+      "supersededByBatchId": "hop-dong-bs-2",
+      "roomType": "LT"
+    },
+    {
+      "id": "asgn-057",
+      "className": "QTM25TH",
+      "group": 2,
+      "studentCount": 20,
+      "coefficient": 1,
+      "subject": "Hệ Quản trị CSDL SQL",
+      "theoryHours": 30,
+      "practiceHours": 45,
+      "room": "3.5",
+      "teacherId": "vo-thi-kim-lien",
+      "originalTeacherShort": "C.Liên",
+      "scheduleSlot": "C5,6",
+      "teacherAvailableSlot": "C6",
+      "segments": [
+        {
+          "startWeek": 10,
+          "endWeek": 18,
+          "weeks": 9,
+          "hoursPerWeek": 8,
+          "label": "9T x 8G = 72G"
+        }
+      ],
+      "status": "teaching",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "hop-dong-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-058",
+      "className": "QTM25TH",
+      "group": 2,
+      "studentCount": 20,
+      "coefficient": 1,
+      "subject": "Nguyên lý hệ điều hành",
+      "theoryHours": 30,
+      "practiceHours": 45,
+      "room": "3.8",
+      "teacherId": "vo-thi-kim-lien",
+      "originalTeacherShort": "C.Liên",
+      "scheduleSlot": "S5,6,7",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 10,
+          "endWeek": 15,
+          "weeks": 6,
+          "hoursPerWeek": 12,
+          "label": "6T x 12G = 72G"
+        }
+      ],
+      "status": "teaching",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "hop-dong-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "LT"
+    },
+    {
+      "id": "asgn-059",
+      "className": "LTMT26TH",
+      "group": 1,
+      "studentCount": 23,
+      "coefficient": 1,
+      "subject": "Kỹ thuật lập trình",
+      "theoryHours": 30,
+      "practiceHours": 30,
+      "room": "4.4",
+      "teacherId": "vo-thi-kim-lien",
+      "originalTeacherShort": "C.Liên",
+      "scheduleSlot": "SC6",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 1,
+          "endWeek": 8,
+          "weeks": 8,
+          "hoursPerWeek": 8,
+          "label": "8T x 8G = 64G"
+        }
+      ],
+      "status": "done",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "hop-dong-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "LT"
+    },
+    {
+      "id": "asgn-060",
+      "className": "CNTT26TH",
+      "group": 2,
+      "studentCount": 25,
+      "coefficient": 1,
+      "subject": "Kỹ thuật lập trình",
+      "theoryHours": 30,
+      "practiceHours": 30,
+      "room": "3.4",
+      "teacherId": "vo-thi-kim-lien",
+      "originalTeacherShort": "C.Liên",
+      "scheduleSlot": "SC7",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 1,
+          "endWeek": 8,
+          "weeks": 8,
+          "hoursPerWeek": 8,
+          "label": "8T x 8G = 64G"
+        }
+      ],
+      "status": "done",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "hop-dong-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-061",
+      "className": "QTM26TH",
+      "group": 1,
+      "studentCount": 25,
+      "coefficient": 1,
+      "subject": "Kỹ thuật lập trình",
+      "theoryHours": 30,
+      "practiceHours": 30,
+      "room": "4.15",
+      "teacherId": "vo-thi-kim-lien",
+      "originalTeacherShort": "C.Liên",
+      "scheduleSlot": "C7;SC7",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 9,
+          "endWeek": 15,
+          "weeks": 7,
+          "hoursPerWeek": 4,
+          "label": "7T x 4G = 28G"
+        },
+        {
+          "startWeek": 16,
+          "endWeek": 19,
+          "weeks": 4,
+          "hoursPerWeek": 8,
+          "label": "4T x 8G = 32G"
+        }
+      ],
+      "status": "teaching",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "hop-dong-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-062",
+      "className": "CNTT25TH",
+      "group": 1,
+      "studentCount": 16,
+      "coefficient": 1,
+      "subject": "Cơ sở dữ liệu",
+      "theoryHours": 30,
+      "practiceHours": 45,
+      "room": "3.8",
+      "teacherId": "cao-hung-thien-bao",
+      "originalTeacherShort": "T.Th.Bảo",
+      "scheduleSlot": "C6,7",
+      "teacherAvailableSlot": "S6",
+      "segments": [
+        {
+          "startWeek": 1,
+          "endWeek": 9,
+          "weeks": 9,
+          "hoursPerWeek": 8,
+          "label": "9T x 8G = 72G"
+        }
+      ],
+      "status": "teaching",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "hop-dong-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "LT"
+    },
+    {
+      "id": "asgn-063",
+      "className": "CNTT25TH",
+      "group": 2,
+      "studentCount": 19,
+      "coefficient": 1,
+      "subject": "Cơ sở dữ liệu",
+      "theoryHours": 30,
+      "practiceHours": 45,
+      "room": "3.8",
+      "teacherId": "cao-hung-thien-bao",
+      "originalTeacherShort": "T.Th.Bảo",
+      "scheduleSlot": "S6,7",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 1,
+          "endWeek": 9,
+          "weeks": 9,
+          "hoursPerWeek": 8,
+          "label": "9T x 8G = 72G"
+        }
+      ],
+      "status": "teaching",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "hop-dong-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "LT"
+    },
+    {
+      "id": "asgn-064",
+      "className": "CNTT26TH",
+      "group": 1,
+      "studentCount": 25,
+      "coefficient": 1,
+      "subject": "Cấu trúc dữ liệu và giải thuật",
+      "theoryHours": 30,
+      "practiceHours": 45,
+      "room": "4.4",
+      "teacherId": "cao-hung-thien-bao",
+      "originalTeacherShort": "T.Th.Bảo",
+      "scheduleSlot": "SC7",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 10,
+          "endWeek": 18,
+          "weeks": 9,
+          "hoursPerWeek": 8,
+          "label": "9T x 8G = 72G"
+        }
+      ],
+      "status": "unscheduled",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "hop-dong-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "LT"
+    },
+    {
+      "id": "asgn-065",
+      "className": "CNTT26TH",
+      "group": 1,
+      "studentCount": 25,
+      "coefficient": 1,
+      "subject": "Tin học Mos",
+      "theoryHours": 15,
+      "practiceHours": 45,
+      "room": "3.4",
+      "teacherId": "tran-nhu-nguyen",
+      "originalTeacherShort": "C.Hạnh",
+      "scheduleSlot": "C6",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 1,
+          "endWeek": 15,
+          "weeks": 15,
+          "hoursPerWeek": 4,
+          "label": "15T x 4G = 60G"
+        }
+      ],
+      "status": "teaching",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "hop-dong-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-066",
+      "className": "QTM26TH",
+      "group": 2,
+      "studentCount": 25,
+      "coefficient": 1,
+      "subject": "Kỹ thuật lập trình",
+      "theoryHours": 30,
+      "practiceHours": 30,
+      "room": "3.8",
+      "teacherId": "tran-nhu-nguyen",
+      "originalTeacherShort": "C.Hạnh",
+      "scheduleSlot": "S6",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 1,
+          "endWeek": 15,
+          "weeks": 15,
+          "hoursPerWeek": 4,
+          "label": "15T x 4G = 60G"
+        }
+      ],
+      "status": "teaching",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "hop-dong-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "LT"
+    },
+    {
+      "id": "asgn-067",
+      "className": "CNTT26TH",
+      "group": 1,
+      "studentCount": 25,
+      "coefficient": 1,
+      "subject": "Lắp ráp cài đặt máy tính",
+      "theoryHours": 0,
+      "practiceHours": 45,
+      "room": "4.10",
+      "teacherId": "tran-nhu-nguyen",
+      "originalTeacherShort": "T.Lộc",
+      "scheduleSlot": "SC56",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 16,
+          "endWeek": 20,
+          "weeks": 5,
+          "hoursPerWeek": 16,
+          "label": "5T x 16G = 80G"
+        }
+      ],
+      "status": "unscheduled",
+      "isTeacherChanged": false,
+      "changeNote": "",
+      "batchId": "hop-dong-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-068",
+      "className": "CĐT26TH",
+      "group": 3,
+      "studentCount": 19,
+      "coefficient": 1,
+      "subject": "Tin học căn bản",
+      "theoryHours": 15,
+      "practiceHours": 0,
+      "room": "2.6",
+      "teacherId": "tran-nhu-nguyen",
+      "originalTeacherShort": "T.Lộc",
+      "scheduleSlot": "S7",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 9,
+          "endWeek": 19,
+          "weeks": 11,
+          "hoursPerWeek": 4,
+          "label": "11T x 4G = 44G"
+        }
+      ],
+      "status": "teaching",
+      "isTeacherChanged": true,
+      "changeNote": "",
+      "batchId": "hop-dong-chinh",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "TH"
+    },
+    {
+      "id": "asgn-069",
+      "className": "CNTT25TH",
+      "group": 1,
+      "studentCount": 16,
+      "coefficient": 1,
+      "subject": "Nguyên lý hệ điều hành",
+      "theoryHours": 30,
+      "practiceHours": 45,
+      "room": "4.4",
+      "teacherId": "nguyen-thanh-tuan",
+      "originalTeacherShort": "Sanh",
+      "scheduleSlot": "C5,6,7",
+      "teacherAvailableSlot": "S6",
+      "segments": [
+        {
+          "startWeek": 10,
+          "endWeek": 15,
+          "weeks": 6,
+          "hoursPerWeek": 12,
+          "label": "6T x 12G = 72G"
+        }
+      ],
+      "status": "teaching",
+      "isTeacherChanged": true,
+      "changeNote": "Thay cô Cao Thị Hồng Sanh",
+      "batchId": "hop-dong-bs-2",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "LT"
+    },
+    {
+      "id": "asgn-070",
+      "className": "CNTT25TH",
+      "group": 2,
+      "studentCount": 19,
+      "coefficient": 1,
+      "subject": "Nguyên lý hệ điều hành",
+      "theoryHours": 30,
+      "practiceHours": 45,
+      "room": "4.4",
+      "teacherId": "nguyen-thanh-tuan",
+      "originalTeacherShort": "Sanh",
+      "scheduleSlot": "S5,6,7",
+      "teacherAvailableSlot": "C6",
+      "segments": [
+        {
+          "startWeek": 10,
+          "endWeek": 15,
+          "weeks": 6,
+          "hoursPerWeek": 12,
+          "label": "6T x 12G = 72G"
+        }
+      ],
+      "status": "unscheduled",
+      "isTeacherChanged": true,
+      "changeNote": "Thay cô Cao Thị Hồng Sanh",
+      "batchId": "hop-dong-bs-2",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "LT"
+    },
+    {
+      "id": "asgn-071",
+      "className": "QTM25TH",
+      "group": 1,
+      "studentCount": 18,
+      "coefficient": 1,
+      "subject": "Nguyên lý hệ điều hành",
+      "theoryHours": 30,
+      "practiceHours": 45,
+      "room": "3.8",
+      "teacherId": "nguyen-thanh-tuan",
+      "originalTeacherShort": "T.Thắng",
+      "scheduleSlot": "C5,6,7",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 10,
+          "endWeek": 15,
+          "weeks": 6,
+          "hoursPerWeek": 12,
+          "label": "6T x 12G = 72G"
+        }
+      ],
+      "status": "unscheduled",
+      "isTeacherChanged": true,
+      "changeNote": "Thay thầy Trịnh Đình Thắng",
+      "batchId": "hop-dong-bs-2",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "LT"
+    },
+    {
+      "id": "asgn-072",
+      "className": "QTM25TH",
+      "group": 1,
+      "studentCount": 18,
+      "coefficient": 1,
+      "subject": "Anh văn chuyên ngành (AVCN)",
+      "theoryHours": 30,
+      "practiceHours": 30,
+      "room": "VH",
+      "teacherId": "khoa-van-hoa",
+      "originalTeacherShort": "VH",
+      "scheduleSlot": "VH",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 1,
+          "endWeek": 1,
+          "weeks": 0,
+          "hoursPerWeek": 0,
+          "label": "CHUYỂN KHOA VH",
+          "isTransfer": true
+        }
+      ],
+      "status": "transfer",
+      "isTeacherChanged": false,
+      "changeNote": "Chuyển Khoa Văn hóa phụ trách",
+      "batchId": "chuyen-khoa",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "NONE"
+    },
+    {
+      "id": "asgn-073",
+      "className": "QTM25TH",
+      "group": 2,
+      "studentCount": 20,
+      "coefficient": 1,
+      "subject": "Anh văn chuyên ngành (AVCN)",
+      "theoryHours": 30,
+      "practiceHours": 30,
+      "room": "VH",
+      "teacherId": "khoa-van-hoa",
+      "originalTeacherShort": "VH",
+      "scheduleSlot": "VH",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 1,
+          "endWeek": 1,
+          "weeks": 0,
+          "hoursPerWeek": 0,
+          "label": "CHUYỂN KHOA VH",
+          "isTransfer": true
+        }
+      ],
+      "status": "transfer",
+      "isTeacherChanged": false,
+      "changeNote": "Chuyển Khoa Văn hóa phụ trách",
+      "batchId": "chuyen-khoa",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "NONE"
+    },
+    {
+      "id": "asgn-074",
+      "className": "CNTT25TH",
+      "group": 1,
+      "studentCount": 16,
+      "coefficient": 1,
+      "subject": "Anh văn chuyên ngành (AVCN)",
+      "theoryHours": 30,
+      "practiceHours": 30,
+      "room": "VH",
+      "teacherId": "khoa-van-hoa",
+      "originalTeacherShort": "VH",
+      "scheduleSlot": "VH",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 1,
+          "endWeek": 1,
+          "weeks": 0,
+          "hoursPerWeek": 0,
+          "label": "CHUYỂN KHOA VH",
+          "isTransfer": true
+        }
+      ],
+      "status": "transfer",
+      "isTeacherChanged": false,
+      "changeNote": "Chuyển Khoa Văn hóa phụ trách",
+      "batchId": "chuyen-khoa",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "NONE"
+    },
+    {
+      "id": "asgn-075",
+      "className": "CNTT25TH",
+      "group": 2,
+      "studentCount": 19,
+      "coefficient": 1,
+      "subject": "Anh văn chuyên ngành (AVCN)",
+      "theoryHours": 30,
+      "practiceHours": 30,
+      "room": "VH",
+      "teacherId": "khoa-van-hoa",
+      "originalTeacherShort": "VH",
+      "scheduleSlot": "VH",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 1,
+          "endWeek": 1,
+          "weeks": 0,
+          "hoursPerWeek": 0,
+          "label": "CHUYỂN KHOA VH",
+          "isTransfer": true
+        }
+      ],
+      "status": "transfer",
+      "isTeacherChanged": false,
+      "changeNote": "Chuyển Khoa Văn hóa phụ trách",
+      "batchId": "chuyen-khoa",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "NONE"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "room-3-4",
+      "name": "3.4",
+      "type": "TH",
+      "capacity": 30,
+      "note": "Phòng Thực hành (CSDL / Web PHP)"
+    },
+    {
+      "id": "room-3-5",
+      "name": "3.5",
+      "type": "TH",
+      "capacity": 30,
+      "note": "Phòng Thực hành (Tin học / Đa năng)"
+    },
+    {
+      "id": "room-3-6",
+      "name": "3.6",
+      "type": "TH",
+      "capacity": 30,
+      "note": "Phòng Thực hành (Mạng)"
+    },
+    {
+      "id": "room-3-7",
+      "name": "3.7",
+      "type": "TH",
+      "capacity": 30,
+      "note": "Phòng Thực hành (Web / Lập trình)"
+    },
+    {
+      "id": "room-4-5",
+      "name": "4.5",
+      "type": "TH",
+      "capacity": 30,
+      "note": "Phòng Thực hành (Linux / Đồ họa)"
+    },
+    {
+      "id": "room-2-6",
+      "name": "2.6",
+      "type": "TH",
+      "capacity": 30,
+      "note": "Phòng Thực hành (Tin học / Đa năng)"
+    },
+    {
+      "id": "room-4-4",
+      "name": "4.4",
+      "type": "LT",
+      "capacity": 40,
+      "note": "Phòng Lý thuyết / Phần cứng"
+    },
+    {
+      "id": "room-3-8",
+      "name": "3.8",
+      "type": "LT",
+      "capacity": 40,
+      "note": "Phòng Lý thuyết"
+    },
+    {
+      "id": "room-3-9",
+      "name": "3.9",
+      "type": "LT",
+      "capacity": 40,
+      "note": "Phòng Lý thuyết"
+    },
+    {
+      "id": "room-tuyen-sinh",
+      "name": "tuyển sinh",
+      "type": "LT",
+      "capacity": 40,
+      "note": "Phòng Lý thuyết dự phòng"
+    }
+  ]
+}

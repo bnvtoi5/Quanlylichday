@@ -1,0 +1,261 @@
+import React from 'react';
+
+const STATUS_BAR_STYLES = {
+  completed: 'bg-emerald-100/95 border-emerald-500 text-emerald-950',
+  in_progress: 'bg-sky-100/95 border-sky-500 text-sky-950',
+  upcoming: 'bg-slate-100 border-slate-400 text-slate-700',
+  unscheduled: 'bg-rose-50/95 border-rose-500 text-rose-900 border-dashed',
+  transfer: 'bg-indigo-50 border-indigo-400 text-indigo-900',
+  default: 'bg-indigo-100/90 border-indigo-600 text-indigo-950',
+};
+
+/**
+ * Renders the week header rows (Tháng, Tuần, Từ ngày, Đến ngày) for the Gantt table
+ */
+export function GanttHeaderMonthRow({ monthGroups }) {
+  return monthGroups.map((mg, idx) => (
+    <th
+      key={`${mg.year}-${mg.month}-${idx}`}
+      colSpan={mg.span}
+      className="bg-slate-100 text-slate-800 text-[10px] font-bold py-0.5 text-center whitespace-nowrap overflow-hidden"
+    >
+      {mg.span >= 3 ? `Tháng ${mg.label}` : `T${mg.label}`}
+    </th>
+  ));
+}
+
+export function GanttHeaderWeekRow({ weeks, currentWeek, weekWidth = 26 }) {
+  return weeks.map((w) => {
+    const isCurrent = w.weekNum === currentWeek;
+    const hasDayOff = w.weekDayOffs && w.weekDayOffs.length > 0;
+    const dayOffTitle = hasDayOff
+      ? `\nNgày lễ: ${w.weekDayOffs.map((d) => `${d.label} (T${d.day} ${d.session})`).join('; ')}`
+      : '';
+    return (
+      <th
+        key={w.weekNum}
+        style={{ width: `${weekWidth}px`, minWidth: `${weekWidth}px`, maxWidth: `${weekWidth}px` }}
+        className={`relative text-[10px] font-bold py-0.5 text-center p-0 ${
+          isCurrent
+            ? 'bg-indigo-600 text-white'
+            : w.holiday
+            ? 'bg-orange-200 text-orange-950'
+            : hasDayOff
+            ? 'bg-amber-100 text-amber-950'
+            : 'bg-slate-50 text-slate-700'
+        }`}
+        title={`Tuần ${w.weekNum}: ${w.startDay}/${w.month} - ${w.endDay}/${w.end.getMonth() + 1}${dayOffTitle}`}
+      >
+        {w.weekNum}
+        {hasDayOff && (
+          <span className="no-print absolute top-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-orange-600" />
+        )}
+      </th>
+    );
+  });
+}
+
+export function GanttHeaderDateRow({ weeks, which, currentWeek, weekWidth = 26 }) {
+  return weeks.map((w) => {
+    const isCurrent = w.weekNum === currentWeek;
+    const val = which === 'start' ? w.startDay : w.endDay;
+    return (
+      <th
+        key={`${which}-${w.weekNum}`}
+        style={{ width: `${weekWidth}px`, minWidth: `${weekWidth}px`, maxWidth: `${weekWidth}px` }}
+        className={`text-[9.5px] font-semibold py-0.5 text-center p-0 ${
+          isCurrent
+            ? 'bg-indigo-100 text-indigo-900'
+            : w.holiday
+            ? 'bg-orange-100 text-orange-900'
+            : 'bg-indigo-50 text-slate-700'
+        }`}
+      >
+        {val}
+      </th>
+    );
+  });
+}
+
+/**
+ * Renders a single row's timeline cells using 100% proportional CSS Grid (1fr per week) & percentage positioning
+ * so vertical borders and Gantt bars align with 0px drift against the header at every zoom level!
+ */
+export function GanttTimelineRowCells({
+  weeks,
+  segments = [],
+  currentWeek,
+  status = 'default',
+  useStatusColor = false,
+  onClickBar,
+  isTotalRow = false,
+  customText = null,
+  remainderInfo = null,
+  showRemainderHints = true,
+  weekWidth = 26,
+}) {
+  const totalCols = weeks.length;
+  const barStyle = useStatusColor
+    ? STATUS_BAR_STYLES[status] || STATUS_BAR_STYLES.default
+    : STATUS_BAR_STYLES.default;
+
+  const lastNormalIdx = (segments || []).reduce(
+    (acc, s, idx) => (!s.isTransfer ? idx : acc),
+    -1
+  );
+
+  return (
+    <td
+      colSpan={totalCols}
+      className="p-0 relative align-middle"
+      style={{ width: `${totalCols * weekWidth}px`, minWidth: `${totalCols * weekWidth}px` }}
+    >
+      {/* Background week grid — proportional 1fr columns lock 1:1 with header borders */}
+      <div
+        className="grid w-full h-full min-h-[26px]"
+        style={{ gridTemplateColumns: `repeat(${totalCols}, minmax(0, 1fr))` }}
+      >
+        {weeks.map((w) => {
+          const isCurrent = w.weekNum === currentWeek;
+          return (
+            <div
+              key={w.weekNum}
+              className={`border-r border-slate-200/80 last:border-r-0 h-full box-border ${
+                w.holiday
+                  ? 'bg-orange-200/80'
+                  : isCurrent
+                  ? 'bg-indigo-50/80'
+                  : isTotalRow
+                  ? 'bg-slate-50'
+                  : ''
+              }`}
+            />
+          );
+        })}
+      </div>
+
+      {/* Custom text (e.g. "Không tham gia" / "Tham gia") */}
+      {customText && (
+        <div className="absolute inset-0 flex items-center pl-2 pointer-events-none">
+          <span className="text-[10px] font-medium italic text-slate-500 bg-white/85 px-1.5 py-0.5 rounded">
+            {customText}
+          </span>
+        </div>
+      )}
+
+      {/* Gantt Segment Bars — percentage positioned to stay 100% locked to columns */}
+      {!isTotalRow &&
+        (segments || []).map((seg, idx) => {
+          if (seg.isTransfer) {
+            return (
+              <div
+                key={idx}
+                className="absolute inset-y-0.5 left-1 flex items-center pointer-events-none"
+              >
+                <span className="text-[9.5px] font-bold tracking-wide px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 border border-sky-300">
+                  {seg.label || 'CHUYỂN KHOA VH'}
+                </span>
+              </div>
+            );
+          }
+
+          const startW = Math.max(1, Number(seg.startWeek) || 1);
+          const endW = Math.min(totalCols, Number(seg.endWeek) || startW);
+          if (startW > totalCols) return null;
+
+          const startFrac = Math.max(0, Math.min(0.95, Number(seg.startFrac) || 0));
+          const endFrac =
+            seg.endFrac != null && Number(seg.endFrac) > 0
+              ? Math.min(1, Number(seg.endFrac))
+              : 1;
+
+          const leftPct = ((startW - 1 + startFrac) / totalCols) * 100;
+          const spanPct = Math.max(
+            (0.4 / totalCols) * 100,
+            ((endW - startW + endFrac - startFrac) / totalCols) * 100
+          );
+
+          const isLastSeg = idx === lastNormalIdx;
+          const showMergeBadge =
+            showRemainderHints && isLastSeg && remainderInfo?.kind === 'merge_last';
+
+          const handoffNote = seg.handoffWeek
+            ? `\nChuyển giao đồng giảng trong Tuần ${seg.handoffWeek} (nối sát, không dư buổi)`
+            : '';
+
+          return (
+            <button
+              key={idx}
+              type="button"
+              onClick={onClickBar}
+              title={
+                showMergeBadge
+                  ? `Tuần ${seg.startWeek} → Tuần ${seg.endWeek}: ${seg.label}\n${remainderInfo.tooltip}`
+                  : `Tuần ${seg.startWeek} → Tuần ${seg.endWeek}: ${seg.label}${handoffNote}`
+              }
+              style={{
+                left: `calc(${leftPct}% + 1px)`,
+                width: `calc(${spanPct}% - 2px)`,
+              }}
+              className={`absolute top-0.5 bottom-0.5 rounded-[3px] border-b-2 border px-1 flex items-center justify-between gap-0.5 text-[9.5px] font-bold leading-none transition-all hover:brightness-95 hover:shadow-sm cursor-pointer overflow-hidden whitespace-nowrap ${barStyle}`}
+            >
+              <span className="truncate">{seg.label}</span>
+              <span className="shrink-0 flex items-center gap-0.5">
+                {showMergeBadge && (
+                  <span className="no-print text-[8.5px] font-extrabold px-1 py-0.5 rounded bg-emerald-600 text-white leading-none">
+                    5t
+                  </span>
+                )}
+                <span className="text-[8px] opacity-80">▶</span>
+              </span>
+            </button>
+          );
+        })}
+
+      {/* Per-week absence / school day-off markers on the bar */}
+      {!isTotalRow &&
+        showRemainderHints &&
+        Object.entries(remainderInfo?.disruptions?.markersByWeek || {}).map(([wkStr, items]) => {
+          const wk = Number(wkStr);
+          if (wk < 1 || wk > totalCols || !items.length) return null;
+          const hasUnmadeAbsence = items.some((x) => x.kind === 'absence');
+          const hasHoliday = items.some((x) => x.kind === 'holiday');
+          const dotColor = hasUnmadeAbsence
+            ? 'bg-red-600 ring-white'
+            : hasHoliday
+            ? 'bg-orange-500 ring-white'
+            : 'bg-emerald-600 ring-white';
+          const centerPct = ((wk - 0.5) / totalCols) * 100;
+          return (
+            <button
+              key={`mk-${wk}`}
+              type="button"
+              onClick={onClickBar}
+              title={`Tuần ${wk}:\n${items.map((x) => '• ' + x.text).join('\n')}`}
+              style={{ left: `calc(${centerPct}% - 4px)` }}
+              className={`no-print absolute top-0.5 w-2 h-2 rounded-full ring-1 z-10 cursor-pointer ${dotColor}`}
+            />
+          );
+        })}
+
+      {/* Spillover Tail for +2G / +3G / missed-session leftover in next teaching week */}
+      {!isTotalRow &&
+        showRemainderHints &&
+        remainderInfo?.kind === 'next_week' &&
+        remainderInfo.spilloverWeek <= totalCols && (
+          <button
+            type="button"
+            onClick={onClickBar}
+            title={remainderInfo.tooltip}
+            style={{
+              left: `calc(${((remainderInfo.spilloverWeek - 1) / totalCols) * 100}% + 1px)`,
+              width: `calc(${(1 / totalCols) * 100}% - 2px)`,
+            }}
+            className="no-print absolute top-0.5 bottom-0.5 rounded-[3px] border border-dashed border-amber-500 bg-amber-50/95 text-amber-900 text-[8.5px] font-extrabold flex items-center justify-center leading-none hover:bg-amber-100 cursor-pointer"
+          >
+            +{remainderInfo.remainder}
+          </button>
+        )}
+    </td>
+  );
+}
