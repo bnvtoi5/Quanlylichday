@@ -618,23 +618,48 @@
       "subject": "TIN HỌC CĂN BẢN",
       "theoryHours": 15,
       "practiceHours": 30,
-      "room": "206",
+      "room": "4.5",
       "teacherId": "luong-xuan-quang",
       "originalTeacherShort": "T.Quang",
-      "scheduleSlot": "",
-      "teacherAvailableSlot": "",
+      "scheduleSlot": "S6;SC6;C2,S6;SC6",
+      "teacherAvailableSlot": "T14-16: S6; T17: SC6; T18: C2,S6; T19-20: SC6 (C6 T20 dạy 5t)",
       "segments": [
         {
-          "startWeek": 10,
-          "endWeek": 20,
-          "weeks": 11,
+          "startWeek": 14,
+          "endWeek": 16,
+          "weeks": 3,
           "hoursPerWeek": 4,
-          "label": "11T x 4G = 44G"
+          "slot": "S6",
+          "label": "3T x 4G = 12G"
+        },
+        {
+          "startWeek": 17,
+          "endWeek": 17,
+          "weeks": 1,
+          "hoursPerWeek": 8,
+          "slot": "SC6",
+          "label": "1T x 8G = 8G"
+        },
+        {
+          "startWeek": 18,
+          "endWeek": 18,
+          "weeks": 1,
+          "hoursPerWeek": 8,
+          "slot": "C2,S6",
+          "label": "1T x 8G = 8G"
+        },
+        {
+          "startWeek": 19,
+          "endWeek": 20,
+          "weeks": 2,
+          "hoursPerWeek": 8,
+          "slot": "SC6",
+          "label": "2T x 8G (+1t) = 17G"
         }
       ],
-      "status": "unscheduled",
+      "status": "auto",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Cập nhật theo lịch chính thức P.ĐT (P.4.5, T14–T20; C6 T20 dạy 5 tiết = đủ 45G)",
       "batchId": "co-huu-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
