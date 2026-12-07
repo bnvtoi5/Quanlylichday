@@ -67,8 +67,12 @@ for (const a of data.assignments) {
     console.error(`  ROOM VIOLATION (TH not in 6 TH labs): ${a.id} ${a.className} ${a.subject} -> room="${r}"`);
     roomViol++;
   } else if (a.roomType === 'LT' && !LT_ROOMS.has(r)) {
-    console.error(`  ROOM VIOLATION (LT not in 4 LT rooms): ${a.id} ${a.className} ${a.subject} -> room="${r}"`);
-    roomViol++;
+    if (TH_ROOMS.has(r)) {
+      console.log(`  [INFO] LT taught in TH lab (allowed): ${a.id} ${a.className} ${a.subject} -> room="${r}"`);
+    } else {
+      console.error(`  ROOM VIOLATION (LT in unknown room): ${a.id} ${a.className} ${a.subject} -> room="${r}"`);
+      roomViol++;
+    }
   } else if (!TH_ROOMS.has(r) && !LT_ROOMS.has(r)) {
     console.error(`  ROOM VIOLATION (unknown room): ${a.id} ${a.className} ${a.subject} -> room="${r}"`);
     roomViol++;

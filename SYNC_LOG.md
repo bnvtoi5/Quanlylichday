@@ -4,6 +4,17 @@
 
 ---
 
+## [2026-12-07 14:26] Bỏ hẳn P.4.10 & P.tuyển sinh (Khoa VH) → đẩy QTM26TH N1 sang P.2.6
+- **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
+- **Đã hoàn tất:**
+  1. **Chuyển phòng duy nhất 1 lớp (`hk2-asgn-060`):** `QTM26TH N1` · `PHÂN TÍCH THIẾT KẾ HTTT (LT)` · `T. Hoàng Văn Nhân` chuyển từ `P.4.10` → **`P.2.6`** (giữ nguyên 100% khung giờ `C2,3 · T29–T37`, không đổi giờ dạy hay tải GV; đỉnh `P.2.6` tăng nhẹ `6/12 → 8/12`).
+  2. **Kết quả phòng HK2:** Bỏ hoàn toàn 2 phòng Khoa Văn hóa (`P.4.10 = 0`, `P.tuyển sinh = 0`), chỉ dùng gọn 10 phòng của Khoa (`6 TH + 4 LT`).
+  3. **Cập nhật luật kiểm định (`verify_and_export.mjs`):** Cho phép môn `(LT)` dạy trong phòng máy `(TH)` theo xác nhận Giáo vụ (vẫn cấm tuyệt đối `(TH)` đẩy sang phòng `LT`). Đã qua kiểm định **5/5 bước = 0 lỗi**.
+  4. **Đồng bộ file & Web App:** Cập nhật `src/data/hk2Data.json`, `khgv-files/KHGV_HK2_2026-2027_KHOA_CNTT_CHUAN.{json,xlsx}`, nâng `STORAGE_KEY_MAP.HK2` lên `khgv_khoa_cntt_v8_hk2`. **File Phân công (`PHANCONG_HK2_2026-2027_KHOA_CNTT_CHOT.xlsx`) không thay đổi.**
+- **Lưu ý cho bên kia:** Chạy `git pull --rebase origin main` trước khi làm tiếp. Các mục mở trước đó (K24 TTTN theo TĐĐT, HK1 trước 24/01/2027) vẫn giữ nguyên.
+
+---
+
 ## [2026-12-07 13:40] Thiết lập đồng bộ đa máy + Chốt HK2 2026–2027 (0 xung đột)
 - **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
 - **Đã hoàn tất:**

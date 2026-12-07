@@ -2770,7 +2770,7 @@
       "theoryHours": 30,
       "practiceHours": 45,
       "roomType": "LT",
-      "room": "4.10",
+      "room": "2.6",
       "teacherId": "hoang-van-nhan",
       "realTeacherId": "hoang-van-nhan",
       "originalTeacherShort": "T.Nhân",
@@ -2790,7 +2790,7 @@
       "status": "auto",
       "activeInProgress": true,
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Chuyển từ P.4.10 (VH) sang P.2.6 (phòng TH còn trống) — giữ nguyên C2,3 T29–T37",
       "batchId": "hop-dong-chinh",
       "supersededByBatchId": null,
       "curriculumTag": "CTĐT K2026"
