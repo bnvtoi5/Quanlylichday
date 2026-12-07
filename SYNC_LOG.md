@@ -4,6 +4,16 @@
 
 ---
 
+## [2026-12-07 15:53] Chốt đúng 3 trạng thái sạch cho file check-in hồ sơ môn HK1 (`Đã xong` · `Xong trước 15/12` · trống)
+- **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
+- **Đã hoàn tất:**
+  1. Cập nhật `2_CHECKIN_HOSO_MON_GIAO_AN_HK1_26-27.xlsx` (`output/` & `khgv-files/`) xét theo ngày kết thúc thực tế (bỏ tag `done` cũ bị lệch):
+     - `Đã xong` (**28 môn** kết thúc `≤ 07/12/2026`)
+     - `Xong trước 15/12` (**3 môn** kết thúc `09/12` & `12/12/2026`)
+     - Để trống hoàn toàn (**37 môn** kết thúc sau `15/12/2026`)
+
+---
+
 ## [2026-12-07 15:42] Tách riêng 2 file Excel check-in vào thư mục CHECKIN_GIAY_TO_HK1_26-27 (bỏ file gộp & mẫu trống)
 - **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
 - **Đã hoàn tất:**
