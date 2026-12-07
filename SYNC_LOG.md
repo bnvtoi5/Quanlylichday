@@ -4,6 +4,17 @@
 
 ---
 
+## [2026-12-07 15:32] Tách riêng 2 bản check-in (Hợp đồng vs Giáo án/Hồ sơ môn) + Gắn mốc KT ĐT 15/12/2026
+- **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
+- **Đã hoàn tất:**
+  1. Thiết kế lại `CHECKIN_KY_GIAY_TO_GV_HK1_26-27.xlsx` (`output/` & `khgv-files/`) tinh gọn, tách bạch hoàn toàn:
+     - `1_KY_HOPDONG_THANHTOAN` (1 trang A4 ngang, chỉ 9 cột rộng thoáng): chỉ ký Hợp đồng, Thanh toán Đợt 1 (50%), Thanh lý HĐ, Giấy tờ khác + ô ký rộng cho 20 GV (12 HĐ + 8 Cơ hữu).
+     - `2_CHECKIN_HOSO_MON` (tinh gọn 1 dòng tiêu đề, 68 môn HK1 theo 6 đầu mục `Yêu cầu.txt`): tự tính **ngày buổi học cuối cùng** từng môn và **tô cam nổi bật đúng 31 môn kết thúc `≤ 15/12/2026`** (`KT 15/12 — Cần đủ HS`) để chuẩn bị kỳ kiểm tra Phòng Đào tạo ngày `15/12/2026` (có sẵn bộ lọc cột N).
+     - `3_MAU_TRANG_KY_HD` (1 trang A4 ngang): mẫu trắng 9 cột đồng bộ Sheet 1 cho các kỳ sau.
+  2. Kiểm định trực tiếp qua Excel: 0 lỗi công thức.
+
+---
+
 ## [2026-12-07 15:23] Tạo file Excel Check-in ký giấy tờ & hồ sơ kết thúc môn HK1 2026–2027
 - **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
 - **Đã hoàn tất:**
