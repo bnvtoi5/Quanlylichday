@@ -1,0 +1,234 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-12-03",
+  "organization": {
+    "schoolName": "TRƯỜNG TRUNG CẤP KINH TẾ - KỸ THUẬT SỐ 2",
+    "facultyName": "KHOA CÔNG NGHỆ THÔNG TIN",
+    "location": "Đồng Nai",
+    "signatories": {
+      "principalTitle": "HIỆU TRƯỞNG",
+      "principalName": "NGUYỄN THANH PHONG",
+      "academicTitle": "PHÒNG ĐÀO TẠO & ĐBCL",
+      "academicName": "LƯƠNG XUÂN QUANG",
+      "deanTitle": "TRƯỞNG KHOA",
+      "deanName": "LÊ QUANG ÁI"
+    }
+  },
+  "rooms": {
+    "source": "APP_KHGV/DS PHÒNG.txt",
+    "legacyToCurrentMap": {
+      "304": "3.4",
+      "305": "3.5",
+      "306": "3.6",
+      "307": "3.7",
+      "405": "4.5",
+      "206": "2.6",
+      "404": "4.4"
+    },
+    "catalog": [
+      { "id": "room-3-4", "name": "3.4", "type": "TH", "capacity": 30, "preferredDomains": ["CSDL", "PHP", "WebServer", "SQL", "Windows"], "preferredTeachers": ["tran-dao-minh-hai", "vo-trieu-bao", "nguyen-thi-tuyet-anh"] },
+      { "id": "room-3-5", "name": "3.5", "type": "TH", "capacity": 30, "preferredDomains": ["TinHocCB", "MOS", "KyThuatLT", "SQL"], "preferredTeachers": ["le-pham-ba-hoc", "dao-thuy-ha-quyen", "vu-thi-hanh", "vo-thi-kim-lien", "mai-luu-anh-kiet"] },
+      { "id": "room-3-6", "name": "3.6", "type": "TH", "capacity": 30, "preferredDomains": ["Mang", "QuanTriMang", "LAN", "Access", "Windows"], "preferredTeachers": ["le-quang-ai", "nguyen-cao-thong", "tran-khac-sam"] },
+      { "id": "room-3-7", "name": "3.7", "type": "TH", "capacity": 30, "preferredDomains": ["ThietKeWeb", "LapTrinhWeb", "OOP"], "preferredTeachers": ["bui-duc-tuan", "do-van-thien"] },
+      { "id": "room-4-5", "name": "4.5", "type": "TH", "capacity": 30, "preferredDomains": ["Linux", "DoHoa", "Photoshop", "WinServer", "PhanCung", "TinHocCB"], "preferredTeachers": ["nguyen-tan-duc", "tran-van-dai", "pham-thi-duyen", "nguyen-thanh-loc"] },
+      { "id": "room-2-6", "name": "2.6", "type": "TH", "capacity": 30, "preferredDomains": ["TinHocCB", "MOS", "Access", "WebServer", "DaNang"], "preferredTeachers": ["le-pham-ba-hoc", "vo-trieu-bao", "nguyen-thi-tuyet-anh", "tran-nhu-nguyen"] },
+      { "id": "room-4-4", "name": "4.4", "type": "LT", "capacity": 40, "preferredDomains": ["AnToanVSCN", "AnToanMang", "NguyenLyHDH", "PhanCungLT", "KNLamViecNhomLT"], "preferredTeachers": ["nguyen-tan-duc", "nguyen-thanh-loc", "nguyen-thanh-tuan"] },
+      { "id": "room-3-8", "name": "3.8", "type": "LT", "capacity": 40, "preferredDomains": ["PTTKHTTT", "NguyenLyHDH", "CauTrucMT"], "preferredTeachers": ["vo-thi-kim-lien", "hoang-van-nhan", "cao-hung-thien-bao", "nguyen-thanh-tuan"] },
+      { "id": "room-3-9", "name": "3.9", "type": "LT", "capacity": 40, "preferredDomains": ["LT_General"], "preferredTeachers": ["hoang-van-nhan"] },
+      { "id": "room-tuyen-sinh", "name": "tuyển sinh", "type": "LT", "capacity": 40, "preferredDomains": ["LT_Overflow"], "preferredTeachers": [] }
+    ],
+    "strictRoomTypeRule": {
+      "enforced": true,
+      "ltSubjectsOnly": ["Phân tích thiết kế HTTT", "Phần cứng máy tính", "Kỹ năng làm việc nhóm", "Nguyên lý hệ điều hành", "Cấu trúc máy tính", "An toàn vệ sinh công nghiệp", "An toàn mạng"],
+      "suffixConvention": "Bắt buộc gắn hậu tố (LT) cho môn phòng Lý thuyết và (TH) cho toàn bộ môn phòng Thực hành còn lại (bao gồm CSDL, Lắp ráp & CĐMT, CTDL&GT, Kỹ thuật lập trình, Mạng, Lập trình, Tin học...).",
+      "allowThInLtRooms": false
+    }
+  },
+  "schedulingRules": {
+    "sessionHours": 4,
+    "groupSplitThresholdStudents": 32,
+    "weekRounding": {
+      "roundUpCondition": "rem >= 4 || (hoursPerWeek <= 4 && rem >= 3)",
+      "mergeFinalSession5PeriodsCondition": "rem === 1",
+      "spilloverNextWeekCondition": "rem === 2 || rem === 3 (when hoursPerWeek >= 8)"
+    },
+    "cohortVocationalDays": {
+      "year1_HK1": { "days": [2, 3], "maxHoursPerWeek": 16, "label": "T2-3", "note": "Nghỉ Tết có thể lệch (VD W23..W25)" },
+      "year1_HK2_preTVH": { "days": [2, 3, "S4"], "maxHoursPerWeek": 20, "label": "T2-3 & S4 (W26..W37)" },
+      "year1_HK2_postTVH": { "days": [2, 3, 4, 5, 6, 7], "maxHoursPerWeek": 36, "label": "Cả tuần sau TVH (W39..W43), khóa cứng GDQP (W44..W47)" },
+      "year2_all": { "days": [5, 6, 7], "maxHoursPerWeek": 24, "label": "T5-6-7 (né tuần TVH W38)" },
+      "year3_all": { "days": [2, 3, 4], "maxHoursPerWeek": 24, "label": "T2-3-4", "note": "HK6 học MĐCN W24..W34, TTTN 6 tuần (W39..42, 44..45), né W38 (THK&TVH) và W43 (TTN THPT)" }
+    },
+    "workloadStandards": {
+      "legalBasis": "TT 07/2017 & TT 28/2022/TT-BLDTBXH + Bo luat Lao dong 2019 Dieu 107",
+      "coHuuStandardHoursPerYear": 432,
+      "coHuuStandardHoursPerSemester": 216,
+      "nckhObligationHoursPerYear": 96,
+      "nckhObligationHoursPerSemester": 48,
+      "nckhCompensationRule": "Nếu GV không thực hiện NCKH 96G/năm (48G/HK) thì phải dạy bù 48G/HK để đủ định mức -> Giờ chuẩn qui đổi HK = 216 + 48 = 264G/HK (528G/năm). Giờ TTDN (48G, 1 lần/năm) hoặc NCKH thực hiện được cộng vào Nhiệm vụ khác để khấu trừ.",
+      "coHuuConvertedHoursPerYear": 528,
+      "coHuuConvertedHoursPerSemester": 264,
+      "coHuuMaxOvertimePerYear": 200,
+      "coHuuDefaultMaxOvertimePerSemester": 100,
+      "coHuuHK2MaxOvertimeFormula": "200 - overtimeHK1",
+      "coHuuHK2MaxTotalHoursFormula": "264 + (200 - overtimeHK1)",
+      "maxRealTeacherHoursPerWeek": 40,
+      "recommendedRealTeacherHoursPerWeek": 32,
+      "checkConflictsByRealTeacher": true,
+      "principalStandardHours": 17.5,
+      "academicHeadStandardHours": 30,
+      "duties": {
+        "chu_nhiem_from_2026_2027": 67.5,
+        "chu_nhiem_legacy_before_2026": 59,
+        "truong_khoa": 65,
+        "thuc_tap_dn_once_per_year": 48,
+        "tap_su_85pct_2months": 43
+      },
+      "internshipTeacherHoursPerGroup": 63,
+      "internshipDurationWeeks": 6
+    },
+    "unassignedTeacherPlaceholderPolicy": {
+      "batchId": "du-kien-cho-gv",
+      "batchName": "⏳ Dự kiến (Chờ chốt GV)",
+      "defaultStatus": "unscheduled",
+      "reserveRoomAndSlot": true,
+      "idPrefix": "tbd-gv-",
+      "maxHoursPerPlaceholderSlot": 210,
+      "templates": [
+        { "id": "tbd-gv-1", "name": "[CHỜ GV #1] Chuyên môn Lập trình / Web", "shortName": "Chờ GV#1", "type": "hop_dong" },
+        { "id": "tbd-gv-2", "name": "[CHỜ GV #2] Chuyên môn Mạng / Hệ thống", "shortName": "Chờ GV#2", "type": "hop_dong" },
+        { "id": "tbd-gv-3", "name": "[CHỜ GV #3] Chuyên môn CSDL / PTTK", "shortName": "Chờ GV#3", "type": "hop_dong" },
+        { "id": "tbd-gv-4", "name": "[CHỜ GV #4] Chuyên môn Tin học CB / MOS", "shortName": "Chờ GV#4", "type": "hop_dong" },
+        { "id": "tbd-gv-5", "name": "[CHỜ GV #5] Chuyên môn Đồ họa / TTTN", "shortName": "Chờ GV#5", "type": "hop_dong" }
+      ]
+    }
+  },
+  "teachers": [
+    { "id": "le-quang-ai", "name": "Lê Quang Ái", "shortName": "T.Ái", "type": "co_huu", "role": "Trưởng khoa", "standardHours": 216, "convertedStandardHours": 264, "preferredRooms": ["3.6"], "pairedContractTeachers": ["nguyen-cao-thong", "tran-khac-sam"], "expertise": ["Quản trị mạng", "Mạng máy tính", "Lập trình Windows", "Cấu trúc dữ liệu & giải thuật", "Thiết kế, xây dựng mạng LAN", "Lập trình quản lý"] },
+    { "id": "nguyen-tan-duc", "name": "Nguyễn Tấn Đức", "shortName": "T.Đức", "type": "co_huu", "role": "GV Cơ hữu", "standardHours": 216, "convertedStandardHours": 264, "preferredRooms": ["4.5", "4.4"], "pairedContractTeachers": ["tran-van-dai"], "expertise": ["Hệ điều hành Linux", "Tin học căn bản", "Lắp ráp và cài đặt máy tính", "Phần cứng máy tính", "An toàn vệ sinh công nghiệp", "Kỹ năng làm việc nhóm", "Lập trình hướng đối tượng"] },
+    { "id": "bui-duc-tuan", "name": "Bùi Đức Tuấn", "shortName": "T.Tuấn", "type": "co_huu", "role": "GV Cơ hữu", "standardHours": 216, "convertedStandardHours": 264, "preferredRooms": ["3.7"], "pairedContractTeachers": ["do-van-thien"], "expertise": ["Thiết kế Web", "Lập trình Web", "Cấu trúc máy tính"] },
+    { "id": "tran-dao-minh-hai", "name": "Trần Đào Minh Hải", "shortName": "T.Hải", "type": "co_huu", "role": "GV Cơ hữu", "standardHours": 216, "convertedStandardHours": 264, "preferredRooms": ["3.4", "3.7"], "pairedContractTeachers": ["vo-trieu-bao"], "expertise": ["Cơ sở dữ liệu", "Lập trình PHP & MySQL", "Công nghệ mạng không dây", "Lập trình Windows", "QTHT WebServer và MailServer", "Thiết kế Web"] },
+    { "id": "le-pham-ba-hoc", "name": "Lê Phạm Bá Học", "shortName": "T.Học", "type": "co_huu", "role": "GV Cơ hữu", "standardHours": 216, "convertedStandardHours": 264, "preferredRooms": ["2.6", "3.5"], "pairedContractTeachers": [], "expertise": ["Tin học căn bản", "Tin học MOS", "Tin học văn phòng", "Phân tích thiết kế HTTT", "Lập trình hướng đối tượng", "Lập trình căn bản", "Kỹ thuật lập trình", "Hệ điều hành Windows Server", "An toàn vệ sinh công nghiệp", "Thực tập sản xuất"] },
+    { "id": "nguyen-thanh-loc", "name": "Nguyễn Thành Lộc", "shortName": "T.Lộc", "type": "co_huu", "role": "GV Cơ hữu", "standardHours": 216, "convertedStandardHours": 264, "preferredRooms": ["4.4", "4.5", "3.5"], "pairedContractTeachers": ["nguyen-gia-huy"], "expertise": ["Lắp ráp và cài đặt máy tính", "Tin học căn bản", "Tin học MOS", "An toàn mạng", "Hệ điều hành Windows Server", "Kỹ năng làm việc nhóm", "Lập trình căn bản"] },
+    { "id": "nguyen-thanh-phong", "name": "Nguyễn Thanh Phong", "shortName": "T.Phong", "type": "co_huu", "role": "Hiệu trưởng", "standardHours": 17.5, "convertedStandardHours": 17.5, "preferredRooms": ["3.4", "3.5"], "pairedContractTeachers": [], "expertise": ["Cơ sở dữ liệu", "Mạng căn bản"] },
+    { "id": "luong-xuan-quang", "name": "Lương Xuân Quang", "shortName": "T.Quang", "type": "co_huu", "role": "Trưởng phòng ĐT & ĐBCL", "standardHours": 30, "convertedStandardHours": 30, "preferredRooms": ["2.6", "3.5"], "pairedContractTeachers": ["nguyen-thi-thu-phong"], "expertise": ["Tin học văn phòng", "Tin học MOS", "Tin học căn bản"] },
+
+    { "id": "pham-thi-duyen", "name": "Phạm Thị Duyên", "shortName": "C.Duyên", "type": "hop_dong", "subType": "thinh_giang", "preferredRooms": ["4.5", "3.6", "3.5"], "typicalAvailability": ["S2,3,4", "C2,3,4"], "expertise": ["Thực tập tốt nghiệp", "Thực tập sản xuất", "Đồ họa ứng dụng", "Xử lý ảnh với Photoshop", "Mạng căn bản", "Mạng máy tính", "Hệ quản trị CSDL (MS SQL Server)"] },
+    { "id": "nguyen-thi-tuyet-anh", "name": "Nguyễn Thị Tuyết Anh", "shortName": "C.T.Anh", "type": "hop_dong", "subType": "thinh_giang", "preferredRooms": ["3.4", "2.6", "3.5"], "typicalAvailability": ["S2,3,4", "C2,3,4", "S5", "S7"], "expertise": ["Hệ quản trị CSDL (MS SQL Server)", "Lập trình quản lý", "Lập trình trực quan Access", "Cấu trúc dữ liệu & giải thuật"] },
+    { "id": "vo-thi-kim-lien", "name": "Võ Thị Kim Liên", "shortName": "C.Liên", "type": "hop_dong", "subType": "thinh_giang", "preferredRooms": ["3.5", "3.8", "4.4", "3.4"], "typicalAvailability": ["C6"], "expertise": ["Kỹ thuật lập trình", "Phân tích thiết kế HTTT", "Nguyên lý hệ điều hành", "Hệ quản trị CSDL (MS SQL Server)", "Hệ điều hành Windows Server", "Cấu trúc dữ liệu & giải thuật"] },
+    { "id": "nguyen-thanh-tuan", "name": "Nguyễn Thanh Tuấn", "shortName": "T.Th.Tuấn", "type": "hop_dong", "subType": "thinh_giang", "preferredRooms": ["4.4", "3.8"], "typicalAvailability": ["S6", "C6"], "expertise": ["Nguyên lý hệ điều hành", "Phân tích thiết kế HTTT", "Cấu trúc dữ liệu & giải thuật", "Tin học căn bản"] },
+    { "id": "cao-hung-thien-bao", "name": "Cao Hùng Thiên Bảo", "shortName": "T.Th.Bảo", "type": "hop_dong", "subType": "thinh_giang", "preferredRooms": ["3.8", "4.4", "3.4", "2.6"], "typicalAvailability": ["S6"], "expertise": ["Cơ sở dữ liệu", "Phân tích thiết kế HTTT", "Lập trình trực quan Access", "Cấu trúc dữ liệu & giải thuật"] },
+    { "id": "dao-thuy-ha-quyen", "name": "Đào Thụy Hạ Quyên", "shortName": "C.Quyên", "type": "hop_dong", "subType": "thinh_giang", "preferredRooms": ["3.5", "2.6", "4.5"], "typicalAvailability": ["S3", "C3", "C3,4"], "expertise": ["Tin học căn bản", "Tin học MOS", "Tin học văn phòng", "Cấu trúc dữ liệu & giải thuật"] },
+    { "id": "tran-nhu-nguyen", "name": "Trần Như Nguyện", "shortName": "C.Nguyện", "type": "hop_dong", "subType": "thinh_giang", "preferredRooms": ["3.4", "2.6", "3.8"], "typicalAvailability": [], "expertise": ["Mạng máy tính", "Tin học MOS", "Kỹ thuật lập trình", "Tin học căn bản", "Lắp ráp và cài đặt máy tính"] },
+    { "id": "vu-thi-hanh", "name": "Vũ Thị Hạnh", "shortName": "C.Hạnh", "type": "hop_dong", "subType": "thinh_giang", "preferredRooms": ["3.5", "3.8"], "typicalAvailability": ["S3"], "expertise": ["Kỹ thuật lập trình", "Tin học MOS", "Tin học căn bản"] },
+    { "id": "hoang-van-nhan", "name": "Hoàng Văn Nhân", "shortName": "T.Nhân", "type": "hop_dong", "subType": "thinh_giang", "preferredRooms": ["3.8", "4.4"], "typicalAvailability": [], "expertise": ["Phân tích thiết kế HTTT", "Cơ sở dữ liệu", "Nguyên lý hệ điều hành"] },
+    { "id": "cao-thi-hong-sanh", "name": "Cao Thị Hồng Sanh", "shortName": "C.Sanh", "type": "hop_dong", "subType": "thinh_giang", "preferredRooms": ["2.6", "4.4", "3.5"], "typicalAvailability": ["S6", "C6"], "expertise": ["Mạng máy tính", "Nguyên lý hệ điều hành"] },
+    { "id": "trinh-dinh-thang", "name": "Trịnh Đình Thắng", "shortName": "T.Thắng", "type": "hop_dong", "subType": "thinh_giang", "preferredRooms": ["3.7", "3.8", "4.5"], "typicalAvailability": ["C7"], "expertise": ["Phân tích thiết kế HTTT", "Cơ sở dữ liệu", "Hệ quản trị CSDL (MS SQL Server)", "Nguyên lý hệ điều hành", "An toàn mạng"] },
+    { "id": "mai-luu-anh-kiet", "name": "Mai Lưu Anh Kiệt", "shortName": "T.Kiệt", "type": "hop_dong", "subType": "thinh_giang", "preferredRooms": ["3.5", "4.5", "2.6"], "typicalAvailability": ["S3", "S4", "C3", "C4"], "expertise": ["Tin học căn bản", "Tin học văn phòng", "Tin học MOS", "Kỹ thuật lập trình", "Lập trình căn bản"] },
+
+    { "id": "nguyen-cao-thong", "name": "Nguyễn Cao Thông", "shortName": "T.Thông", "type": "hop_dong", "subType": "phoi_hop", "pairedWith": "le-quang-ai", "preferredRooms": ["3.6"], "typicalAvailability": ["C2,3,4", "SC5,6, S7"], "expertise": ["Hệ quản trị CSDL MS Access", "Quản trị mạng", "Lập trình quản lý"] },
+    { "id": "tran-van-dai", "name": "Trần Văn Đại", "shortName": "T.Đại", "type": "hop_dong", "subType": "phoi_hop", "pairedWith": "nguyen-tan-duc", "preferredRooms": ["4.5", "3.5", "4.4"], "typicalAvailability": ["S2", "C2", "S3,4, C4"], "expertise": ["Tin học căn bản", "Kỹ năng làm việc nhóm", "Lắp ráp và cài đặt máy tính", "Phần cứng máy tính", "An toàn mạng", "Lập trình hướng đối tượng", "Hệ điều hành Linux"] },
+    { "id": "do-van-thien", "name": "Đỗ Văn Thiện", "shortName": "T.Thiện", "type": "hop_dong", "subType": "phoi_hop", "pairedWith": "bui-duc-tuan", "preferredRooms": ["3.7"], "typicalAvailability": ["C2,3,4", "S5,6,7"], "expertise": ["Cấu trúc máy tính", "Thiết kế Web", "Lập trình hướng đối tượng", "Lập trình PHP & MySQL"] },
+    { "id": "vo-trieu-bao", "name": "Võ Triệu Bảo", "shortName": "T.Bảo", "type": "hop_dong", "subType": "phoi_hop", "pairedWith": "tran-dao-minh-hai", "preferredRooms": ["3.4", "2.6"], "typicalAvailability": ["S2,3", "C2,3", "C5,6"], "expertise": ["QTHT WebServer và MailServer", "Cơ sở dữ liệu", "Lập trình PHP & MySQL", "Công nghệ mạng không dây", "Lập trình Windows", "Thiết kế, xây dựng mạng LAN"] },
+    { "id": "nguyen-gia-huy", "name": "Nguyễn Gia Huy", "shortName": "T.Huy", "type": "hop_dong", "subType": "phoi_hop", "pairedWith": "nguyen-thanh-loc", "preferredRooms": ["4.5"], "typicalAvailability": [], "expertise": ["Hệ điều hành Windows Server"] },
+    { "id": "nguyen-thi-thu-phong", "name": "Nguyễn Thị Thu Phong", "shortName": "C.Thu Phong", "type": "hop_dong", "subType": "phoi_hop", "pairedWith": "luong-xuan-quang", "preferredRooms": ["3.5", "4.5"], "typicalAvailability": [], "expertise": ["Tin học văn phòng", "Tin học MOS", "Tin học căn bản"] },
+    { "id": "tran-khac-sam", "name": "Trần Khắc Sâm", "shortName": "T.Sâm", "type": "hop_dong", "subType": "phoi_hop", "pairedWith": "le-quang-ai", "preferredRooms": ["3.6"], "typicalAvailability": ["S2,3,4", "C2,3,4", "SC5,6, S7"], "expertise": ["Cấu trúc dữ liệu & giải thuật", "Quản trị mạng", "Thiết kế, xây dựng mạng LAN", "Hệ quản trị CSDL MS Access"] },
+
+    { "id": "mai-hoai-vuong-linh", "name": "Mai Hoài Vương Linh", "shortName": "C.Linh", "type": "hop_dong", "subType": "chu_nhiem_only", "preferredRooms": [], "expertise": [] },
+    { "id": "nguyen-thi-lan", "name": "Nguyễn Thị Lan", "shortName": "C.Lan", "type": "hop_dong", "subType": "chu_nhiem_only", "preferredRooms": [], "expertise": [] },
+    { "id": "dao-thi-duyen", "name": "Đào Thị Duyên", "shortName": "C.Đ.Duyên", "type": "hop_dong", "subType": "chu_nhiem_only", "preferredRooms": [], "expertise": [] },
+    { "id": "khoa-van-hoa", "name": "Khoa Văn hóa", "shortName": "Khoa VH", "type": "chuyen", "subType": "chuyen_khoa", "preferredRooms": [], "expertise": ["Anh văn chuyên ngành"] }
+  ],
+  "subjects": [
+    { "canonicalName": "Tin học căn bản", "aliases": ["Tin học", "Tin học CB", "TIN HỌC CĂN BẢN", "TIN HỌC CƠ BẢN"], "roomType": "TH", "defaultHours": [[15, 30, 45]], "preferredRooms": ["3.5", "2.6", "4.5"], "primaryTeachers": ["le-pham-ba-hoc", "nguyen-thanh-loc", "nguyen-tan-duc", "dao-thuy-ha-quyen"], "backupTeachers": ["tran-van-dai", "mai-luu-anh-kiet", "vu-thi-hanh", "tran-nhu-nguyen", "luong-xuan-quang", "nguyen-thi-thu-phong"] },
+    { "canonicalName": "Tin học MOS", "aliases": ["Tin học Mos", "TH MOS"], "roomType": "TH", "defaultHours": [[15, 45, 60]], "preferredRooms": ["2.6", "3.5", "3.4"], "primaryTeachers": ["le-pham-ba-hoc", "nguyen-thanh-loc", "dao-thuy-ha-quyen", "tran-nhu-nguyen", "vu-thi-hanh"], "backupTeachers": ["mai-luu-anh-kiet", "luong-xuan-quang", "nguyen-thi-thu-phong"] },
+    { "canonicalName": "Tin học văn phòng", "aliases": ["TIN HỌC VĂN PHÒNG"], "roomType": "TH", "defaultHours": [[45, 75, 120], [15, 45, 60]], "preferredRooms": ["3.5", "2.6", "4.5"], "primaryTeachers": ["mai-luu-anh-kiet", "le-pham-ba-hoc", "nguyen-thanh-loc", "dao-thuy-ha-quyen"], "backupTeachers": ["luong-xuan-quang", "nguyen-thi-thu-phong"] },
+    { "canonicalName": "Kỹ thuật lập trình", "aliases": ["KỸ THUẬT LẬP TRÌNH"], "roomType": "TH", "defaultHours": [[30, 30, 60]], "preferredRooms": ["3.5", "3.4"], "primaryTeachers": ["vo-thi-kim-lien", "le-pham-ba-hoc", "tran-nhu-nguyen", "vu-thi-hanh"], "backupTeachers": ["mai-luu-anh-kiet"] },
+    { "canonicalName": "Lập trình căn bản", "aliases": ["LẬP TRÌNH CĂN BẢN"], "roomType": "TH", "defaultHours": [[30, 45, 75]], "preferredRooms": ["3.5", "2.6"], "primaryTeachers": ["le-pham-ba-hoc", "nguyen-thanh-loc", "tran-van-dai", "mai-luu-anh-kiet"], "backupTeachers": ["vo-thi-kim-lien"] },
+    { "canonicalName": "Cấu trúc dữ liệu & giải thuật", "aliases": ["CTDL VÀ GIẢI THUẬT", "CTDL & GIẢI THUẬT", "Cấu trúc dữ liệu và giải thuật", "Cấu trúc DL GT"], "roomType": "TH", "defaultHours": [[30, 45, 75]], "preferredRooms": ["3.6", "2.6", "3.5"], "primaryTeachers": ["dao-thuy-ha-quyen", "vo-thi-kim-lien", "nguyen-thanh-tuan", "le-quang-ai"], "backupTeachers": ["cao-hung-thien-bao", "le-pham-ba-hoc", "nguyen-thi-tuyet-anh", "tran-khac-sam"] },
+    { "canonicalName": "Lập trình hướng đối tượng", "aliases": ["Lập trình HĐT", "Lập trình HĐT (Console)", "Lập trình hướng đối tượng C++", "Lập trình hướng đối tượng C#"], "roomType": "TH", "defaultHours": [[30, 45, 75], [30, 30, 60], [15, 45, 60]], "preferredRooms": ["3.7", "4.5", "3.4"], "primaryTeachers": ["nguyen-tan-duc", "le-pham-ba-hoc", "do-van-thien", "tran-van-dai"], "backupTeachers": ["bui-duc-tuan"] },
+    { "canonicalName": "Lập trình Windows", "aliases": ["Lập trình window", "Lập trình Window", "Lập trình Window C#.Net"], "roomType": "TH", "defaultHours": [[45, 105, 150], [45, 75, 120], [40, 80, 120]], "preferredRooms": ["3.6", "3.4"], "primaryTeachers": ["le-quang-ai", "tran-dao-minh-hai", "vo-trieu-bao"], "backupTeachers": ["nguyen-cao-thong"] },
+    { "canonicalName": "Lập trình Web", "aliases": ["Lập trình web", "Lập trình Web ASP.Net"], "roomType": "TH", "defaultHours": [[45, 75, 120], [40, 80, 120]], "preferredRooms": ["3.7"], "primaryTeachers": ["bui-duc-tuan"], "backupTeachers": ["do-van-thien"] },
+    { "canonicalName": "Thiết kế Web", "aliases": ["THIẾT KẾ WEB", "Thiết kế web", "Thiết kế trang WEB", "TKW"], "roomType": "TH", "defaultHours": [[30, 75, 105], [30, 60, 90]], "preferredRooms": ["3.7"], "primaryTeachers": ["bui-duc-tuan", "do-van-thien"], "backupTeachers": ["tran-dao-minh-hai"] },
+    { "canonicalName": "Lập trình PHP & MySQL", "aliases": ["PHP & MYSQL", "PHP&MYSQL", "LT PHP&MYSQL", "LẬP TRÌNH PHP & MYSQL"], "roomType": "TH", "defaultHours": [[45, 60, 105], [30, 60, 90]], "preferredRooms": ["3.4", "2.6", "3.7"], "primaryTeachers": ["tran-dao-minh-hai", "vo-trieu-bao"], "backupTeachers": ["do-van-thien"] },
+    { "canonicalName": "Lập trình quản lý", "aliases": ["LẬP TRÌNH QUẢN LÝ", "LT QUẢN LÝ", "LTQL"], "roomType": "TH", "defaultHours": [[30, 75, 105]], "preferredRooms": ["3.4", "3.6", "3.5"], "primaryTeachers": ["nguyen-thi-tuyet-anh", "nguyen-cao-thong", "le-quang-ai"], "backupTeachers": [] },
+    { "canonicalName": "Lập trình trực quan Access", "aliases": ["LT trực quan Access"], "roomType": "TH", "defaultHours": [[30, 90, 120]], "preferredRooms": ["2.6", "3.5"], "primaryTeachers": ["nguyen-thi-tuyet-anh", "cao-hung-thien-bao"], "backupTeachers": [] },
+    { "canonicalName": "Cơ sở dữ liệu", "aliases": ["CƠ SỞ DỮ LIỆU", "CSDL"], "roomType": "TH", "defaultHours": [[30, 45, 75]], "preferredRooms": ["3.4", "3.5"], "primaryTeachers": ["tran-dao-minh-hai", "cao-hung-thien-bao", "vo-trieu-bao"], "backupTeachers": ["nguyen-thanh-phong", "trinh-dinh-thang"] },
+    { "canonicalName": "Hệ quản trị CSDL (MS SQL Server)", "aliases": ["HQT CSDL SQL", "Hệ quản trị CSDL SQL", "QT CSDL VỚI SQL SERVER", "QTCSDL VỚI SQL CƠ BẢN", "HQTCSDL VỚI SQL CƠ BẢN"], "roomType": "TH", "defaultHours": [[30, 45, 75]], "preferredRooms": ["3.4", "2.6", "3.5", "3.6"], "primaryTeachers": ["nguyen-thi-tuyet-anh", "pham-thi-duyen", "vo-thi-kim-lien"], "backupTeachers": ["trinh-dinh-thang"] },
+    { "canonicalName": "Hệ quản trị CSDL MS Access", "aliases": ["HQT CSDL MS Access"], "roomType": "TH", "defaultHours": [[30, 75, 105]], "preferredRooms": ["3.6"], "primaryTeachers": ["nguyen-cao-thong", "tran-khac-sam"], "backupTeachers": ["le-quang-ai"] },
+    { "canonicalName": "Mạng căn bản", "aliases": ["MẠNG CĂN BẢN"], "roomType": "TH", "defaultHours": [[30, 30, 60], [15, 45, 60]], "preferredRooms": ["3.6"], "primaryTeachers": ["pham-thi-duyen", "le-quang-ai"], "backupTeachers": ["nguyen-thanh-phong"] },
+    { "canonicalName": "Mạng máy tính", "aliases": ["MẠNG MÁY TÍNH"], "roomType": "TH", "defaultHours": [[30, 45, 75], [15, 45, 60]], "preferredRooms": ["3.6", "2.6", "3.5"], "primaryTeachers": ["le-quang-ai", "cao-thi-hong-sanh", "tran-nhu-nguyen"], "backupTeachers": ["pham-thi-duyen"] },
+    { "canonicalName": "Quản trị mạng", "aliases": ["QUẢN TRỊ MẠNG"], "roomType": "TH", "defaultHours": [[45, 75, 120], [36, 84, 120], [40, 80, 120]], "preferredRooms": ["3.6"], "primaryTeachers": ["le-quang-ai", "nguyen-cao-thong"], "backupTeachers": ["tran-khac-sam"] },
+    { "canonicalName": "Thiết kế, xây dựng mạng LAN", "aliases": ["THIẾT KẾ, XD MẠNG LAN", "TK XD MẠNG LAN", "T.KẾ, XD MẠNG LAN"], "roomType": "TH", "defaultHours": [[40, 50, 90], [30, 60, 90]], "preferredRooms": ["3.6", "2.6"], "primaryTeachers": ["vo-trieu-bao", "le-quang-ai"], "backupTeachers": ["tran-khac-sam", "le-pham-ba-hoc"] },
+    { "canonicalName": "Công nghệ mạng không dây", "aliases": ["CN MẠNG KHÔNG DÂY", "CN MẠNG KO DÂY"], "roomType": "TH", "defaultHours": [[30, 45, 75], [30, 60, 90]], "preferredRooms": ["3.4", "3.7"], "primaryTeachers": ["tran-dao-minh-hai", "vo-trieu-bao"], "backupTeachers": [] },
+    { "canonicalName": "QTHT WebServer và MailServer", "aliases": ["QTHT Web và Mail", "QTHT WebServer&Mail Server", "Quản trị hệ thống WebServer và MailServer"], "roomType": "TH", "defaultHours": [[40, 65, 105], [30, 60, 90]], "preferredRooms": ["3.4", "2.6"], "primaryTeachers": ["vo-trieu-bao", "tran-dao-minh-hai"], "backupTeachers": [] },
+    { "canonicalName": "Hệ điều hành Windows Server", "aliases": ["HĐH WINDOWS SERVER"], "roomType": "TH", "defaultHours": [[30, 75, 105], [30, 90, 120]], "preferredRooms": ["4.5", "3.4", "3.5"], "primaryTeachers": ["nguyen-thanh-loc", "vo-thi-kim-lien", "le-pham-ba-hoc", "nguyen-gia-huy"], "backupTeachers": [] },
+    { "canonicalName": "Hệ điều hành Linux", "aliases": ["HỆ ĐIỀU HÀNH LINUX", "Linux"], "roomType": "TH", "defaultHours": [[30, 60, 90]], "preferredRooms": ["4.5"], "primaryTeachers": ["nguyen-tan-duc", "tran-van-dai"], "backupTeachers": [] },
+    { "canonicalName": "Lắp ráp và cài đặt máy tính", "aliases": ["LẮP RÁP VÀ CÀI ĐẶT MT", "Lắp ráp cài đặt máy tính", "LRCĐMT", "LR, CĐ MÁY TÍNH"], "roomType": "TH", "defaultHours": [[30, 60, 90], [30, 45, 75]], "preferredRooms": ["4.5", "3.5", "2.6"], "primaryTeachers": ["nguyen-thanh-loc", "nguyen-tan-duc", "tran-van-dai"], "backupTeachers": ["tran-nhu-nguyen"] },
+    { "canonicalName": "Đồ họa ứng dụng", "aliases": ["Đồ hoạ ứng dụng"], "roomType": "TH", "defaultHours": [[45, 75, 120], [30, 60, 90], [15, 30, 45], [15, 45, 60]], "preferredRooms": ["4.5", "3.7"], "primaryTeachers": ["pham-thi-duyen"], "backupTeachers": [] },
+    { "canonicalName": "Xử lý ảnh với Photoshop", "aliases": ["XỬ LÝ ẢNH VỚI PHOTOSHOP", "XỬ LÝ ẢNH"], "roomType": "TH", "defaultHours": [[30, 45, 75], [15, 45, 60]], "preferredRooms": ["4.5", "3.5"], "primaryTeachers": ["pham-thi-duyen"], "backupTeachers": [] },
+    { "canonicalName": "Xây dựng hệ thống camera quan sát", "aliases": ["Camera quan sát"], "roomType": "TH", "defaultHours": [[15, 45, 60]], "preferredRooms": ["3.6", "4.5"], "primaryTeachers": [], "backupTeachers": ["le-quang-ai", "nguyen-thanh-loc", "nguyen-tan-duc"] },
+
+    { "canonicalName": "Phân tích thiết kế HTTT", "aliases": ["PTTK HTTT", "PTTKHTTT", "Phân tích thiết kế hệ thống thông tin"], "roomType": "LT", "defaultHours": [[30, 45, 75]], "preferredRooms": ["3.8", "4.4", "3.9"], "primaryTeachers": ["vo-thi-kim-lien", "nguyen-thanh-tuan", "cao-hung-thien-bao", "le-pham-ba-hoc"], "backupTeachers": ["trinh-dinh-thang"] },
+    { "canonicalName": "Nguyên lý hệ điều hành", "aliases": ["Nguyên lý HĐH"], "roomType": "LT", "defaultHours": [[30, 45, 75]], "preferredRooms": ["4.4", "3.8", "3.9"], "primaryTeachers": ["nguyen-thanh-tuan", "vo-thi-kim-lien", "cao-thi-hong-sanh"], "backupTeachers": ["trinh-dinh-thang"] },
+    { "canonicalName": "Cấu trúc máy tính", "aliases": ["CẤU TRÚC MÁY TÍNH"], "roomType": "LT", "defaultHours": [[30, 30, 60], [45, 45, 90]], "preferredRooms": ["3.8", "3.9", "4.4"], "primaryTeachers": ["bui-duc-tuan", "do-van-thien"], "backupTeachers": [] },
+    { "canonicalName": "Phần cứng máy tính", "aliases": ["PHẦN CỨNG MÁY TÍNH", "PHẦN CỨNG MT"], "roomType": "LT", "defaultHours": [[30, 30, 60]], "preferredRooms": ["4.4", "3.8", "3.9"], "primaryTeachers": ["nguyen-tan-duc", "tran-van-dai"], "backupTeachers": [] },
+    { "canonicalName": "Kỹ năng làm việc nhóm", "aliases": ["KN LÀM VIỆC NHÓM", "KỸ NĂNG LÀM VIỆC NHÓM"], "roomType": "LT", "defaultHours": [[15, 30, 45], [15, 15, 30]], "preferredRooms": ["4.4", "3.8", "3.9", "tuyển sinh"], "primaryTeachers": ["nguyen-tan-duc", "nguyen-thanh-loc", "tran-van-dai"], "backupTeachers": [] },
+    { "canonicalName": "An toàn vệ sinh công nghiệp", "aliases": ["An toàn VSCN"], "roomType": "LT", "defaultHours": [[30, 0, 30]], "preferredRooms": ["4.4", "3.8", "3.9"], "primaryTeachers": ["nguyen-tan-duc", "le-pham-ba-hoc"], "backupTeachers": [] },
+    { "canonicalName": "An toàn mạng", "aliases": ["AN TOÀN MẠNG"], "roomType": "LT", "defaultHours": [[30, 30, 60]], "preferredRooms": ["4.4", "3.8", "3.9"], "primaryTeachers": ["nguyen-thanh-loc", "tran-van-dai"], "backupTeachers": ["trinh-dinh-thang"] },
+
+    { "canonicalName": "Thực tập tốt nghiệp", "aliases": ["THỰC TẬP TỐT NGHIỆP", "THỰC TẬP SẢN XUẤT", "TTTN", "TTSX"], "roomType": "NONE", "defaultHours": [[0, 63, 63]], "preferredRooms": [], "primaryTeachers": ["pham-thi-duyen", "le-pham-ba-hoc"], "backupTeachers": [] },
+    { "canonicalName": "Anh văn chuyên ngành", "aliases": ["AVCN", "ANH VĂN CHUYÊN NGÀNH"], "roomType": "TRANSFER", "defaultHours": [[30, 30, 60]], "preferredRooms": [], "primaryTeachers": ["khoa-van-hoa"], "backupTeachers": [] }
+  ],
+  "curriculums": {
+    "K2022_3N": {
+      "appliesToCohorts": ["K24", "K25"],
+      "LTMT": {
+        "HK1": [["Tin học căn bản", 15, 30], ["Tin học văn phòng", 45, 75], ["Lập trình căn bản", 30, 45]],
+        "HK2": [["Phần cứng máy tính", 30, 30], ["Cấu trúc dữ liệu & giải thuật", 30, 45], ["Anh văn chuyên ngành", 30, 30]],
+        "HK3": [["Mạng căn bản", 30, 30], ["Lập trình hướng đối tượng", 30, 45], ["Cơ sở dữ liệu", 30, 45], ["Đồ họa ứng dụng", 30, 90]],
+        "HK4": [["Thiết kế Web", 30, 75], ["Lập trình PHP & MySQL", 45, 60], ["Quản trị mạng", 36, 84]],
+        "HK5": [["Hệ quản trị CSDL (MS SQL Server)", 30, 45], ["Lập trình Windows", 45, 105], ["Lập trình Web", 45, 75]],
+        "HK6": [["Lập trình quản lý", 30, 75], ["Thực tập sản xuất", 0, 63]]
+      },
+      "CNTT": {
+        "HK1": [["Tin học căn bản", 15, 30], ["Tin học văn phòng", 45, 75], ["Lập trình căn bản", 30, 45]],
+        "HK2": [["Cấu trúc máy tính", 30, 30], ["Kỹ năng làm việc nhóm", 15, 30], ["Cấu trúc dữ liệu & giải thuật", 30, 45], ["Xử lý ảnh với Photoshop", 30, 45]],
+        "HK3": [["Lắp ráp và cài đặt máy tính", 30, 60], ["Nguyên lý hệ điều hành", 30, 45], ["Anh văn chuyên ngành", 30, 30], ["Cơ sở dữ liệu", 30, 45], ["Lập trình hướng đối tượng", 30, 30]],
+        "HK4": [["Mạng máy tính", 30, 45], ["Hệ điều hành Windows Server", 30, 75], ["Phân tích thiết kế HTTT", 30, 45], ["Hệ quản trị CSDL (MS SQL Server)", 30, 45]],
+        "HK5": [["Hệ quản trị CSDL MS Access", 30, 75], ["Thiết kế Web", 30, 75], ["Lập trình Windows", 45, 75]],
+        "HK6": [["Hệ điều hành Linux", 30, 60], ["Lập trình PHP & MySQL", 45, 60], ["Thực tập tốt nghiệp", 0, 63]]
+      },
+      "QTM": {
+        "HK1": [["Tin học căn bản", 15, 30], ["Tin học văn phòng", 45, 75], ["Lập trình căn bản", 30, 45]],
+        "HK2": [["Cấu trúc máy tính", 45, 45], ["Lắp ráp và cài đặt máy tính", 30, 60]],
+        "HK3": [["Mạng máy tính", 30, 45], ["Nguyên lý hệ điều hành", 30, 45], ["Cơ sở dữ liệu", 30, 45], ["Hệ quản trị CSDL (MS SQL Server)", 30, 45], ["Anh văn chuyên ngành", 30, 30]],
+        "HK4": [["Phân tích thiết kế HTTT", 30, 45], ["Quản trị mạng", 45, 75], ["Thiết kế, xây dựng mạng LAN", 40, 50], ["Công nghệ mạng không dây", 30, 45]],
+        "HK5": [["An toàn vệ sinh công nghiệp", 30, 0], ["QTHT WebServer và MailServer", 40, 65], ["An toàn mạng", 30, 30], ["Lập trình trực quan Access", 30, 90], ["Đồ họa ứng dụng", 15, 30]],
+        "HK6": [["Thiết kế Web", 30, 75], ["Thực tập tốt nghiệp", 0, 63]]
+      }
+    },
+    "K2026_3N": {
+      "appliesToCohorts": ["K26+"],
+      "note": "Chuyên môn gói gọn trong HK1..HK4; HK5..HK6 chỉ học Văn hóa 12.",
+      "LTMT": {
+        "HK1": [["Tin học căn bản", 15, 30], ["Tin học MOS", 15, 45], ["Kỹ thuật lập trình", 30, 30]],
+        "HK2": [["Phần cứng máy tính", 30, 30], ["Mạng căn bản", 15, 45], ["Cấu trúc dữ liệu & giải thuật", 30, 45], ["Lập trình hướng đối tượng", 30, 45], ["Cơ sở dữ liệu", 30, 45], ["Anh văn chuyên ngành", 30, 30]],
+        "HK3": [["Đồ họa ứng dụng", 30, 60], ["Thiết kế Web", 30, 60], ["Hệ quản trị CSDL (MS SQL Server)", 30, 45], ["Quản trị mạng", 40, 80]],
+        "HK4": [["Lập trình Windows", 45, 105], ["Lập trình Web", 40, 80], ["Thực tập tốt nghiệp", 0, 63]]
+      },
+      "CNTT": {
+        "HK1": [["Tin học căn bản", 15, 30], ["Tin học MOS", 15, 45], ["Kỹ thuật lập trình", 30, 30], ["Lắp ráp và cài đặt máy tính", 30, 45], ["Cấu trúc dữ liệu & giải thuật", 30, 45]],
+        "HK2": [["Kỹ năng làm việc nhóm", 15, 15], ["Mạng máy tính", 15, 45], ["Anh văn chuyên ngành", 30, 30], ["Cơ sở dữ liệu", 30, 45], ["Lập trình hướng đối tượng", 15, 45]],
+        "HK3": [["Xử lý ảnh với Photoshop", 15, 45], ["Hệ điều hành Windows Server", 30, 90], ["Thiết kế Web", 30, 60], ["Phân tích thiết kế HTTT", 30, 45]],
+        "HK4": [["Hệ quản trị CSDL (MS SQL Server)", 30, 45], ["Lập trình Windows", 40, 80], ["Lập trình PHP & MySQL", 30, 60], ["Thực tập tốt nghiệp", 0, 63]]
+      },
+      "QTM": {
+        "HK1": [["Tin học căn bản", 15, 30], ["Tin học MOS", 15, 45], ["Kỹ thuật lập trình", 30, 30]],
+        "HK2": [["Lắp ráp và cài đặt máy tính", 30, 45], ["Mạng máy tính", 15, 45], ["Cơ sở dữ liệu", 30, 45], ["Hệ quản trị CSDL (MS SQL Server)", 30, 45], ["Phân tích thiết kế HTTT", 30, 45]],
+        "HK3": [["Anh văn chuyên ngành", 30, 30], ["Quản trị mạng", 40, 80], ["QTHT WebServer và MailServer", 30, 60], ["An toàn mạng", 30, 30], ["Đồ họa ứng dụng", 15, 45]],
+        "HK4": [["Thiết kế, xây dựng mạng LAN", 30, 60], ["Xây dựng hệ thống camera quan sát", 15, 45], ["Công nghệ mạng không dây", 30, 60], ["Thiết kế Web", 30, 60], ["Thực tập tốt nghiệp", 0, 63]]
+      }
+    }
+  }
+}

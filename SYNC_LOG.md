@@ -1,0 +1,19 @@
+# SYNC LOG — NHẬT KÝ ĐỒNG BỘ GIỮA CÁC MÁY & AI (KHGV KHOA CNTT)
+
+> **Quy tắc:** Mục mới nhất luôn ghi **ở trên cùng**. Trước khi bắt đầu làm việc, AI chạy `git pull --rebase origin main` và đọc mục đầu tiên tại đây. Làm xong ghi log + `git push origin main`.
+
+---
+
+## [2026-12-07 13:40] Thiết lập đồng bộ đa máy + Chốt HK2 2026–2027 (0 xung đột)
+- **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
+- **Đã hoàn tất:**
+  1. **Phân công HK2 (`5,987G`):** Đã chốt bản `khgv-files/PHANCONG_HK2_2026-2027_KHOA_CNTT_CHOT.xlsx` (giữ format 2 cột + công thức `SUMIF`, 6/6 GV Cơ hữu `≤ 200G/năm`, bỏ C. Quyên `0G`, giữ C. Nguyện `150G` đúng `C6, S7`, tách thực dạy `Huy = T. Lộc 195G + T. Học 150G + TTTN 63G`, đổi chéo `QTM26 SQL ↔ CNTT25 SQL` giữa Triệu Bảo & Tuyết Anh `±0G`).
+  2. **Hoán đổi chương trình HK2 ↔ HK3 (`CNTT26TH N1–2`):** Kéo sớm `Xử lý ảnh với Photoshop` (`120G`, C. Duyên) từ HK3 lên HK2; chuyển `LT HĐT C#` (`120G`, T. Học) sang HK3 (HK1 năm học 2027–2028).
+  3. **KHGV HK2 & Web App (`hk2Data.json`, storage key `v7`):** Đã xếp 69/69 môn giảng dạy + 4 TTTN + 4 AVCN, qua kiểm định **5/5 bước = 0 lỗi** (0 trùng phòng, 0 trùng GV thật, bù đủ lễ `16/04` & `30/04–01/05`, xong sạch trước tháng 7: `K24 ≤ 06/06`, `K26 ≤ 04/07`, `K25 ≤ 18/07`).
+  4. **HK1 (`initialData.json`, storage key `v3`):** Đã cập nhật lịch chính thức P.ĐT của T. Lương Xuân Quang (`VTHC26TH N1`, `P.4.5`, T14–T20 = 45G).
+  5. **Đưa trọn bộ lên GitHub:** `AGENTS.md`, `.agents/skills/lap-khgv-cntt/`, `SYNC_LOG.md`, `khgv-files/`.
+- **Lưu ý / Việc còn mở cho phiên sau:**
+  - `K24 TTTN` hiện đang để 6 tuần đầu HK2 (`T24–T29`) — cần rà soát lại nếu P.ĐT yêu cầu xếp cuối kỳ (`T39–42 & T44–45`) theo TĐĐT dự thảo.
+  - Phòng `4.10` hiện mượn cho duy nhất 1 lớp (`QTM26TH N1` PTTK HTTT của T. Nhân); phòng `tuyển sinh` còn trống 100%.
+  - HK1: còn 1 số môn `unscheduled` cũ (như `VTHC26TH N2` của T. Quang) và cảnh báo lịch lễ `01/01/2027` cần theo dõi trước mốc `24/01/2027`.
+  - **Gu trình bày:** Trả lời nhanh tự nhiên, báo cáo nhiều thông tin dùng **TUI khung hộp có màu theo cụm ngang** (`generative_ui`), câu chốt đặt trong khối `>`.
