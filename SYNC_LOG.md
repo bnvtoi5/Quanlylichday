@@ -4,6 +4,16 @@
 
 ---
 
+## [2026-12-07 15:42] Tách riêng 2 file Excel check-in vào thư mục CHECKIN_GIAY_TO_HK1_26-27 (bỏ file gộp & mẫu trống)
+- **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
+- **Đã hoàn tất:**
+  1. Tách thành 2 file độc lập (mỗi file 1 sheet duy nhất) trong `output/CHECKIN_GIAY_TO_HK1_26-27/` và `khgv-files/CHECKIN_GIAY_TO_HK1_26-27/`:
+     - `1_CHECKIN_KY_HOPDONG_THANHTOAN_HK1_26-27.xlsx` (1 trang A4 ngang): ký Hợp đồng, Thanh toán 50%, Thanh lý HĐ, Giấy tờ khác.
+     - `2_CHECKIN_HOSO_MON_GIAO_AN_HK1_26-27.xlsx` (3 trang A4 ngang): check-in 6 đầu mục giáo án & hồ sơ 68 môn HK1, đánh dấu mốc KT 15/12 (31 môn), môn không liên quan để trống.
+  2. Xóa file gộp cũ `CHECKIN_KY_GIAY_TO_GV_HK1_26-27.xlsx` và bỏ sheet mẫu trống.
+
+---
+
 ## [2026-12-07 15:38] Tinh chỉnh màu sắc thanh lịch (Navy/Slate) & wording cột Ghi chú mốc 15/12
 - **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
 - **Đã hoàn tất:**
