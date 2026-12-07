@@ -4,6 +4,18 @@
 
 ---
 
+## [2026-12-07 15:23] Tạo file Excel Check-in ký giấy tờ & hồ sơ kết thúc môn HK1 2026–2027
+- **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
+- **Đã hoàn tất:**
+  1. Tạo workbook chuẩn in A4 ngang `khgv-files/CHECKIN_KY_GIAY_TO_GV_HK1_26-27.xlsx` (bản gốc ở `output/CHECKIN_KY_GIAY_TO_GV_HK1_26-27.xlsx`) gồm 3 sheet:
+     - `1_CHECKIN_KY_GV` (1 trang A4 ngang): 20 GV HK1 (12 Hợp đồng + 8 Cơ hữu), theo dõi ký Hợp đồng / Thanh toán 50% / Thanh lý HĐ / Giấy tờ khác + tự đếm hồ sơ từ Sheet 2 + ô GV ký nhận.
+     - `2_CHITIET_HOSO_MON` (3 trang A4 ngang, lặp tiêu đề): 68 môn HK1 theo đúng 6 đầu mục `Yêu cầu.txt` + hạn kết thúc môn + kiểm đóng bộ `ĐỦ 6/6`.
+     - `3_MAU_TRANG_KY_SAU` (1 trang A4 ngang): mẫu trắng tái sử dụng cho HK2 và các kỳ sau.
+  2. Đã kiểm định trực tiếp qua Microsoft Excel: **0 lỗi công thức**, vừa khít đúng số trang A4.
+- **Lưu ý cho bên kia:** Chỉ bổ sung file Excel trong `khgv-files/`, không sửa dữ liệu lịch dạy HK1/HK2 hay Web App.
+
+---
+
 ## [2026-12-07 14:26] Bỏ hẳn P.4.10 & P.tuyển sinh (Khoa VH) → đẩy QTM26TH N1 sang P.2.6
 - **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
 - **Đã hoàn tất:**
