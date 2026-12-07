@@ -4,6 +4,17 @@
 
 ---
 
+## [2026-12-07 15:38] Tinh chỉnh màu sắc thanh lịch (Navy/Slate) & wording cột Ghi chú mốc 15/12
+- **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
+- **Đã hoàn tất:**
+  1. Đổi toàn bộ bảng màu `CHECKIN_KY_GIAY_TO_GV_HK1_26-27.xlsx` sang 1 tông công sở thanh lịch (Xanh lam nhạt `#E8EFF7` / chữ Navy đậm), bỏ hẳn màu cam/vàng chói.
+  2. Chỉnh lại cột Ghi chú trên `2_CHECKIN_HOSO_MON` rõ ràng, không viết tắt:
+     - `Đã xong · KT 15/12` (23 môn đã xong `≤ 15/12`, xanh lá dịu)
+     - `Xong trước 15/12` (8 môn kết thúc `≤ 15/12`, xanh dương dịu)
+     - Môn kết thúc sau `15/12` (không liên quan đợt KT): **để trống hoàn toàn** (4 môn đã đánh `done` riêng ghi gọn `Đã xong`).
+
+---
+
 ## [2026-12-07 15:32] Tách riêng 2 bản check-in (Hợp đồng vs Giáo án/Hồ sơ môn) + Gắn mốc KT ĐT 15/12/2026
 - **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
 - **Đã hoàn tất:**
