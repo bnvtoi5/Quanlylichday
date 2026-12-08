@@ -37,7 +37,7 @@ import { getReplacementChain } from './utils/calendar';
 const LEGACY_STORAGE_KEY = 'khgv_khoa_cntt_v1';
 const STORAGE_KEY_MAP = {
   HK1: 'khgv_khoa_cntt_v3_hk1',
-  HK2: 'khgv_khoa_cntt_v8_hk2',
+  HK2: 'khgv_khoa_cntt_v9_hk2',
 };
 const ACTIVE_SEM_KEY = 'khgv_khoa_cntt_v2_active_sem';
 const SEMESTER_DEFAULTS = {

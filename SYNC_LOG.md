@@ -4,6 +4,19 @@
 
 ---
 
+## [2026-12-08 11:18] Chốt PA A: Chuyển 3 môn khó của T. Nguyễn Thanh Tuấn sang Học / Huy(Học) / Thông(Ái) — giữ nguyên 100% T. Bùi Đức Tuấn
+- **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
+- **Đã hoàn tất (đồng bộ 100% Web App + KHGV Excel + Phân công + File gom theo GV):**
+  1. **T. Nguyễn Thanh Tuấn (`435G → 405G`):** Dạy **100% 9 lớp Tin học (`45G`)** — nhả 3 môn khó (`210G`), nhận 4 lớp Tin học (`CBMA26 N1–2` + `NVNH26 N1–2` = `180G`, đỉnh tuần `36G/t`).
+  2. **3 môn khó (`210G`) — 0 xung đột giấy tờ & 0 xung đột lịch thực dạy:**
+     - `QTM25TH N2 · PTTK HTTT (75G)`: chuyển sang **`T. Học`** đứng tên & thực dạy (giữ nguyên `P.3.8 · S5,7 · T24–T32`; Cơ hữu `T. Học` giảm nhẹ `363G → 348G = 178/200G`).
+     - `LTMT26TH N1 · MẠNG CĂN BẢN (60G)`: chuyển sang **`T. Huy`** đứng tên · **`T. Học`** thực dạy (giữ nguyên `P.3.9 · C2,3,4 · T39–T43`; `Huy` = `378G`).
+     - `LTMT26TH N2 · CTDL & GIẢI THUẬT (75G)`: chuyển sang **`T. Thông`** đứng tên · **`T. Ái`** thực dạy (`P.3.8 · C2,3 · T25–T33` né T34; `Thông` = `290G`, đỉnh thực tế T. Ái giữ nguyên `36G/t`, dùng đúng cặp đứng tên `Thông → Ái` để 0 trùng giấy tờ với `Huy`).
+  3. **T. Bùi Đức Tuấn (`352.5G`) & T. Đỗ Văn Thiện (`243G`):** Giữ nguyên 100%.
+  4. **Kiểm định:** `verify_and_export.mjs` **5/5 = 0 lỗi** (0 trùng giấy, 0 trùng thực dạy, 0 phòng VH `4.10/tuyển sinh`, 8/8 GV Cơ hữu ≤ 200G/năm), `PHANCONG_HK2_2026-2027_KHOA_CNTT_CHOT.xlsx` tổng khớp **`5,987G`**, nâng Web App lên `khgv_khoa_cntt_v9_hk2`.
+
+---
+
 ## [2026-12-08 11:03] Xuất danh sách môn HK2 2026–2027 gom theo từng GV (`DANH_SACH_MON_THEO_GV_HK2_26-27.xlsx`)
 - **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
 - **Đã hoàn tất:**
