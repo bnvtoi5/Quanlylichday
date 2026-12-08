@@ -4,6 +4,16 @@
 
 ---
 
+## [2026-12-08 11:03] Xuất danh sách môn HK2 2026–2027 gom theo từng GV (`DANH_SACH_MON_THEO_GV_HK2_26-27.xlsx`)
+- **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
+- **Đã hoàn tất:**
+  1. Tạo file Excel `output/DANH_SACH_MON_THEO_GV_HK2_26-27.xlsx` (đồng bộ `khgv-files/DANH_SACH_MON_THEO_GV_HK2_26-27.xlsx`) gồm 2 góc nhìn:
+     - `1_THEO_GV_THUC_DAY` (15 GV thực tế đứng lớp, gộp cả môn đứng tên hộ, tô xanh nhẹ các lớp Tin học 45G–60G).
+     - `2_THEO_GV_DUNG_TEN` (20 GV đúng như trên phân công / hợp đồng, ghi rõ GV thực dạy).
+- **Việc đang chờ chốt:** Phương án hoán đổi bớt môn nặng của T. Bùi Đức Tuấn sang nhóm Lộc/Học/Ái/Huy đứng tên + chuyển các lớp Tin học dễ cho T. Tuấn (bảo đảm 0 đụng lịch thực dạy).
+
+---
+
 ## [2026-12-08 10:44] Dọn sạch luật AGENTS.md & đóng gói skill riêng `tool-phanmemdaotao` (để tách chat sạch)
 - **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
 - **Đã hoàn tất:**
