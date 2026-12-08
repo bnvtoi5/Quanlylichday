@@ -4,6 +4,16 @@
 
 ---
 
+## [2026-12-08 16:46] Hạ T. Thông về đúng 215G → chuyển đứng tên CTDL N2 sang T. Huy (453G, T. Ái dạy thực tế, 0 trùng)
+- **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
+- **Đã hoàn tất:**
+  1. `hk2-asgn-043` (`LTMT26TH N2 · CTDL & GT · 75G`): chuyển đứng tên `T. Thông → T. Huy`, giữ `T. Ái` dạy thực tế (`P.3.8 · C2,3 · T24–T32`, đỉnh thực tế T. Ái giữ `36G/t`).
+  2. `hk2-asgn-044` (`CNTT26TH N1 · Mạng MT · 60G`, `T. Huy / T. Lộc dạy`): giữ nguyên `P.4.4`, tách 2 chặng `T33–T37 C2,3 (40G) + T39–T43 S4 (20G) = 60G` để né sạch `T24–T32` (0 trùng giấy tờ với `T. Huy` & 0 trùng thực dạy `T. Lộc`, đỉnh `T. Lộc = 40G/t`).
+  3. **Số giờ chốt mới:** `Thông = 215G` (trở lại đúng mức ~200G), `Huy = 453G`, `Thanh Tuấn = 405G`, `Học = 348G`, `Bùi Đức Tuấn = 352,5G` (nguyên bản), tổng `PHANCONG_CHOT = 5.987G`.
+  4. Kiểm định `verify_and_export.mjs` **5/5 = 0 lỗi**, cập nhật đồng bộ `PHANCONG_CHOT`, `KHGV_CHUAN`, `DANH_SACH_MON_THEO_GV`, nâng Web App `v10`.
+
+---
+
 ## [2026-12-08 11:18] Chốt PA A: Chuyển 3 môn khó của T. Nguyễn Thanh Tuấn sang Học / Huy(Học) / Thông(Ái) — giữ nguyên 100% T. Bùi Đức Tuấn
 - **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
 - **Đã hoàn tất (đồng bộ 100% Web App + KHGV Excel + Phân công + File gom theo GV):**

@@ -294,7 +294,7 @@
       "defaultBatchId": "hop-dong-chinh",
       "standardHours": 0,
       "convertedStandardHours": 0,
-      "note": "GV Hợp đồng đứng tên (Thực dạy: T.Lê Quang Ái — 290G)"
+      "note": "GV Hợp đồng đứng tên (Thực dạy: T.Lê Quang Ái — 215G)"
     },
     {
       "id": "vo-trieu-bao",
@@ -334,7 +334,7 @@
       "defaultBatchId": "hop-dong-chinh",
       "standardHours": 0,
       "convertedStandardHours": 0,
-      "note": "GV Hợp đồng đứng tên (Thực dạy: T.Lộc 195G + T.Học 120G + TTTN 63G = 378G)"
+      "note": "GV Hợp đồng đứng tên (Thực dạy: T.Lộc 195G + T.Học 120G + T.Ái 75G + TTTN 63G = 453G)"
     },
     {
       "id": "tran-nhu-nguyen",
@@ -2178,15 +2178,15 @@
       "practiceHours": 45,
       "roomType": "LT",
       "room": "3.8",
-      "teacherId": "nguyen-cao-thong",
+      "teacherId": "nguyen-gia-huy",
       "realTeacherId": "le-quang-ai",
-      "originalTeacherShort": "T.Thông",
+      "originalTeacherShort": "T.Huy",
       "scheduleSlot": "C2,3",
       "teacherAvailableSlot": "C2,3",
       "segments": [
         {
-          "startWeek": 2,
-          "endWeek": 10,
+          "startWeek": 1,
+          "endWeek": 9,
           "weeks": 9,
           "hoursPerWeek": 8,
           "label": "9T x 8G = 72G",
@@ -2197,7 +2197,7 @@
       "status": "auto",
       "activeInProgress": true,
       "isTeacherChanged": true,
-      "changeNote": "Chuyển từ T.Thanh Tuấn sang T.Thông đứng tên (T.Ái thực dạy · đẩy T25–T33 né T34)",
+      "changeNote": "Chuyển từ T.Thanh Tuấn sang T.Huy đứng tên (T.Ái thực dạy · T24–T32 để T.Thông về 215G)",
       "batchId": "hop-dong-chinh",
       "supersededByBatchId": null,
       "curriculumTag": "CTĐT K2026"
@@ -2217,22 +2217,30 @@
       "realTeacherId": "nguyen-thanh-loc",
       "originalTeacherShort": "T.Lộc",
       "scheduleSlot": "C2,3",
-      "teacherAvailableSlot": "C2,3",
+      "teacherAvailableSlot": "C2,3; S4",
       "segments": [
         {
-          "startWeek": 7,
+          "startWeek": 10,
           "endWeek": 14,
-          "weeks": 8,
+          "weeks": 5,
           "hoursPerWeek": 8,
-          "label": "8T x 8G = 64G",
+          "label": "5T x 8G = 40G",
           "slot": "C2,3"
+        },
+        {
+          "startWeek": 16,
+          "endWeek": 20,
+          "weeks": 5,
+          "hoursPerWeek": 4,
+          "label": "5T x 4G = 20G",
+          "slot": "S4"
         }
       ],
       "absences": [],
       "status": "auto",
       "activeInProgress": true,
       "isTeacherChanged": false,
-      "changeNote": "GV thực dạy: T.Lộc",
+      "changeNote": "GV thực dạy: T.Lộc (tách 2 chặng T33–37 C2,3 + T39–43 S4 để 0 trùng giấy với T.Huy)",
       "batchId": "hop-dong-chinh",
       "supersededByBatchId": null,
       "curriculumTag": "CTĐT K2026"
