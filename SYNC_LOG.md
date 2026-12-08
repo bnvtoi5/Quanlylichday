@@ -4,6 +4,15 @@
 
 ---
 
+## [2026-12-08 10:44] Dọn sạch luật AGENTS.md & đóng gói skill riêng `tool-phanmemdaotao` (để tách chat sạch)
+- **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
+- **Đã hoàn tất:**
+  1. **Cập nhật sạch `AGENTS.md` (cả bản gốc & repo):** Xóa câu cũ cấm `4.15`, chuẩn hóa 10 phòng chủ động của Khoa (`6 TH: 3.4, 3.5, 3.6 [độc quyền T.Ái], 3.7, 4.5, 2.6` + `4 LT: 4.4, 3.8, 3.9, 4.15`), tránh 2 phòng Khoa VH (`4.10`, `tuyển sinh`), ghi rõ luật 1 chiều (**cấm `(TH)` sang `LT`, cho phép `(LT)` dạy trong phòng máy `TH`**) và định tuyến 2 skill tách biệt (`lap-khgv-cntt` vs `tool-phanmemdaotao`).
+  2. **Tạo skill mới `.agents/skills/tool-phanmemdaotao/SKILL.md`:** Đóng gói trọn bộ thông tin kỹ thuật đã test thành công trên `ktktso2.phanmemdaotao.edu.vn` (đường dẫn tải 4 file khớp `Yêu cầu.txt`, DOM ID `ScheduleChecking.aspx`, mẹo `.click()+.fill()+.press("Tab")` cho Telerik `RadNumericTextBox`, 3 lớp chống ghi đè GV cơ hữu, mẫu chuẩn 11 buổi `Tin học MC05`, tuyệt đối không lưu mật khẩu).
+- **Lưu ý cho phiên chat mới:** Có thể mở `New Conversation` sạch bóng để viết Tool local (0 token AI) cho `phanmemdaotao` mà AI vẫn nắm đủ 100% chi tiết kỹ thuật.
+
+---
+
 ## [2026-12-07 15:53] Chốt đúng 3 trạng thái sạch cho file check-in hồ sơ môn HK1 (`Đã xong` · `Xong trước 15/12` · trống)
 - **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
 - **Đã hoàn tất:**

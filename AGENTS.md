@@ -1,6 +1,8 @@
 # Quy tắc làm việc — Giáo vụ Khoa CNTT (Trường TC Kinh tế - Kỹ thuật số 2, Đồng Nai)
 
-Workspace này dùng để lập, kiểm định, xuất Excel và vận hành Web App **Kế hoạch Giảng dạy (KHGV) Khoa Công nghệ Thông tin** (`khgv-web`). Mọi yêu cầu lập KHGV mới, rà soát, xếp phòng, điều chỉnh giáo viên, xuất Excel hoặc cập nhật web PHẢI tuân thủ tuyệt đối các quy tắc cứng dưới đây và kích hoạt skill `lap-khgv-cntt` (`.agents/skills/lap-khgv-cntt/SKILL.md`).
+Workspace này dùng để vận hành công tác Giáo vụ **Khoa Công nghệ Thông tin** (`khgv-web`, KHGV, check-in giấy tờ, và tự động hóa cổng đào tạo). Để tiết kiệm token và tránh nhiễu ngữ cảnh, mỗi mảng công việc dùng đúng skill chuyên biệt:
+- **Mảng KHGV, xếp lịch, phân công, xuất Excel & Web App (`khgv-web`):** kích hoạt skill `lap-khgv-cntt` (`.agents/skills/lap-khgv-cntt/SKILL.md`).
+- **Mảng cổng `ktktso2.phanmemdaotao.edu.vn` (tải 4 file hồ sơ từng GV & điền Sổ đầu bài):** kích hoạt skill `tool-phanmemdaotao` (`.agents/skills/tool-phanmemdaotao/SKILL.md`).
 
 ---
 
@@ -14,13 +16,14 @@ Workspace này dùng để lập, kiểm định, xuất Excel và vận hành W
 
 ---
 
-## 2. Quy tắc cứng 10 phòng chuẩn & phân loại `TH` / `LT`
-- **CHỈ sử dụng đúng 10 phòng trong `APP_KHGV\DS PHÒNG.txt`** (cấm tuyệt đối bịa phòng cũ/ảo như `4.10`, `4.15`, `304..405`, `413`):
-  - **6 phòng Thực hành (`TH`)**: `3.4`, `3.5`, `3.6`, `3.7`, `4.5`, `2.6` (~25–30 máy).
-  - **4 phòng Lý thuyết (`LT`)**: `4.4`, `3.8`, `3.9`, `tuyển sinh` (~35–45 chỗ; ưu tiên `4.4, 3.8, 3.9` trước, để dành `tuyển sinh` khi cao điểm).
-- **TÁCH CỨNG `(TH)` vs `(LT)` — KHÔNG NGOẠI LỆ:**
-  - **CHỈ** các môn có đuôi `(LT)` mới được xếp vào 4 phòng `LT`: *Phân tích thiết kế HTTT (LT)*, *Phần cứng máy tính (LT)*, *Kỹ năng làm việc nhóm (LT)*, *Nguyên lý hệ điều hành (LT)*, *Cấu trúc máy tính (LT)*, *An toàn vệ sinh công nghiệp (LT)*, *An toàn mạng (LT)*.
-  - **TẤT CẢ các môn chuyên môn & tin học còn lại** — bao gồm **Cơ sở dữ liệu (TH)**, **Lắp ráp và cài đặt máy tính (TH)**, **CTDL và giải thuật (TH)**, **Kỹ thuật lập trình (TH)**, các môn Lập trình, Mạng, SQL, Tin học căn bản, Tin học MOS... — **BẮT BUỘC gắn hậu tố `(TH)` ở cuối tên môn và CHỈ XẾP trong 6 phòng máy `TH`**. Không được đẩy môn `(TH)` sang phòng `LT` để giải tỏa kẹt phòng.
+## 2. Quy tắc 10 phòng chuẩn của Khoa & phân loại `TH` / `LT`
+- **Ưu tiên dùng gọn 10 phòng chủ động của Khoa** (cấm tuyệt đối bịa phòng cũ/ảo như `304..405`, `413`):
+  - **6 phòng Thực hành (`TH`)**: `3.4`, `3.5`, `3.6` (**độc quyền T. Lê Quang Ái + T. Thông đứng tên**), `3.7`, `4.5`, `2.6` (~25–30 máy).
+  - **4 phòng Lý thuyết (`LT`) chính**: `4.4`, `3.8`, `3.9`, `4.15` (~35–45 chỗ; `4.15` đã được Khoa bổ sung làm phòng LT chuẩn).
+  - **2 phòng Khoa Văn hóa (`4.10`, `tuyển sinh`)**: **KHÔNG xếp mặc định** vì phụ thuộc Khoa Văn hóa (chỉ dùng dự phòng bất khả kháng khi Giáo vụ đồng ý).
+- **Quy tắc phân loại `(TH)` vs `(LT)`:**
+  - **Cấm cứng 1 chiều:** Môn Thực hành `(TH)` **TUYỆT ĐỐI KHÔNG ĐƯỢC** đẩy sang phòng Lý thuyết `LT` để giải tỏa kẹt phòng.
+  - **Cho phép chiều ngược lại:** Môn Lý thuyết `(LT)` **ĐƯỢC QUYỀN dạy trong phòng máy `TH`** (ví dụ `P.2.6` còn trống, sĩ số `≤ 30`) để tránh mượn phòng Khoa Văn hóa.
   - Môn `Thực tập tốt nghiệp / Thực tập sản xuất` để `roomType: "NONE"`, `room: ""`. Môn `Anh văn chuyên ngành` chuyển Khoa Văn hóa để `roomType: "NONE"`, `status: "transfer"`, `batchId: "chuyen-khoa"`.
 
 ---
