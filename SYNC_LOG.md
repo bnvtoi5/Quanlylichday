@@ -4,6 +4,18 @@
 
 ---
 
+## [2026-12-08 17:53] Dọn gọn cấu trúc thư mục toàn workspace & xóa toàn bộ file nháp/trùng lặp
+- **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
+- **Đã hoàn tất:**
+  1. **Xóa 5 file nháp/dư thừa:** `KHGV_26-27_HK2_KHOA_CNTT_HOAN_CHINH.xlsx` (03/12), `Làm KHGV.zip` (04/12), `output/KHGV_26-27_HK2_KHOA_CNTT_REVIEW_V2.xlsx`, và 2 bản trùng lặp `output/KHGV_HK2_2026-2027_KHOA_CNTT_CHUAN.{xlsx,json}`.
+  2. **Gom gọn đúng nơi, giữ nguyên tên chốt `08.12.26` của Giáo vụ:**
+     - Toàn bộ HK2 nằm duy nhất tại `PHAN_CONG_HK2_26-27/` (đã đưa `DANH_SACH_MON_THEO_GV_HK2_26-27.xlsx` vào `03_KHGV_DAU_RA/` cạnh `KHGV_HK2... 08.12.26.xlsx`).
+     - `output/` chỉ còn 2 thư mục con sạch: `CHECKIN_GIAY_TO_HK1_26-27/` & `MAU_BIEU_DUNG_CHUNG/`.
+     - `khgv-web/khgv-files/` gom gọn 3 thư mục con đồng bộ: `01_HK1_CHECKIN/`, `02_HK2_CHOT/`, `03_MAU_BIEU/`.
+  3. **Giữ nguyên 100%** các thư mục gốc (`APP_KHGV/`, `TIẾN ĐỘ+KHGV/`) và toàn bộ code Web App (`khgv-web/src/`).
+
+---
+
 ## [2026-12-08 16:46] Hạ T. Thông về đúng 215G → chuyển đứng tên CTDL N2 sang T. Huy (453G, T. Ái dạy thực tế, 0 trùng)
 - **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
 - **Đã hoàn tất:**
