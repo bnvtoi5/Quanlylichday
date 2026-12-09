@@ -4,6 +4,18 @@
 
 ---
 
+## [2026-12-09 19:15] Cập nhật tiến độ thực tế HK1 (mốc 09/12/2026 · W14) từ 2 ảnh in + cào trực tiếp cổng `phanmemdaotao`
+- **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
+- **Đã hoàn tất:**
+  1. Cào trực tiếp lịch dạy thực tế 16 GV HK1 từ `ktktso2.phanmemdaotao.edu.vn/Pages/Sims/SummaryScheduleOfTeacher.aspx?pt=5`, đối chiếu với 2 tờ in đánh dấu ngày `09/12/2026`.
+  2. Cập nhật 63 dòng trong `src/data/initialData.json` (đặt `currentWeek: 14`, nâng storage key `HK1` từ `v3 → v4`):
+     - **Phát hiện 4 môn trên tờ giấy bị đánh dấu `✗` nhưng trên cổng ĐT ĐÃ CÓ LỊCH:** `CNTT25 N1 & N2 Lập trình HĐT (Console)` (T.Thiện: T13–T20 & T13–T18), `CNTT25 N2 NLHĐH` (T.Thanh Tuấn: dồn T19–T20), `QTM25 N1 NLHĐH` (T.Thanh Tuấn: T14–T20).
+     - **Chỉ còn 2 môn CNTT thực sự chưa lên lịch trên cổng ĐT (`unscheduled`):** `LTMT26 N2 KTLT` (C.Hạnh) & `CNTT26 N1 CTDL` (T.Thiên Bảo) (+ `VTHC26 N2` T.Quang).
+     - **Cập nhật đúng tuần kết thúc sớm / dời trễ** toàn bộ các môn (VD: `QTM24 ATVSCN W8`, `QTM24 Access W16`, `QTM24 WebServer W18`, `QTM25 SQL Duyên W15`, `LTMT25 CSDL Hải/Phong W18`, `CNTT26 N1 Lắp ráp Lộc W19`, `CNTT26 N2 THCB Đức W17`, `QTM26 THCB Lộc W13`, `LTMT24 SQL Tuyết Anh W20`, `CNTT25 NLHĐH N1 W18`, v.v.).
+  3. Build `khgv-web` sạch lỗi & đẩy GitHub/Vercel.
+
+---
+
 ## [2026-12-08 17:53] Dọn gọn cấu trúc thư mục toàn workspace & xóa toàn bộ file nháp/trùng lặp
 - **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
 - **Đã hoàn tất:**

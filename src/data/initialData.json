@@ -7,7 +7,7 @@
     "semesterLabel": "HỌC KỲ I",
     "academicYear": "2026 - 2027",
     "location": "Đồng Nai",
-    "currentWeek": 13,
+    "currentWeek": 14,
     "statusLegend": {
       "done": "Đã xong hoặc tuần hiện tại sẽ xong",
       "teaching": "Đang giảng dạy",
@@ -590,20 +590,21 @@
       "room": "304",
       "teacherId": "nguyen-thanh-phong",
       "originalTeacherShort": "T.Phong",
-      "scheduleSlot": "C5,6",
+      "scheduleSlot": "SC5,S6",
       "teacherAvailableSlot": "",
       "segments": [
         {
-          "startWeek": 10,
-          "endWeek": 19,
-          "weeks": 9,
+          "startWeek": 11,
+          "endWeek": 18,
+          "weeks": 8,
           "hoursPerWeek": 8,
-          "label": "9T x 8G = 72G"
+          "label": "T11–T18 (8T)",
+          "slot": "SC5,S6"
         }
       ],
       "status": "teaching",
       "isTeacherChanged": false,
-      "changeNote": "Vượt giờ chuyển qua HK2",
+      "changeNote": "Web ĐT (09/12): đồng giảng cùng T.Hải (T11–T18; web xếp chung dưới T.Hải)",
       "batchId": "co-huu-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -716,12 +717,13 @@
           "endWeek": 10,
           "weeks": 10,
           "hoursPerWeek": 16,
-          "label": "10T x 16G= 160G"
+          "label": "T1–T10 (10T)",
+          "slot": "SC2,3"
         }
       ],
       "status": "done",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Đã xong T10",
       "batchId": "co-huu-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -747,12 +749,13 @@
           "endWeek": 9,
           "weeks": 9,
           "hoursPerWeek": 8,
-          "label": "9T x 8G = 72G"
+          "label": "T1–T9 (9T)",
+          "slot": "C6,7"
         }
       ],
       "status": "done",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Đã xong T9",
       "batchId": "co-huu-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -778,12 +781,13 @@
           "endWeek": 9,
           "weeks": 9,
           "hoursPerWeek": 8,
-          "label": "9T x 8G = 72G"
+          "label": "T1–T9 (9T)",
+          "slot": "S6,7"
         }
       ],
       "status": "done",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Đã xong T9",
       "batchId": "co-huu-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -806,15 +810,16 @@
       "segments": [
         {
           "startWeek": 1,
-          "endWeek": 11,
-          "weeks": 11,
+          "endWeek": 8,
+          "weeks": 8,
           "hoursPerWeek": 4,
-          "label": "11T x 4G = 44G"
+          "label": "T1–T8 (8T)",
+          "slot": "S4"
         }
       ],
       "status": "done",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): xong sớm tại T8 (sớm 3T so với T11)",
       "batchId": "co-huu-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -837,15 +842,16 @@
       "segments": [
         {
           "startWeek": 1,
-          "endWeek": 9,
-          "weeks": 9,
+          "endWeek": 10,
+          "weeks": 10,
           "hoursPerWeek": 8,
-          "label": "9T x 8G = 72G"
+          "label": "T1–T10 (10T)",
+          "slot": "SC6"
         }
       ],
       "status": "done",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): đã xong tại T10 (3t S6 T10)",
       "batchId": "co-huu-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -868,15 +874,16 @@
       "segments": [
         {
           "startWeek": 1,
-          "endWeek": 11,
-          "weeks": 11,
+          "endWeek": 15,
+          "weeks": 15,
           "hoursPerWeek": 8,
-          "label": "11T x 8G = 88G"
+          "label": "T1–T15 (15T)",
+          "slot": "S5,7"
         }
       ],
       "status": "teaching",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): S5,7 T1–T15 (bù T14, 2t T15)",
       "batchId": "co-huu-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -894,20 +901,21 @@
       "room": "4.5",
       "teacherId": "nguyen-tan-duc",
       "originalTeacherShort": "T.Đức",
-      "scheduleSlot": "S6",
+      "scheduleSlot": "S3,6",
       "teacherAvailableSlot": "",
       "segments": [
         {
-          "startWeek": 9,
-          "endWeek": 19,
-          "weeks": 11,
-          "hoursPerWeek": 4,
-          "label": "11T x 4G = 44G"
+          "startWeek": 10,
+          "endWeek": 17,
+          "weeks": 8,
+          "hoursPerWeek": 8,
+          "label": "T10–T17 (8T)",
+          "slot": "S3,6"
         }
       ],
       "status": "teaching",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): dồn thêm S6 T12–T15 → xong sớm T17 (5t S3 T17)",
       "batchId": "co-huu-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -956,20 +964,21 @@
       "room": "4.5",
       "teacherId": "nguyen-tan-duc",
       "originalTeacherShort": "T.Đức",
-      "scheduleSlot": "C6",
+      "scheduleSlot": "C3",
       "teacherAvailableSlot": "",
       "segments": [
         {
-          "startWeek": 10,
+          "startWeek": 13,
           "endWeek": 20,
-          "weeks": 11,
+          "weeks": 8,
           "hoursPerWeek": 4,
-          "label": "11T x 4G = 44G"
+          "label": "T13–T20 (8T)",
+          "slot": "C3"
         }
       ],
       "status": "teaching",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): CĐT26 N4 Tin học C3 T13–T20 (P.4.5)",
       "batchId": "co-huu-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -995,12 +1004,13 @@
           "endWeek": 14,
           "weeks": 5,
           "hoursPerWeek": 24,
-          "label": "5T x 24G = 120G"
+          "label": "T10–T14 (5T)",
+          "slot": "SC2,3,4"
         }
       ],
       "status": "teaching",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Đang dạy, kết thúc T14 (07/12–13/12)",
       "batchId": "co-huu-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -1026,12 +1036,13 @@
           "endWeek": 9,
           "weeks": 9,
           "hoursPerWeek": 12,
-          "label": "9T x 12G = 108G"
+          "label": "T1–T9 (9T)",
+          "slot": "C2,3,4"
         }
       ],
       "status": "done",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Đã xong T9",
       "batchId": "co-huu-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -1057,12 +1068,13 @@
           "endWeek": 9,
           "weeks": 9,
           "hoursPerWeek": 12,
-          "label": "9T x 12G = 108G"
+          "label": "T1–T9 (9T)",
+          "slot": "S2,3,4"
         }
       ],
       "status": "done",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Đã xong T9",
       "batchId": "co-huu-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -1085,15 +1097,16 @@
       "segments": [
         {
           "startWeek": 1,
-          "endWeek": 10,
-          "weeks": 10,
+          "endWeek": 11,
+          "weeks": 11,
           "hoursPerWeek": 12,
-          "label": "10T x 12G = 120G"
+          "label": "T1–T11 (11T)",
+          "slot": "S2,3,4"
         }
       ],
       "status": "done",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): xong tại T11 (S2 kéo tới T11)",
       "batchId": "co-huu-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -1111,20 +1124,21 @@
       "room": "3.4",
       "teacherId": "tran-dao-minh-hai",
       "originalTeacherShort": "T.Hải",
-      "scheduleSlot": "S5,6",
+      "scheduleSlot": "SC5,S6",
       "teacherAvailableSlot": "",
       "segments": [
         {
-          "startWeek": 10,
-          "endWeek": 19,
-          "weeks": 9,
+          "startWeek": 11,
+          "endWeek": 18,
+          "weeks": 8,
           "hoursPerWeek": 8,
-          "label": "9T x 8G = 72G"
+          "label": "T11–T18 (8T)",
+          "slot": "SC5,S6"
         }
       ],
       "status": "teaching",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): CSDL dạy T11–T18 (xong 10/01, sớm 1T so với T19)",
       "batchId": "co-huu-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -1147,15 +1161,16 @@
       "segments": [
         {
           "startWeek": 1,
-          "endWeek": 9,
-          "weeks": 9,
+          "endWeek": 10,
+          "weeks": 10,
           "hoursPerWeek": 8,
-          "label": "9T x 8G = 72G"
+          "label": "T1–T10 (10T)",
+          "slot": "S5,6"
         }
       ],
       "status": "done",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): đã xong tại T10 (3t S5 T10)",
       "batchId": "co-huu-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -1178,15 +1193,16 @@
       "segments": [
         {
           "startWeek": 1,
-          "endWeek": 9,
-          "weeks": 9,
+          "endWeek": 10,
+          "weeks": 10,
           "hoursPerWeek": 8,
-          "label": "9T x 8G = 72G"
+          "label": "T1–T10 (10T)",
+          "slot": "C5,6"
         }
       ],
       "status": "done",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): đã xong tại T10 (3t C6 T10)",
       "batchId": "co-huu-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -1208,16 +1224,17 @@
       "teacherAvailableSlot": "",
       "segments": [
         {
-          "startWeek": 16,
-          "endWeek": 20,
-          "weeks": 5,
-          "hoursPerWeek": 16,
-          "label": "5T x 16G = 80G"
+          "startWeek": 1,
+          "endWeek": 12,
+          "weeks": 12,
+          "hoursPerWeek": 4,
+          "label": "T1–T12 (12T)",
+          "slot": "S7"
         }
       ],
       "status": "done",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): nghỉ T11, dạy bù S5 T12 (5t) — đã xong T12",
       "batchId": "co-huu-bs-1",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -1235,20 +1252,21 @@
       "room": "2.6",
       "teacherId": "le-pham-ba-hoc",
       "originalTeacherShort": "T.Học",
-      "scheduleSlot": "C7",
+      "scheduleSlot": "S3",
       "teacherAvailableSlot": "",
       "segments": [
         {
           "startWeek": 1,
-          "endWeek": 15,
-          "weeks": 15,
+          "endWeek": 17,
+          "weeks": 17,
           "hoursPerWeek": 4,
-          "label": "15T x 4G = 60G"
+          "label": "T1–T17 (17T)",
+          "slot": "S3"
         }
       ],
       "status": "teaching",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): nghỉ T12, bù T17 (S3 T3–T17, C7 T1–2)",
       "batchId": "co-huu-bs-1",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -1271,15 +1289,16 @@
       "segments": [
         {
           "startWeek": 1,
-          "endWeek": 15,
-          "weeks": 15,
+          "endWeek": 12,
+          "weeks": 12,
           "hoursPerWeek": 4,
-          "label": "15T x 4G = 60G"
+          "label": "T1–T12 (12T)",
+          "slot": "S6"
         }
       ],
       "status": "done",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): S6 T1–T10 & 5t T12 — đã xong T12",
       "batchId": "co-huu-bs-1",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -1302,15 +1321,16 @@
       "segments": [
         {
           "startWeek": 1,
-          "endWeek": 8,
-          "weeks": 8,
-          "hoursPerWeek": 8,
-          "label": "8T x 8G = 64G"
+          "endWeek": 16,
+          "weeks": 16,
+          "hoursPerWeek": 4,
+          "label": "T1–T16 (16T)",
+          "slot": "C6"
         }
       ],
       "status": "teaching",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): C6 T1–T16 (bỏ T11, dời T15 → T16)",
       "batchId": "co-huu-bs-1",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -1332,16 +1352,17 @@
       "teacherAvailableSlot": "",
       "segments": [
         {
-          "startWeek": 9,
-          "endWeek": 19,
-          "weeks": 11,
+          "startWeek": 1,
+          "endWeek": 15,
+          "weeks": 15,
           "hoursPerWeek": 4,
-          "label": "11T x 4G = 44G"
+          "label": "T1–T15 (15T)",
+          "slot": "C5"
         }
       ],
       "status": "teaching",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): C5 T1–T15 (60t)",
       "batchId": "co-huu-bs-1",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -1390,20 +1411,21 @@
       "room": "4.10",
       "teacherId": "nguyen-thanh-loc",
       "originalTeacherShort": "T.Lộc",
-      "scheduleSlot": "SC56",
+      "scheduleSlot": "SC6,7",
       "teacherAvailableSlot": "",
       "segments": [
         {
-          "startWeek": 16,
-          "endWeek": 20,
-          "weeks": 5,
-          "hoursPerWeek": 16,
-          "label": "5T x 16G = 80G"
+          "startWeek": 13,
+          "endWeek": 19,
+          "weeks": 7,
+          "hoursPerWeek": 12,
+          "label": "T13–T19 (7T)",
+          "slot": "SC6,7"
         }
       ],
-      "status": "unscheduled",
+      "status": "teaching",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): ĐÃ CÓ LỊCH T13–T19 (sớm 1T so với T20 · P.3.5/4.4)",
       "batchId": "co-huu-bs-1",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -1426,15 +1448,16 @@
       "segments": [
         {
           "startWeek": 1,
-          "endWeek": 15,
-          "weeks": 15,
+          "endWeek": 13,
+          "weeks": 13,
           "hoursPerWeek": 4,
-          "label": "15T x 4G = 60G"
+          "label": "T1–T13 (13T)",
+          "slot": "S6"
         }
       ],
       "status": "done",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): đã xong tại T13 (5t S6 T13 — sớm 2T so với T15)",
       "batchId": "co-huu-bs-1",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -1457,15 +1480,16 @@
       "segments": [
         {
           "startWeek": 1,
-          "endWeek": 15,
-          "weeks": 15,
+          "endWeek": 13,
+          "weeks": 13,
           "hoursPerWeek": 4,
-          "label": "15T x 4G = 60G"
+          "label": "T1–T13 (13T)",
+          "slot": "C6"
         }
       ],
       "status": "done",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): đã xong tại T13 (5t C6 T13 — sớm 2T so với T15)",
       "batchId": "co-huu-bs-1",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -1488,15 +1512,16 @@
       "segments": [
         {
           "startWeek": 1,
-          "endWeek": 8,
-          "weeks": 8,
+          "endWeek": 12,
+          "weeks": 12,
           "hoursPerWeek": 8,
-          "label": "8T x 8G = 64G"
+          "label": "T1–T12 (12T)",
+          "slot": "SC7"
         }
       ],
       "status": "done",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): nghỉ T11, bù T12 — đã xong T12",
       "batchId": "co-huu-bs-1",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -1522,12 +1547,13 @@
           "endWeek": 8,
           "weeks": 8,
           "hoursPerWeek": 8,
-          "label": "8T x 8G = 64G"
+          "label": "T1–T8 (8T)",
+          "slot": "C2,4"
         }
       ],
       "status": "done",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): đã xong T8",
       "batchId": "co-huu-bs-1",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -1584,12 +1610,13 @@
           "endWeek": 11,
           "weeks": 11,
           "hoursPerWeek": 4,
-          "label": "11T x 4G = 44G"
+          "label": "T1–T11 (11T)",
+          "slot": "C3"
         }
       ],
       "status": "done",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): đã xong T11",
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -1615,12 +1642,13 @@
           "endWeek": 8,
           "weeks": 8,
           "hoursPerWeek": 8,
-          "label": "8T x 8G = 64G"
+          "label": "T1–T8 (8T)",
+          "slot": "SC5"
         }
       ],
       "status": "done",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): đã xong T8",
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -1643,15 +1671,16 @@
       "segments": [
         {
           "startWeek": 1,
-          "endWeek": 15,
-          "weeks": 15,
+          "endWeek": 16,
+          "weeks": 16,
           "hoursPerWeek": 8,
-          "label": "15T x 8G = 120G"
+          "label": "T1–T16 (16T)",
+          "slot": "SC7"
         }
       ],
       "status": "teaching",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): nghỉ T11, bù T16 (dời T15 → T16)",
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -1669,20 +1698,21 @@
       "room": "3.6",
       "teacherId": "pham-thi-duyen",
       "originalTeacherShort": "C.Duyên",
-      "scheduleSlot": "S5,6",
+      "scheduleSlot": "SC5,6",
       "teacherAvailableSlot": "C2,3,4",
       "segments": [
         {
           "startWeek": 10,
-          "endWeek": 18,
-          "weeks": 9,
-          "hoursPerWeek": 8,
-          "label": "9T x 8G = 72G"
+          "endWeek": 15,
+          "weeks": 6,
+          "hoursPerWeek": 16,
+          "label": "T10–T15 (6T)",
+          "slot": "SC5,6"
         }
       ],
       "status": "teaching",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): dồn lịch SC5,6 T10–T15 (xong sớm 3T so với T18)",
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -1708,12 +1738,13 @@
           "endWeek": 19,
           "weeks": 9,
           "hoursPerWeek": 12,
-          "label": "9T x 12G = 108G"
+          "label": "T11–T19 (9T)",
+          "slot": "S2,3,4"
         }
       ],
       "status": "teaching",
       "isTeacherChanged": false,
-      "changeNote": "Thay thầy Trần Khắc Sâm",
+      "changeNote": "Đang dạy, kết thúc T19",
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -1739,12 +1770,13 @@
           "endWeek": 19,
           "weeks": 9,
           "hoursPerWeek": 12,
-          "label": "9T x 12G = 108G"
+          "label": "T11–T19 (9T)",
+          "slot": "C2,3,4"
         }
       ],
       "status": "teaching",
       "isTeacherChanged": false,
-      "changeNote": "Thay thầy Trần Khắc Sâm",
+      "changeNote": "Đang dạy, kết thúc T19",
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -1770,12 +1802,13 @@
           "endWeek": 10,
           "weeks": 10,
           "hoursPerWeek": 12,
-          "label": "10T x 12G = 120G"
+          "label": "T1–T10 (10T)",
+          "slot": "C2,3,4"
         }
       ],
       "status": "done",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): đã xong T10",
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -1793,20 +1826,21 @@
       "room": "3.4",
       "teacherId": "vo-trieu-bao",
       "originalTeacherShort": "T.Hải",
-      "scheduleSlot": "S2,3,4",
+      "scheduleSlot": "C2,3,SC4",
       "teacherAvailableSlot": "S2,3",
       "segments": [
         {
-          "startWeek": 12,
-          "endWeek": 20,
-          "weeks": 9,
+          "startWeek": 11,
+          "endWeek": 18,
+          "weeks": 8,
           "hoursPerWeek": 12,
-          "label": "9T x 12G = 108G"
+          "label": "T11–T18 (8T)",
+          "slot": "C2,3,SC4"
         }
       ],
       "status": "teaching",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): dồn lịch T11–T18 (xong sớm 2T so với T20)",
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -1829,15 +1863,16 @@
       "segments": [
         {
           "startWeek": 1,
-          "endWeek": 9,
-          "weeks": 9,
+          "endWeek": 10,
+          "weeks": 10,
           "hoursPerWeek": 8,
-          "label": "9T x 8G = 72G"
+          "label": "T1–T10 (10T)",
+          "slot": "C5,6"
         }
       ],
       "status": "done",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): đồng giảng cùng T.Hải, đã xong T10",
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -1855,20 +1890,21 @@
       "room": "2.6",
       "teacherId": "nguyen-thi-tuyet-anh",
       "originalTeacherShort": "C.T.Anh",
-      "scheduleSlot": "SC4",
+      "scheduleSlot": "C3",
       "teacherAvailableSlot": "S5",
       "segments": [
         {
           "startWeek": 1,
-          "endWeek": 9,
-          "weeks": 9,
-          "hoursPerWeek": 8,
-          "label": "9T x 8G = 72G"
+          "endWeek": 20,
+          "weeks": 20,
+          "hoursPerWeek": 4,
+          "label": "T1–T20 (20T)",
+          "slot": "C3"
         }
       ],
-      "status": "done",
+      "status": "teaching",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): C3 T1–T20 (nghỉ T12, bù T19, 3t T20)",
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -1886,20 +1922,21 @@
       "room": "2.6",
       "teacherId": "nguyen-thi-tuyet-anh",
       "originalTeacherShort": "C.T.Anh",
-      "scheduleSlot": "SC3,4",
+      "scheduleSlot": "S2,3",
       "teacherAvailableSlot": "S7",
       "segments": [
         {
-          "startWeek": 12,
-          "endWeek": 19,
-          "weeks": 8,
-          "hoursPerWeek": 16,
-          "label": "8T x 16G = 128G"
+          "startWeek": 1,
+          "endWeek": 16,
+          "weeks": 16,
+          "hoursPerWeek": 8,
+          "label": "T1–T16 (16T)",
+          "slot": "S2,3"
         }
       ],
       "status": "teaching",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): dồn lịch S2,3 T1–T16 (xong sớm 3T so với T19)",
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -1922,15 +1959,16 @@
       "segments": [
         {
           "startWeek": 1,
-          "endWeek": 11,
-          "weeks": 11,
+          "endWeek": 13,
+          "weeks": 13,
           "hoursPerWeek": 4,
-          "label": "11T x 4G = 44G"
+          "label": "T1–T13 (13T)",
+          "slot": "S7"
         }
       ],
       "status": "done",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): nghỉ T11, bù T12, xong tại T13 (5t S7)",
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -1953,15 +1991,16 @@
       "segments": [
         {
           "startWeek": 1,
-          "endWeek": 15,
-          "weeks": 15,
+          "endWeek": 16,
+          "weeks": 16,
           "hoursPerWeek": 4,
-          "label": "15T x 4G = 60G"
+          "label": "T1–T16 (16T)",
+          "slot": "C6"
         }
       ],
       "status": "teaching",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): C6 T1–T16 (bỏ T11, dời T15 → T16)",
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -1987,12 +2026,13 @@
           "endWeek": 19,
           "weeks": 19,
           "hoursPerWeek": 4,
-          "label": "19T x 4G = 76G"
+          "label": "T1–T19 (19T)",
+          "slot": "C5"
         }
       ],
       "status": "teaching",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): C5 T1–T19 (3t T19)",
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -2018,12 +2058,13 @@
           "endWeek": 9,
           "weeks": 9,
           "hoursPerWeek": 12,
-          "label": "9T x 12G = 108G"
+          "label": "T1–T9 (9T)",
+          "slot": "C2,3,4"
         }
       ],
       "status": "done",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): đã xong T9",
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -2041,20 +2082,21 @@
       "room": "3.7",
       "teacherId": "do-van-thien",
       "originalTeacherShort": "T.Tuấn",
-      "scheduleSlot": "S5,6,7",
+      "scheduleSlot": "S6,7",
       "teacherAvailableSlot": "S5,6,7",
       "segments": [
         {
-          "startWeek": 10,
-          "endWeek": 14,
-          "weeks": 5,
-          "hoursPerWeek": 12,
-          "label": "5T x 12G = 60G"
+          "startWeek": 13,
+          "endWeek": 20,
+          "weeks": 8,
+          "hoursPerWeek": 8,
+          "label": "T13–T20 (8T)",
+          "slot": "S6,7"
         }
       ],
-      "status": "unscheduled",
+      "status": "teaching",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): ĐÃ CÓ LỊCH T13–T20 (60t · P.3.7/4.5 · C4 T20)",
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -2072,20 +2114,21 @@
       "room": "3.7",
       "teacherId": "do-van-thien",
       "originalTeacherShort": "T.Tuấn",
-      "scheduleSlot": "C5,6,7",
+      "scheduleSlot": "S5,C6,7",
       "teacherAvailableSlot": "C2,3,4",
       "segments": [
         {
-          "startWeek": 10,
-          "endWeek": 14,
-          "weeks": 5,
+          "startWeek": 13,
+          "endWeek": 18,
+          "weeks": 6,
           "hoursPerWeek": 12,
-          "label": "5T x 12G = 60G"
+          "label": "T13–T18 (6T)",
+          "slot": "S5,C6,7"
         }
       ],
-      "status": "unscheduled",
+      "status": "teaching",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): ĐÃ CÓ LỊCH T13–T18 (60t · P.3.7/4.5)",
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -2123,7 +2166,7 @@
       ],
       "status": "unscheduled",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): XÁC NHẬN CHƯA CÓ LỊCH trên cổng trường (0 dòng)",
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -2149,12 +2192,13 @@
           "endWeek": 8,
           "weeks": 8,
           "hoursPerWeek": 8,
-          "label": "8T x 8G = 64G"
+          "label": "T1–T8 (8T)",
+          "slot": "SC7"
         }
       ],
       "status": "done",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): đã xong T8",
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -2239,15 +2283,16 @@
       "segments": [
         {
           "startWeek": 1,
-          "endWeek": 11,
-          "weeks": 11,
+          "endWeek": 15,
+          "weeks": 15,
           "hoursPerWeek": 8,
-          "label": "11T x 8G = 88G"
+          "label": "T1–T15 (15T)",
+          "slot": "C5,7"
         }
       ],
       "status": "teaching",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): C5,7 T1–T15 (bù T14, 2t T15)",
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -2265,20 +2310,21 @@
       "room": "4.10",
       "teacherId": "tran-van-dai",
       "originalTeacherShort": "T.Đức",
-      "scheduleSlot": "SC7",
+      "scheduleSlot": "SC6,7",
       "teacherAvailableSlot": "",
       "segments": [
         {
-          "startWeek": 12,
+          "startWeek": 15,
           "endWeek": 20,
-          "weeks": 9,
-          "hoursPerWeek": 8,
-          "label": "9T x 8G = 72G"
+          "weeks": 6,
+          "hoursPerWeek": 12,
+          "label": "T15–T20 (6T)",
+          "slot": "SC6,7"
         }
       ],
-      "status": "unscheduled",
+      "status": "teaching",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): ĐÃ CÓ LỊCH T15–T20 (SC7 T15–20, SC6 T18–20, C5 T20)",
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -2296,20 +2342,21 @@
       "room": "4.5",
       "teacherId": "tran-van-dai",
       "originalTeacherShort": "T.Đức",
-      "scheduleSlot": "SC5",
+      "scheduleSlot": "C4",
       "teacherAvailableSlot": "",
       "segments": [
         {
-          "startWeek": 12,
-          "endWeek": 17,
-          "weeks": 6,
-          "hoursPerWeek": 8,
-          "label": "6T x 8G = 48G"
+          "startWeek": 13,
+          "endWeek": 20,
+          "weeks": 8,
+          "hoursPerWeek": 4,
+          "label": "T13–T20 (8T)",
+          "slot": "C4"
         }
       ],
       "status": "teaching",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): CĐT26 N1 Tin học C4 T13–T20 (P.4.5)",
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -2362,16 +2409,17 @@
       "teacherAvailableSlot": "C6",
       "segments": [
         {
-          "startWeek": 10,
-          "endWeek": 18,
+          "startWeek": 11,
+          "endWeek": 19,
           "weeks": 9,
           "hoursPerWeek": 8,
-          "label": "9T x 8G = 72G"
+          "label": "T11–T19 (9T)",
+          "slot": "C5,6"
         }
       ],
       "status": "teaching",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): T11–T19 (thêm S5,6 T18–T19, 3t T19)",
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -2394,15 +2442,16 @@
       "segments": [
         {
           "startWeek": 10,
-          "endWeek": 15,
-          "weeks": 6,
+          "endWeek": 17,
+          "weeks": 8,
           "hoursPerWeek": 12,
-          "label": "6T x 12G = 72G"
+          "label": "T10–T17 (8T)",
+          "slot": "S5,6,7"
         }
       ],
       "status": "teaching",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): T10–T17 (bù S6 T16, 3t S5 T17)",
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -2420,7 +2469,7 @@
       "room": "4.4",
       "teacherId": "vo-thi-kim-lien",
       "originalTeacherShort": "C.Liên",
-      "scheduleSlot": "SC6",
+      "scheduleSlot": "C5,6",
       "teacherAvailableSlot": "",
       "segments": [
         {
@@ -2428,12 +2477,13 @@
           "endWeek": 8,
           "weeks": 8,
           "hoursPerWeek": 8,
-          "label": "8T x 8G = 64G"
+          "label": "T1–T8 (8T)",
+          "slot": "C5,6"
         }
       ],
       "status": "done",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): đã xong T8",
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -2459,12 +2509,13 @@
           "endWeek": 8,
           "weeks": 8,
           "hoursPerWeek": 8,
-          "label": "8T x 8G = 64G"
+          "label": "T1–T8 (8T)",
+          "slot": "SC7"
         }
       ],
       "status": "done",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): đã xong T8",
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -2482,27 +2533,21 @@
       "room": "4.15",
       "teacherId": "vo-thi-kim-lien",
       "originalTeacherShort": "C.Liên",
-      "scheduleSlot": "C7;SC7",
+      "scheduleSlot": "SC7",
       "teacherAvailableSlot": "",
       "segments": [
         {
           "startWeek": 9,
-          "endWeek": 15,
-          "weeks": 7,
-          "hoursPerWeek": 4,
-          "label": "7T x 4G = 28G"
-        },
-        {
-          "startWeek": 16,
-          "endWeek": 19,
-          "weeks": 4,
+          "endWeek": 20,
+          "weeks": 12,
           "hoursPerWeek": 8,
-          "label": "4T x 8G = 32G"
+          "label": "T9–T20 (12T)",
+          "slot": "SC7"
         }
       ],
       "status": "teaching",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): C7 T9–19, S7 T16–19, bù S7 T20",
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -2525,15 +2570,16 @@
       "segments": [
         {
           "startWeek": 1,
-          "endWeek": 9,
-          "weeks": 9,
+          "endWeek": 15,
+          "weeks": 15,
           "hoursPerWeek": 8,
-          "label": "9T x 8G = 72G"
+          "label": "T1–T15 (15T)",
+          "slot": "C6,7"
         }
       ],
       "status": "teaching",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): C6,7 T1–T15 (3t S7 T15)",
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -2556,15 +2602,16 @@
       "segments": [
         {
           "startWeek": 1,
-          "endWeek": 9,
-          "weeks": 9,
+          "endWeek": 14,
+          "weeks": 14,
           "hoursPerWeek": 8,
-          "label": "9T x 8G = 72G"
+          "label": "T1–T14 (14T)",
+          "slot": "S6,7"
         }
       ],
       "status": "teaching",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): S6,7 T1–T14 (3t S6 T14)",
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -2595,7 +2642,7 @@
       ],
       "status": "unscheduled",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): XÁC NHẬN CHƯA CÓ LỊCH trên cổng trường (0 dòng)",
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -2621,12 +2668,13 @@
           "endWeek": 15,
           "weeks": 15,
           "hoursPerWeek": 4,
-          "label": "15T x 4G = 60G"
+          "label": "T1–T15 (15T)",
+          "slot": "C6"
         }
       ],
       "status": "teaching",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): thêm S6 T14–T15 nên xong đúng T15",
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -2644,20 +2692,21 @@
       "room": "3.8",
       "teacherId": "tran-nhu-nguyen",
       "originalTeacherShort": "C.Hạnh",
-      "scheduleSlot": "S6",
+      "scheduleSlot": "S6,SC7",
       "teacherAvailableSlot": "",
       "segments": [
         {
           "startWeek": 1,
-          "endWeek": 15,
-          "weeks": 15,
+          "endWeek": 14,
+          "weeks": 14,
           "hoursPerWeek": 4,
-          "label": "15T x 4G = 60G"
+          "label": "T1–T14 (14T)",
+          "slot": "S6,SC7"
         }
       ],
       "status": "teaching",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): dồn thêm SC7 T13–14 → xong sớm T14 (sớm 1T)",
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -2675,20 +2724,21 @@
       "room": "4.10",
       "teacherId": "tran-nhu-nguyen",
       "originalTeacherShort": "T.Lộc",
-      "scheduleSlot": "SC56",
+      "scheduleSlot": "SC6,7",
       "teacherAvailableSlot": "",
       "segments": [
         {
-          "startWeek": 16,
-          "endWeek": 20,
-          "weeks": 5,
-          "hoursPerWeek": 16,
-          "label": "5T x 16G = 80G"
+          "startWeek": 13,
+          "endWeek": 19,
+          "weeks": 7,
+          "hoursPerWeek": 12,
+          "label": "T13–T19 (7T)",
+          "slot": "SC6,7"
         }
       ],
-      "status": "unscheduled",
+      "status": "teaching",
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): đồng giảng cùng T.Lộc (lịch cổng ĐT T13–T19)",
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -2706,20 +2756,21 @@
       "room": "2.6",
       "teacherId": "tran-nhu-nguyen",
       "originalTeacherShort": "T.Lộc",
-      "scheduleSlot": "S7",
+      "scheduleSlot": "C3",
       "teacherAvailableSlot": "",
       "segments": [
         {
-          "startWeek": 9,
-          "endWeek": 19,
-          "weeks": 11,
+          "startWeek": 13,
+          "endWeek": 20,
+          "weeks": 8,
           "hoursPerWeek": 4,
-          "label": "11T x 4G = 44G"
+          "label": "T13–T20 (8T)",
+          "slot": "C3"
         }
       ],
       "status": "teaching",
       "isTeacherChanged": true,
-      "changeNote": "",
+      "changeNote": "Web ĐT (09/12): CĐT26 N3 Tin học C3 T13–T20 (P.3.5)",
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -2742,15 +2793,16 @@
       "segments": [
         {
           "startWeek": 10,
-          "endWeek": 15,
-          "weeks": 6,
+          "endWeek": 18,
+          "weeks": 9,
           "hoursPerWeek": 12,
-          "label": "6T x 12G = 72G"
+          "label": "T10–T18 (9T)",
+          "slot": "C5,6,7"
         }
       ],
       "status": "teaching",
       "isTeacherChanged": true,
-      "changeNote": "Thay cô Cao Thị Hồng Sanh",
+      "changeNote": "Web ĐT (09/12): dời kết thúc T15 → T18 (3t C7 T18)",
       "batchId": "hop-dong-bs-2",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -2768,20 +2820,21 @@
       "room": "4.4",
       "teacherId": "nguyen-thanh-tuan",
       "originalTeacherShort": "Sanh",
-      "scheduleSlot": "S5,6,7",
+      "scheduleSlot": "SC2-7",
       "teacherAvailableSlot": "C6",
       "segments": [
         {
-          "startWeek": 10,
-          "endWeek": 15,
-          "weeks": 6,
-          "hoursPerWeek": 12,
-          "label": "6T x 12G = 72G"
+          "startWeek": 19,
+          "endWeek": 20,
+          "weeks": 2,
+          "hoursPerWeek": 36,
+          "label": "T19–T20 (2T)",
+          "slot": "SC2-7"
         }
       ],
-      "status": "unscheduled",
+      "status": "teaching",
       "isTeacherChanged": true,
-      "changeNote": "Thay cô Cao Thị Hồng Sanh",
+      "changeNote": "Web ĐT (09/12): ĐÃ CÓ LỊCH dồn toàn tuần T19–T20 (75t)",
       "batchId": "hop-dong-bs-2",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -2799,20 +2852,21 @@
       "room": "3.8",
       "teacherId": "nguyen-thanh-tuan",
       "originalTeacherShort": "T.Thắng",
-      "scheduleSlot": "C5,6,7",
+      "scheduleSlot": "S4,5,7",
       "teacherAvailableSlot": "",
       "segments": [
         {
-          "startWeek": 10,
-          "endWeek": 15,
-          "weeks": 6,
+          "startWeek": 14,
+          "endWeek": 20,
+          "weeks": 7,
           "hoursPerWeek": 12,
-          "label": "6T x 12G = 72G"
+          "label": "T14–T20 (7T)",
+          "slot": "S4,5,7"
         }
       ],
-      "status": "unscheduled",
+      "status": "teaching",
       "isTeacherChanged": true,
-      "changeNote": "Thay thầy Trịnh Đình Thắng",
+      "changeNote": "Web ĐT (09/12): ĐÃ CÓ LỊCH T14–T18 & T20 (P.3.5/2.6)",
       "batchId": "hop-dong-bs-2",
       "activeInProgress": true,
       "supersededByBatchId": null,
