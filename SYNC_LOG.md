@@ -1,3 +1,18 @@
+﻿## 2026-12-11 — Chuẩn hóa quy luật K24/K25/K26, dồn lịch tối ưu & ưu tiên lớp CNTT đầu HK2 (đẩy lớp ngoài khoa sau TVH)
+- **Tóm tắt thay đổi:**
+  - Áp dụng đúng quy luật ngày học mới: **K24 full SC 2,3,4**, **K25 full SC 5,6,7**, **K26 S5 + SC 6,7 trước TVH (T24–T37) & cả tuần SC 2..7 sau TVH (T39–T43)**, khóa cứng tuần TVH (T38) và GDQP (T44–T47).
+  - **Dồn lịch K24 & K25:** LTMT24TH (Lập trình QL, T. Ái/Thông) và QTM24TH (Thiết kế Web, T. Tuấn) dồn full SC 2,3,4 xong hẳn ở T34 trước TVH (rút 9→5 tuần); dồn gọn các môn K25 (LTMT25 PHP 5 tuần, LTMT25 TKW xong T39, CNTT25 N2 WinSrv xong T37, CNTT25/QTM25 PTTK 6 tuần, QTM25 N2 Mạng LAN xong T41).
+  - **Ưu tiên lớp trong Khoa CNTT đầu HK2, đẩy tối đa lớp ngoài khoa ra sau TVH (T39–T43):** Toàn bộ **10/16 lớp ngoài khoa** (ĐCN26 N1/N2, KTML26 N1, KTDN26 N1/N2, VTHC26 N1/N2, CGKL26 N2, NSCM26 N1/N2) xếp 100% sau TVH + CGKL26 N1 chủ yếu sau TVH; chỉ giữ đúng 5 lớp bắt buộc của T. Thanh Tuấn trước TVH (do 405G > trần 200G/5 tuần sau TVH). Kéo **17/28 môn lớp CNTT K26** lên học ngay đầu HK2 trước TVH (11 môn xong hẳn trước TVH).
+  - **Quy luật phòng học:** 0 phòng Khoa VH (4.10, 	uyển sinh); 0 môn TH ở phòng LT; P.3.6 độc quyền T. Ái; tận dụng phòng TH Khoa CNTT cho **4 môn LT** (LTMT26 N1 Phần cứng -> P.3.7, LTMT26 N2 CTDL -> P.3.6, CNTT26 N2 CSDL -> P.3.5, CNTT26 N1 KN LVN -> P.4.5).
+  - **Kiểm chứng độc lập:** 0 xung đột (tên giấy 	eacherId, thực dạy ealTeacherId, lớp/nhóm, phòng) · đỉnh tải tuần 40G/tuần · 0 lỗi công thức Excel · tổng Phân công giữ nguyên 5.987G (1_THEO_GV_THUC_DAY = 2_THEO_GV_DUNG_TEN = 5.172G).
+- **Files đồng bộ:**
+  - src/data/hk2Data.json
+  - khgv-files/02_HK2_CHOT/KHGV_HK2_2026-2027_KHOA_CNTT_CHUAN.json
+  - khgv-files/02_HK2_CHOT/KHGV_HK2_2026-2027_KHOA_CNTT_CHUAN 11.12.26.xlsx
+  - khgv-files/02_HK2_CHOT/PHANCONG_HK2_2026-2027_KHOA_CNTT_CHOT 11.12.26.xlsx
+  - khgv-files/02_HK2_CHOT/DANH_SACH_MON_THEO_GV_HK2_26-27.xlsx
+
+---
 # SYNC LOG — NHẬT KÝ ĐỒNG BỘ GIỮA CÁC MÁY & AI (KHGV KHOA CNTT)
 
 > **Quy tắc:** Mục mới nhất luôn ghi **ở trên cùng**. Trước khi bắt đầu làm việc, AI chạy `git pull --rebase origin main` và đọc mục đầu tiên tại đây. Làm xong ghi log + `git push origin main`.
@@ -167,3 +182,4 @@
   - Phòng `4.10` hiện mượn cho duy nhất 1 lớp (`QTM26TH N1` PTTK HTTT của T. Nhân); phòng `tuyển sinh` còn trống 100%.
   - HK1: còn 1 số môn `unscheduled` cũ (như `VTHC26TH N2` của T. Quang) và cảnh báo lịch lễ `01/01/2027` cần theo dõi trước mốc `24/01/2027`.
   - **Gu trình bày:** Trả lời nhanh tự nhiên, báo cáo nhiều thông tin dùng **TUI khung hộp có màu theo cụm ngang** (`generative_ui`), câu chốt đặt trong khối `>`.
+
