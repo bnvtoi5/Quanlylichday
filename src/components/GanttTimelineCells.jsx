@@ -224,7 +224,7 @@ export function GanttTimelineRowCells({
                     5t
                   </span>
                 )}
-                <span className="text-[8px] opacity-80">▶</span>
+                {isLastSeg && <span className="text-[8px] opacity-80">▶</span>}
               </span>
             </button>
           );

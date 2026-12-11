@@ -4,6 +4,15 @@
 
 ---
 
+## [2026-12-11 10:43] Sửa hiển thị tam giác kết thúc (`▶`): mỗi môn đúng 1 tam giác duy nhất (Excel & Web App)
+- **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
+- **Đã hoàn tất:**
+  1. `src/utils/excelExport.js` & `src/components/GanttTimelineCells.jsx`: chỉ vẽ **1 dấu tam giác `▶` duy nhất ở chặng cuối cùng (`lastSeg`)**, xóa `▶` thừa ở chặng giữa trước tuần `TVH`.
+  2. Với chặng cuối chỉ dài **1 tuần (`startCol === endCol`)**, tự động ghép `▶ ` ngay đầu nhãn (`▶ 1T x 12G = 12G`) để tam giác nằm gọn đúng trong ô tuần kết thúc.
+  3. Xuất lại `KHGV_HK2_2026-2027_KHOA_CNTT_CHUAN 08.12.26.xlsx` (local & `khgv-files/02_HK2_CHOT/`), kiểm định 5/5 = 0 lỗi, build sạch & đẩy GitHub/Vercel.
+
+---
+
 ## [2026-12-09 19:15] Cập nhật tiến độ thực tế HK1 (mốc 09/12/2026 · W14) từ 2 ảnh in + cào trực tiếp cổng `phanmemdaotao`
 - **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
 - **Đã hoàn tất:**

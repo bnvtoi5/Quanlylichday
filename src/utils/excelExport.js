@@ -168,6 +168,13 @@ function paintTimelineRow(ws, rowIdx, segments, weeks, tlStartCol, assignment = 
       ? 'FFB45309'
       : 'FF1E3A8A';
 
+  const normalSegs = (segments || []).filter(
+    (s) => !s.isTransfer && Math.max(1, s.startWeek) <= weeks.length
+  );
+  const lastSeg = normalSegs.length
+    ? normalSegs.reduce((best, cur) => (cur.endWeek >= best.endWeek ? cur : best), normalSegs[0])
+    : null;
+
   for (const seg of segments || []) {
     if (seg.isTransfer) {
       ws.getCell(rowIdx, tlStartCol).value = seg.label || 'CHUYỂN KHOA';
@@ -179,8 +186,9 @@ function paintTimelineRow(ws, rowIdx, segments, weeks, tlStartCol, assignment = 
     if (sIdx > weeks.length) continue;
     const startCol = tlStartCol + sIdx - 1;
     const endCol = tlStartCol + eIdx - 1;
+    const isLastSeg = seg === lastSeg;
 
-    // Fill soft bar & put label + arrow
+    // Fill soft bar & put label + single end-of-course arrow on final segment only
     for (let c = startCol; c <= endCol; c++) {
       const cell = ws.getCell(rowIdx, c);
       if (!weeks[c - tlStartCol]?.holiday) {
@@ -197,12 +205,13 @@ function paintTimelineRow(ws, rowIdx, segments, weeks, tlStartCol, assignment = 
       seg.room && assignment?.room && seg.room.trim().toLowerCase() !== assignment.room.trim().toLowerCase()
         ? ` [P.${seg.room.trim()}]`
         : '';
-    const segText = `${seg.label || ''}${segRoomTag}`;
+    const rawSegText = `${seg.label || ''}${segRoomTag}`;
+    const segText = isLastSeg && endCol === startCol ? `▶ ${rawSegText}`.trim() : rawSegText;
     const existingStartVal = ws.getCell(rowIdx, startCol).value;
     ws.getCell(rowIdx, startCol).value =
       existingStartVal && existingStartVal !== '▶' ? `${existingStartVal} + ${segText}` : segText;
     ws.getCell(rowIdx, startCol).alignment = { horizontal: 'left', vertical: 'middle' };
-    if (endCol > startCol) {
+    if (isLastSeg && endCol > startCol) {
       const existingEndVal = ws.getCell(rowIdx, endCol).value;
       if (!existingEndVal) {
         ws.getCell(rowIdx, endCol).value = '▶';
