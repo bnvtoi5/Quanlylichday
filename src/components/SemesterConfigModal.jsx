@@ -247,8 +247,8 @@ export default function SemesterConfigModal({ data, onClose, onSave }) {
 
             {firstW && lastW && (
               <div className="text-[11px] text-indigo-800 bg-white border border-indigo-200 rounded-lg px-3 py-2">
-                <strong>Xem trước lịch tự sinh:</strong> Tuần 1 ({formatFullDate(firstW.start)} –{' '}
-                {formatFullDate(firstW.end)}) → Tuần {lastW.weekNum} ({formatFullDate(lastW.start)} –{' '}
+                <strong>Xem trước lịch tự sinh:</strong> Tuần {firstW.displayWeek ?? firstW.weekNum} ({formatFullDate(firstW.start)} –{' '}
+                {formatFullDate(firstW.end)}) → Tuần {lastW.displayWeek ?? lastW.weekNum} ({formatFullDate(lastW.start)} –{' '}
                 {formatFullDate(lastW.end)}) · Gồm {preview.monthGroups.map((m) => `T${m.label}`).join(', ')}
               </div>
             )}

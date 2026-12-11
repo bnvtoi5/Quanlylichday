@@ -671,7 +671,7 @@
           "endWeek": 14,
           "weeks": 8,
           "hoursPerWeek": 12,
-          "label": "8T x 12G (nối T30)",
+          "label": "8T x 12G = 96G",
           "slot": "S2,3,4",
           "startFrac": 0.833,
           "endFrac": 1
@@ -718,7 +718,7 @@
           "hoursPerWeek": 12,
           "startFrac": 0,
           "endFrac": 0.833,
-          "label": "10G (T30)",
+          "label": "10G",
           "slot": "S2,3,4"
         }
       ],
@@ -1732,7 +1732,7 @@
           "endWeek": 21,
           "weeks": 6,
           "hoursPerWeek": 12,
-          "label": "65G (nối T39-T44)",
+          "label": "6T x 12G = 72G",
           "slot": "C5,6,7",
           "startFrac": 0.833,
           "endFrac": 1
@@ -1771,7 +1771,7 @@
           "hoursPerWeek": 12,
           "startFrac": 0,
           "endFrac": 0.833,
-          "label": "10G (T39)",
+          "label": "10G",
           "slot": "C5,6,7"
         }
       ],

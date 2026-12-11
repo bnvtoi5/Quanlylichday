@@ -67,6 +67,8 @@ export default function DeanDashboard({
   const [expandedIds, setExpandedIds] = useState(() => new Set());
 
   const currentWeek = data.meta.currentWeek == null ? 1 : Number(data.meta.currentWeek);
+  const weekOffset = Number(data.calendar?.weekNumberOffset) || 0;
+  const displayCurrentWeek = currentWeek === 0 ? 0 : currentWeek + weekOffset;
   const { weeks } = useMemo(() => buildWeeks(data.calendar), [data.calendar]);
   const weekInfo = currentWeek === 0 ? null : weeks.find((w) => w.weekNum === currentWeek) || weeks[0];
 
@@ -279,12 +281,12 @@ export default function DeanDashboard({
             <p className="text-slate-300 text-xs sm:text-sm mt-1">
               {currentWeek === 0 ? (
                 <>
-                  <strong className="text-amber-300">Học kỳ chưa bắt đầu (Tuần 0 · 0%)</strong> — dự kiến khai giảng Tuần 1 từ Thứ 2{' '}
+                  <strong className="text-amber-300">Học kỳ chưa bắt đầu (Tuần 0 · 0%)</strong> — dự kiến khai giảng Tuần {1 + weekOffset} từ Thứ 2{' '}
                   {weeks[0] ? formatFullDate(weeks[0].start) : ''}. Bấm nút <strong>›</strong> để mô phỏng tiến độ từng tuần.
                 </>
               ) : weekInfo ? (
                 <>
-                  Thống kê tự động tính đến hết <strong className="text-white">Tuần {currentWeek}</strong> (Thứ 2{' '}
+                  Thống kê tự động tính đến hết <strong className="text-white">Tuần {displayCurrentWeek}</strong> (Thứ 2{' '}
                   {formatFullDate(weekInfo.start)} – Thứ 7 {formatFullDate(weekInfo.end)})
                   {weekInfo.holiday && (
                     <span className="ml-2 px-2 py-0.5 rounded bg-orange-500/25 text-orange-200 border border-orange-400/40 text-xs font-semibold">
@@ -311,7 +313,7 @@ export default function DeanDashboard({
                 <div className="text-base font-bold">
                   {currentWeek === 0
                     ? 'Chưa bắt đầu'
-                    : `Tuần ${currentWeek} / ${data.calendar.progressWeeks || data.calendar.totalWeeks}`}
+                    : `Tuần ${displayCurrentWeek} / ${(data.calendar.progressWeeks || data.calendar.totalWeeks) + weekOffset}`}
                 </div>
               </div>
               <button
@@ -330,7 +332,7 @@ export default function DeanDashboard({
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-extrabold shadow-sm transition cursor-pointer"
             >
               <FileSpreadsheet className="w-4 h-4" />
-              Tải Excel Báo cáo Tuần {currentWeek}
+              Tải Excel Báo cáo Tuần {displayCurrentWeek}
             </button>
 
             <button
@@ -349,7 +351,7 @@ export default function DeanDashboard({
         <div className="bg-orange-50 border border-orange-200 rounded-xl p-3.5 space-y-2 text-xs">
           <div className="font-bold text-orange-950 flex items-center gap-2">
             <AlertTriangle className="w-4 h-4 text-orange-600" />
-            Biến động nghỉ lễ / nghỉ dạy trong Tuần {currentWeek}
+            Biến động nghỉ lễ / nghỉ dạy trong Tuần {displayCurrentWeek}
           </div>
           <div className="flex flex-wrap gap-2">
             {weekDayOffs.map((d) => (

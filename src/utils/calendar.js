@@ -32,18 +32,21 @@ export function formatFullDate(date) {
 export function buildWeeks(calendar, maxWeeksOverride = null) {
   const start = parseISODate(calendar?.startDate || '2026-09-07');
   const total = maxWeeksOverride || calendar?.totalWeeks || 26;
+  const weekOffset = Number(calendar?.weekNumberOffset) || 0;
   const holidays = calendar?.holidays || [];
   const dayOffs = calendar?.dayOffs || [];
 
   const weeks = [];
   for (let i = 0; i < total; i++) {
     const weekNum = i + 1;
+    const displayWeek = weekNum + weekOffset;
     const mon = addDays(start, i * 7);
     const sat = addDays(mon, 5);
     const holiday = holidays.find((h) => weekNum >= h.startWeek && weekNum <= h.endWeek) || null;
     const weekDayOffs = dayOffs.filter((d) => Number(d.week) === weekNum);
     weeks.push({
       weekNum,
+      displayWeek,
       start: mon,
       end: sat,
       startDay: mon.getDate(),

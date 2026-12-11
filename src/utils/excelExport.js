@@ -115,7 +115,7 @@ function applyCommonHeader(ws, data, title, weekCount, rightHeaderStartCol) {
 
   weeks.forEach((w, idx) => {
     const col = tlStartCol + idx;
-    ws.getCell(8, col).value = w.weekNum;
+    ws.getCell(8, col).value = w.displayWeek ?? w.weekNum;
     ws.getCell(9, col).value = w.startDay;
     ws.getCell(10, col).value = w.endDay;
     ws.getCell(9, col).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFCCCCFF' } };
@@ -809,7 +809,10 @@ export async function exportDeanReportExcel(data) {
       sum2Total += prog.totalHours;
       sum2Rem += prog.remainingHours;
       const st = STATE_STYLE[prog.state] || STATE_STYLE.in_progress;
-      const rangeStr = (a.segments || []).map((s) => `T${s.startWeek}→T${s.endWeek}`).join(', ');
+      const weekOffset = Number(data.calendar?.weekNumberOffset) || 0;
+      const rangeStr = (a.segments || [])
+        .map((s) => `T${Number(s.startWeek) + weekOffset}→T${Number(s.endWeek) + weekOffset}`)
+        .join(', ');
       const vals = [
         seq++,
         tr.teacher.name,

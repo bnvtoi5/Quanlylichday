@@ -400,9 +400,9 @@ export default function TeacherScheduleGridModal({
                             ? 'bg-rose-100 text-rose-900'
                             : 'bg-slate-100 text-slate-800'
                         }`}
-                        title={`Tuần ${w.weekNum}: ${w.startDay}/${w.month} – ${w.endDay}/${w.end.getMonth() + 1} (${hrs}G)`}
+                        title={`Tuần ${w.displayWeek ?? w.weekNum}: ${w.startDay}/${w.month} – ${w.endDay}/${w.end.getMonth() + 1} (${hrs}G)`}
                       >
-                        <div>{fitMode ? `T${w.weekNum}` : `Tuần ${w.weekNum}`}</div>
+                        <div>{fitMode ? `T${w.displayWeek ?? w.weekNum}` : `Tuần ${w.displayWeek ?? w.weekNum}`}</div>
                         <div
                           className={`text-[8.5px] font-semibold leading-tight ${
                             isCur ? 'text-indigo-100' : 'text-slate-500'
@@ -514,8 +514,11 @@ export default function TeacherScheduleGridModal({
                           >
                             <div className="space-y-1">
                               {run.entries.map((item, eIdx) => {
+                                const weekOffset = Number(data.calendar?.weekNumberOffset) || 0;
+                                const dStart = run.startWeek + weekOffset;
+                                const dEnd = run.endWeek + weekOffset;
                                 const weekBadge =
-                                  run.span > 1 ? `T${run.startWeek}–${run.endWeek}` : `T${run.startWeek}`;
+                                  run.span > 1 ? `T${dStart}–${dEnd}` : `T${dStart}`;
                                 return (
                                   <button
                                     key={`${item.assignment.id}-${eIdx}`}

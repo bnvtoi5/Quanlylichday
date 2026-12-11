@@ -44,9 +44,9 @@ export function GanttHeaderWeekRow({ weeks, currentWeek, weekWidth = 26 }) {
             ? 'bg-amber-100 text-amber-950'
             : 'bg-slate-50 text-slate-700'
         }`}
-        title={`Tuần ${w.weekNum}: ${w.startDay}/${w.month} - ${w.endDay}/${w.end.getMonth() + 1}${dayOffTitle}`}
+        title={`Tuần ${w.displayWeek ?? w.weekNum}: ${w.startDay}/${w.month} - ${w.endDay}/${w.end.getMonth() + 1}${dayOffTitle}`}
       >
-        {w.weekNum}
+        {w.displayWeek ?? w.weekNum}
         {hasDayOff && (
           <span className="no-print absolute top-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-orange-600" />
         )}
@@ -198,6 +198,12 @@ export function GanttTimelineRowCells({
                 : 'top-1/2 bottom-0'
               : 'top-0.5 bottom-0.5';
 
+          const weekOffset = weeks?.[0]
+            ? (weeks[0].displayWeek ?? weeks[0].weekNum) - weeks[0].weekNum
+            : 0;
+          const dispStart = Number(seg.startWeek) + weekOffset;
+          const dispEnd = Number(seg.endWeek) + weekOffset;
+
           return (
             <button
               key={idx}
@@ -205,8 +211,8 @@ export function GanttTimelineRowCells({
               onClick={onClickBar}
               title={
                 showMergeBadge
-                  ? `Tuần ${seg.startWeek} → Tuần ${seg.endWeek}: ${seg.label}${segSlotNote}${segRoomNote}\n${remainderInfo.tooltip}`
-                  : `Tuần ${seg.startWeek} → Tuần ${seg.endWeek}: ${seg.label}${segSlotNote}${segRoomNote}${handoffNote}`
+                  ? `Tuần ${dispStart} → Tuần ${dispEnd}: ${seg.label}${segSlotNote}${segRoomNote}\n${remainderInfo.tooltip}`
+                  : `Tuần ${dispStart} → Tuần ${dispEnd}: ${seg.label}${segSlotNote}${segRoomNote}${handoffNote}`
               }
               style={{
                 left: `calc(${leftPct}% + 1px)`,

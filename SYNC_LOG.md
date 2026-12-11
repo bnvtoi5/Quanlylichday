@@ -4,6 +4,16 @@
 
 ---
 
+## [2026-12-11 11:00] Đồng bộ số tuần HK2 (`24 → 46`) theo cổng web trường & xóa nhãn `(nối ...)`
+- **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
+- **Đã hoàn tất:**
+  1. `src/utils/calendar.js` (`buildWeeks`): bổ sung thuộc tính `displayWeek = weekNum + (calendar.weekNumberOffset || 0)` (giữ nguyên `weekNum` `1..23` bên trong cho logic chống trùng/nghỉ lễ).
+  2. Cập nhật hiển thị `displayWeek` trên toàn bộ **Excel xuất ra** (`src/utils/excelExport.js`: dòng `TUẦN` ở cả 3 sheet + báo cáo Trưởng khoa) và **Web App** (`GanttTimelineCells.jsx`, `TeacherScheduleGridModal.jsx`, `SemesterConfigModal.jsx`, `DeanDashboard.jsx`, `App.jsx`) → **HK2 hiển thị chuẩn `Tuần 24 → 46`** khớp 100% cổng đào tạo trường (`15/02` = Tuần 24, `24/05` = Tuần 38 `TVH`, `19/07` = Tuần 46); HK1 giữ nguyên `Tuần 1 → 23`.
+  3. Làm sạch nhãn `(nối T30)` / `(nối T39-T44)` / `(T30)` / `(T39)` của 2 cặp đồng giảng (`hk2-asgn-002/003`, `hk2-asgn-030/031`) trong `src/data/hk2Data.json` về chuẩn gọn (`8T x 12G = 96G`, `6T x 12G = 72G`, `10G`), nâng `STORAGE_KEY_MAP.HK2` (`v10 → v11`).
+  4. Kiểm định 5/5 = 0 lỗi, xuất lại `KHGV_HK2_2026-2027_KHOA_CNTT_CHUAN 08.12.26.xlsx` (local & `khgv-files/02_HK2_CHOT/`), build sạch & đẩy GitHub/Vercel.
+
+---
+
 ## [2026-12-11 10:43] Sửa hiển thị tam giác kết thúc (`▶`): mỗi môn đúng 1 tam giác duy nhất (Excel & Web App)
 - **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
 - **Đã hoàn tất:**

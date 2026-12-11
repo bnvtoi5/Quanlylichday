@@ -37,7 +37,7 @@ import { getReplacementChain } from './utils/calendar';
 const LEGACY_STORAGE_KEY = 'khgv_khoa_cntt_v1';
 const STORAGE_KEY_MAP = {
   HK1: 'khgv_khoa_cntt_v4_hk1',
-  HK2: 'khgv_khoa_cntt_v10_hk2',
+  HK2: 'khgv_khoa_cntt_v11_hk2',
 };
 const ACTIVE_SEM_KEY = 'khgv_khoa_cntt_v2_active_sem';
 const SEMESTER_DEFAULTS = {
@@ -657,7 +657,9 @@ export default function App() {
                 <div className="text-[11px] text-slate-500 font-medium whitespace-nowrap">
                   {data.meta.academicYear} ·{' '}
                   <span className={activeSemester === 'HK2' ? 'text-emerald-700 font-semibold' : 'text-indigo-700 font-semibold'}>
-                    {Number(data.meta.currentWeek) === 0 ? 'Chưa bắt đầu' : `Tuần ${data.meta.currentWeek}`}
+                    {Number(data.meta.currentWeek) === 0
+                      ? 'Chưa bắt đầu'
+                      : `Tuần ${Number(data.meta.currentWeek) + (Number(data.calendar?.weekNumberOffset) || 0)}`}
                   </span>
                 </div>
               </div>
