@@ -1,4 +1,16 @@
-﻿## 2026-12-11 — Chuẩn hóa quy luật K24/K25/K26, dồn lịch tối ưu & ưu tiên lớp CNTT đầu HK2 (đẩy lớp ngoài khoa sau TVH)
+﻿## [2026-12-12 09:40] Kiểm định & sửa lỗi kỹ thuật bản HK2 11.12.26 (của máy kia)
+- **Nguồn cập nhật:** Máy chính (`Làm KHGV`) — giữ nguyên toàn bộ khung lịch K24/K25/K26 của máy kia.
+- **Đã sửa:**
+  1. Khôi phục `startFrac` cho 2 cặp đồng giảng bị mất khi xếp lại: `hk2-asgn-002` (LTMT24 LTQL, Thông nối sau Ái 10G ở T30, `startFrac 0.42`) và `hk2-asgn-030` (QTM25 N2 CN Mạng KD, Hải nối sau Bảo 10G ở T39, `startFrac 0.833`) → hết trùng lịch ảo, tải T.Ái/T.Hải về `36G/tuần`.
+  2. Gỡ UTF-8 BOM trong `src/data/hk2Data.json` (làm crash `verify_and_export.mjs`).
+  3. Xuất lại `KHGV_HK2_2026-2027_KHOA_CNTT_CHUAN 11.12.26.xlsx` bằng bộ xuất chính thức → cột `GV DẠY` sheet `KH GV Hợp đồng` hết 38 dòng lịch cũ.
+  4. Xóa 2 bản `08.12.26` cũ khỏi `khgv-files/02_HK2_CHOT/`; đồng bộ thư mục `PHAN_CONG_HK2_26-27/` máy chính sang bộ `11.12.26`.
+- **Kiểm định:** 5/5 = 0 lỗi + audit độc lập: 0 trùng GV giấy/thực dạy/lớp/phòng, 0 vi phạm khung ngày, trần năm Ái/Hải đúng `200/200G`.
+- **Lưu ý cho bên kia:** 2 môn còn đứt quãng do kín lịch GV (không nối được nếu không đổi GV thực dạy): `CNTT26 N1 Mạng MT` (T.Lộc, T24–29 + T36–37) và `CGKL26 N1 Tin học` (T.Thanh Tuấn, T37 + T42–43).
+
+---
+
+## 2026-12-11 — Chuẩn hóa quy luật K24/K25/K26, dồn lịch tối ưu & ưu tiên lớp CNTT đầu HK2 (đẩy lớp ngoài khoa sau TVH)
 - **Tóm tắt thay đổi:**
   - Áp dụng đúng quy luật ngày học mới: **K24 full SC 2,3,4**, **K25 full SC 5,6,7**, **K26 S5 + SC 6,7 trước TVH (T24–T37) & cả tuần SC 2..7 sau TVH (T39–T43)**, khóa cứng tuần TVH (T38) và GDQP (T44–T47).
   - **Dồn lịch K24 & K25:** LTMT24TH (Lập trình QL, T. Ái/Thông) và QTM24TH (Thiết kế Web, T. Tuấn) dồn full SC 2,3,4 xong hẳn ở T34 trước TVH (rút 9→5 tuần); dồn gọn các môn K25 (LTMT25 PHP 5 tuần, LTMT25 TKW xong T39, CNTT25 N2 WinSrv xong T37, CNTT25/QTM25 PTTK 6 tuần, QTM25 N2 Mạng LAN xong T41).
