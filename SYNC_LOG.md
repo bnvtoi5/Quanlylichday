@@ -1,4 +1,13 @@
-﻿## [2026-12-13 21:15] Bù đủ giờ lễ cho `CNTT26TH N2 · CSDL` (72G→76G) & gọt 3 tuần thừa chuẩn quy ước Khoa (`v17 → v18`)
+﻿## [2026-12-13 21:26] Cập nhật 24 thanh dính lễ sang định dạng `nT x hpwG = thực_dạyG (-lễG lễ)` (`v18 → v19`)
+- **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
+- **Đã hoàn tất:**
+  1. **Hiển thị rõ số giờ thực dạy sau khi trừ lễ trên 24/24 thanh dính 3 ngày lễ cố định (`T32` Giỗ Tổ, `T34` 30/04–01/05):** Theo mẫu `8T x 8G = 56G (-8G lễ)` (VD `CNTT26TH N2 · Mạng MT`: `8T x 8G = 56G (-8G lễ)` + `1T x 4G = 4G` → cộng nhẩm tròn `60G`; `QTM25TH N2 · QTM`: `11T x 12G = 120G (-12G lễ)`; `NVNH26TH N1 · Tin học`: `5T x 12G = 48G (-12G lễ)`).
+  2. **Chống cắt nhãn trên thanh Excel (`excelExport.js`):** Nâng cấp điều kiện `inlineArrow` (`spanCols < 5 || baseText.length > (spanCols - 1) * 4`) để thanh 5 tuần có nhãn trừ lễ dài như `5T x 12G = 48G (-12G lễ) ▶` tràn mượt, không bị ô `▶` ở cột cuối chặn chữ.
+  3. **Kiểm định & đồng bộ:** Đạt **5/5 (`0 lỗi`) + 12/12 audit**, đồng bộ MD5 cả 3 file HK2 vào `khgv-files/02_HK2_CHOT/` & `PHAN_CONG_HK2_26-27/03_KHGV_DAU_RA/`, nâng `STORAGE_KEY_MAP.HK2` (`v18 → v19`), `npm run build` & `git push origin main`.
+
+---
+
+## [2026-12-13 21:15] Bù đủ giờ lễ cho `CNTT26TH N2 · CSDL` (72G→76G) & gọt 3 tuần thừa chuẩn quy ước Khoa (`v17 → v18`)
 - **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
 - **Đã hoàn tất:**
   1. **Bù đủ `+4G` lễ `01/05` cho `CNTT26TH N2 · CƠ SỞ DỮ LIỆU (LT)` (C. Kim Liên, `P.2.6`, `75G`):** Đổi chặng 2 thành `T41–T43 [S4,5]` (`3T x 8G = 24G`) → tổng thực dạy `52G + 24G = 76G` (hết hụt `3G`, giảm tải C. Kim Liên ở `T39–T40` từ `40G → 36G/tuần`, giữ nguyên `P.2.6`, không tăng phòng LT). Đi kèm nhường `S4 P.2.6` từ `CGKL26TH N2 · Tin học` (T. Thanh Tuấn, `T41–T43` đổi thành `S2,3; C4,5 → SC2; S3; C4`, vẫn đủ `48G`, `0` xung đột).

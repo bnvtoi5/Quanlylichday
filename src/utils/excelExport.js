@@ -208,10 +208,11 @@ function paintTimelineRow(ws, rowIdx, segments, weeks, tlStartCol, assignment = 
         : '';
     const spanCols = endCol - startCol + 1;
     const baseText = `${seg.label || ''}${segRoomTag}`;
-    // For short 1-4 week bars, append ▶ directly to the label so it stays at full 8pt
-    // and overflows cleanly to the right without endCol blocking it; for >=5 week bars,
-    // place ▶ right-aligned in endCol.
-    const rawSegText = isLastSeg && spanCols < 5 ? `${baseText} ▶`.trim() : baseText;
+    // For short bars or longer holiday-deducted labels where endCol ▶ would clip the text,
+    // append ▶ directly to the label so it stays at full 8pt and overflows cleanly;
+    // otherwise place ▶ right-aligned in endCol.
+    const inlineArrow = spanCols < 5 || baseText.length > (spanCols - 1) * 4;
+    const rawSegText = isLastSeg && inlineArrow ? `${baseText} ▶`.trim() : baseText;
     const existingStartVal = ws.getCell(rowIdx, startCol).value;
     ws.getCell(rowIdx, startCol).value =
       existingStartVal && existingStartVal !== '▶' ? `${existingStartVal} + ${rawSegText}` : rawSegText;
@@ -222,7 +223,7 @@ function paintTimelineRow(ws, rowIdx, segments, weeks, tlStartCol, assignment = 
       bold: true,
       color: { argb: barBorderArgb },
     };
-    if (isLastSeg && spanCols >= 5) {
+    if (isLastSeg && !inlineArrow) {
       const existingEndVal = ws.getCell(rowIdx, endCol).value;
       if (!existingEndVal) {
         ws.getCell(rowIdx, endCol).value = '▶';
