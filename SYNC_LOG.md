@@ -1,4 +1,18 @@
-﻿## [2026-12-13 11:50] Sửa giao diện môn đồng giảng trên Web App, nâng khóa cache HK2 (`v12 → v13`) & sửa ghi chú `T24–T29`
+﻿## [2026-12-13 19:45] Chốt lịch PA 2 HK2 (`3 phòng LT xuyên suốt: 4.4, 3.8, 3.9` · bỏ hẳn `4.15`), dọn sạch 0 đứt quãng & trả giao diện Gantt gọn cũ (`v13 → v14`)
+- **Nguồn cập nhật:** Máy chính (`Làm KHGV`) — giữ nguyên 100% phân công GV (`PHANCONG_HK2` không đổi, T. Thanh Tuấn giữ 9 lớp Tin học `405G`).
+- **Đã hoàn tất:**
+  1. **Tối ưu phòng học (`3 → 3` xuyên suốt HK2):** Dồn **`50/71` môn (`70,4%`)** vào 6 phòng TH Khoa CNTT (`3.4: 12`, `4.5: 10`, `2.6: 8`, `3.5: 7`, `3.7: 7`, `3.6: 6` độc quyền T.Ái/Thông — trong đó nhét được **`7/28` môn LT** vào phòng máy TH: `015/016/019/032 → 3.5`, `043 → 3.6`, `047 → 2.6`, `053 → 4.5`). Chỉ còn **`21/71` môn** chia đều **`7–7–7`** trên đúng **3 phòng LT (`4.4, 3.8, 3.9`)**, trả trắng sau `T43` — **bỏ hẳn `4.15`**, `0` phòng Khoa VH (`4.10`, `tuyển sinh`).
+  2. **Khóa lịch GV thỉnh giảng & xóa đứt quãng:**
+     - **0 môn đứt quãng** (xóa sạch 2 vết đứt cũ `CNTT26 N1 Mạng MT` 4 tuần và `CGKL26 N1 Tin học` 6 tuần).
+     - Khóa cứng **`C. Trần Như Nguyện` đúng `C6 + S7`** (dời phòng `4.4 → P.3.5`). Không chẻ đổi buổi trên GV làm ngoài (`C. Hạnh`, `C. Tuyết Anh`, `T. Nhân` đều `8G–24G/tuần`); chỉ 3 môn đổi nhịp sau TVH đặt lên GV Cơ hữu/FULL (`036 T. Tuấn`, `035 & 056 C. Liên`).
+     - Gộp gọn `LTMT24TH Lập trình QL` (`T. Thông` nối sau `T. Ái 10G`) thành **1 thanh liền `T30–T36` (`SC2,3`)**, hết tách lẻ tuần cuối.
+  3. **Giao diện Web App (`GanttTimelineCells.jsx` & `App.jsx`):** Trả thanh Gantt về bản gọn sạch (hết hộp nhãn trắng lơ lửng tràn cột), giữ `weekOffset` tooltip chuẩn; tăng `STORAGE_KEY_MAP.HK2` từ `v13 → v14`.
+  4. **Kiểm định & đồng bộ:** Đạt **5/5 (`0 lỗi`)** qua `verify_and_export.mjs` + **12/12 kiểm toán độc lập** (`0` trùng giấy/thực dạy/lớp/phòng, đỉnh tải mọi GV `≤ 40,0G/tuần`, trần vượt giờ năm 6 GV Cơ hữu `≤ 200G`). Xuất đồng bộ & khớp MD5 giữa `khgv-files/02_HK2_CHOT/` và `PHAN_CONG_HK2_26-27/03_KHGV_DAU_RA/`.
+- **File đã sửa:** `src/data/hk2Data.json`, `src/components/GanttTimelineCells.jsx`, `src/App.jsx`, `khgv-files/02_HK2_CHOT/KHGV_HK2_2026-2027_KHOA_CNTT_CHUAN.json`, `khgv-files/02_HK2_CHOT/KHGV_HK2_2026-2027_KHOA_CNTT_CHUAN 11.12.26.xlsx`, `khgv-files/02_HK2_CHOT/DANH_SACH_MON_THEO_GV_HK2_26-27.xlsx`.
+
+---
+
+## [2026-12-13 11:50] Sửa giao diện môn đồng giảng trên Web App, nâng khóa cache HK2 (`v12 → v13`) & sửa ghi chú `T24–T29`
 - **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
 - **Đã hoàn tất:**
   1. `src/App.jsx`: tăng `STORAGE_KEY_MAP.HK2` từ `v12 → v13` để mọi trình duyệt tự nạp bản đã khôi phục `startFrac` đồng giảng (hết dính trùng cache cũ ở `LTMT24` T30 và `QTM25 N2` T39).
