@@ -1,4 +1,16 @@
-﻿## [2026-12-13 20:45] Gọt khuyết tuần đồng giảng (0 trùng ô tuần) & rút gọn cột `TIẾN ĐỘ ĐT` chỉ dùng `→` (`v16 → v17`)
+﻿## [2026-12-13 21:15] Bù đủ giờ lễ cho `CNTT26TH N2 · CSDL` (72G→76G) & gọt 3 tuần thừa chuẩn quy ước Khoa (`v17 → v18`)
+- **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
+- **Đã hoàn tất:**
+  1. **Bù đủ `+4G` lễ `01/05` cho `CNTT26TH N2 · CƠ SỞ DỮ LIỆU (LT)` (C. Kim Liên, `P.2.6`, `75G`):** Đổi chặng 2 thành `T41–T43 [S4,5]` (`3T x 8G = 24G`) → tổng thực dạy `52G + 24G = 76G` (hết hụt `3G`, giảm tải C. Kim Liên ở `T39–T40` từ `40G → 36G/tuần`, giữ nguyên `P.2.6`, không tăng phòng LT). Đi kèm nhường `S4 P.2.6` từ `CGKL26TH N2 · Tin học` (T. Thanh Tuấn, `T41–T43` đổi thành `S2,3; C4,5 → SC2; S3; C4`, vẫn đủ `48G`, `0` xung đột).
+  2. **Gọt gọn 3 môn dư 1 tuần về đúng quy ước Khoa (`rem = 1..3`):**
+     - `CNTT25TH N2 · Mạng MT` (C. Nguyện, `75G`, `P.3.5`): `10T (80G)` → **`9T (72G)`**, xong sớm 1 tuần ở `T44`.
+     - `KTML26TH N2 · Tin học` (T. Thanh Tuấn, `45G`, `P.3.7`): `8T (52G thực)` → **`7T (44G thực)`**, xong sớm 1 tuần ở `T36`.
+     - `ĐCN26TH N1 · Tin học` (C. Hạnh, `45G`, `P.2.6`): `14T (48G thực)` → **`13T (44G thực)`**, xong sớm 1 tuần ở `T36`.
+  3. **Kiểm định & đồng bộ:** Đạt **5/5 (`0 lỗi`) + 12/12 audit độc lập**, `79/79` môn chuẩn giờ/tuần/trừ lễ, đồng bộ MD5 cả 3 file HK2 vào `khgv-files/02_HK2_CHOT/` & `PHAN_CONG_HK2_26-27/03_KHGV_DAU_RA/`, nâng `STORAGE_KEY_MAP.HK2` (`v17 → v18`), `npm run build` & `git push origin main`.
+
+---
+
+## [2026-12-13 20:45] Gọt khuyết tuần đồng giảng (0 trùng ô tuần) & rút gọn cột `TIẾN ĐỘ ĐT` chỉ dùng `→` (`v16 → v17`)
 - **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
 - **Đã hoàn tất:**
   1. **Tách rạch ròi 2 cặp đồng giảng (0 trùng ô tuần trên cả Excel & Web):**
