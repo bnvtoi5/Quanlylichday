@@ -5,7 +5,7 @@
   2. **Phân biệt rõ 1 chặng vs tách 2 chặng ở cột `TIẾN ĐỘ ĐT`:** Thêm `formatAssignmentSlotDisplay()` trong `calendar.js` và áp dụng đồng bộ trên `excelExport.js`, `TienDoLopView.jsx`, `TeacherPlanView.jsx`:
      - Trong cùng 1 chặng: dùng dấu **`+`** (VD `SC6,7 + C3,5`, `SC4 + S2,3,7 + C5`) để không nhầm với tách chặng.
      - Môn tách 2 chặng thật sự (qua TVH hoặc 3 môn đổi nhịp sau TVH): xuống 2 dòng rõ ràng kèm số tuần và mũi tên **`→`** (VD `T39-40: SC4,6,7` / `→ T41-43: C7`).
-  3. **Sửa cắt chữ thanh ngắn 2–3 tuần trên Excel (`excelExport.js`):** Merge ô thanh cùng chặng & co chữ gọn (`2T×24G=48G ▶`, `3T×16G=48G ▶`), hết bị cắt thành `2T x 2 ▶`.
+  3. **Hiển thị nhãn thanh ngắn trên Excel (`excelExport.js`):** Bỏ `mergeCells` & `shrinkToFit` (giữ đồng đều cỡ chữ `8pt` đậm, căn trái, chỉ đặt `▶` ở ô cuối với thanh `≥ 5` tuần) để thanh 1–4 tuần (`1T x 12G = 12G`, `2T x 24G = 48G`, `3T x 16G = 48G`) tràn tự nhiên sang phải, không co chữ nhỏ xíu và không bị cắt.
   4. **Kiểm định & đồng bộ:** Đạt **5/5 (`0 lỗi`)** + **12/12 audit độc lập**, đồng bộ MD5 cả 3 file HK2 vào `khgv-files/02_HK2_CHOT/` & `PHAN_CONG_HK2_26-27/03_KHGV_DAU_RA/`, nâng `STORAGE_KEY_MAP.HK2` (`v14 → v15`), `npm run build` & `git push origin main`.
 
 ---

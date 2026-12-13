@@ -207,54 +207,25 @@ function paintTimelineRow(ws, rowIdx, segments, weeks, tlStartCol, assignment = 
         ? ` [P.${seg.room.trim()}]`
         : '';
     const spanCols = endCol - startCol + 1;
-    let rawLabel = seg.label || '';
-    if (spanCols <= 3) {
-      rawLabel = rawLabel.replace(/\s*x\s*/gi, '×').replace(/\s*=\s*/g, '=');
-    }
-    const rawSegText = `${rawLabel}${segRoomTag}`;
-    const hasHolidayInside = weeks.slice(sIdx - 1, eIdx).some((w) => w?.holiday);
-    const overlapsSibling = normalSegs.some(
-      (s2) => s2 !== seg && Math.max(sIdx, Math.max(1, s2.startWeek)) <= Math.min(eIdx, Math.min(weeks.length, s2.endWeek))
-    );
-
-    if (endCol > startCol && !hasHolidayInside && !overlapsSibling) {
-      ws.mergeCells(rowIdx, startCol, rowIdx, endCol);
-      const mergedCell = ws.getCell(rowIdx, startCol);
-      mergedCell.value = isLastSeg ? `${rawSegText} ▶`.trim() : rawSegText;
-      mergedCell.alignment = {
-        horizontal: spanCols <= 3 ? 'center' : 'left',
-        vertical: 'middle',
-        shrinkToFit: spanCols <= 3,
-      };
-      mergedCell.font = {
-        name: FONT_NAME,
-        size: spanCols <= 2 ? 7 : spanCols === 3 ? 7.5 : 8,
-        bold: true,
-        color: { argb: barBorderArgb },
-      };
-    } else {
-      const segText = isLastSeg && endCol === startCol ? `${rawSegText} ▶`.trim() : rawSegText;
-      const existingStartVal = ws.getCell(rowIdx, startCol).value;
-      ws.getCell(rowIdx, startCol).value =
-        existingStartVal && existingStartVal !== '▶' ? `${existingStartVal} + ${segText}` : segText;
-      ws.getCell(rowIdx, startCol).alignment = {
-        horizontal: spanCols === 1 ? 'center' : 'left',
-        vertical: 'middle',
-        shrinkToFit: spanCols <= 2,
-      };
-      ws.getCell(rowIdx, startCol).font = {
-        name: FONT_NAME,
-        size: spanCols <= 2 ? 7 : 8,
-        bold: true,
-        color: { argb: barBorderArgb },
-      };
-      if (isLastSeg && endCol > startCol) {
-        const existingEndVal = ws.getCell(rowIdx, endCol).value;
-        if (!existingEndVal) {
-          ws.getCell(rowIdx, endCol).value = '▶';
-          ws.getCell(rowIdx, endCol).alignment = { horizontal: 'right', vertical: 'middle' };
-          ws.getCell(rowIdx, endCol).font = { name: FONT_NAME, size: 8, bold: true, color: { argb: barBorderArgb } };
-        }
+    const rawSegText = `${seg.label || ''}${segRoomTag}`;
+    const existingStartVal = ws.getCell(rowIdx, startCol).value;
+    ws.getCell(rowIdx, startCol).value =
+      existingStartVal && existingStartVal !== '▶' ? `${existingStartVal} + ${rawSegText}` : rawSegText;
+    ws.getCell(rowIdx, startCol).alignment = { horizontal: 'left', vertical: 'middle' };
+    ws.getCell(rowIdx, startCol).font = {
+      name: FONT_NAME,
+      size: 8,
+      bold: true,
+      color: { argb: barBorderArgb },
+    };
+    // Only place separate right-aligned ▶ in endCol when bar is wide enough (>= 5 cols)
+    // so short 1-4 week bars overflow cleanly to the right at full 8pt without clipping or shrinking!
+    if (isLastSeg && spanCols >= 5) {
+      const existingEndVal = ws.getCell(rowIdx, endCol).value;
+      if (!existingEndVal) {
+        ws.getCell(rowIdx, endCol).value = '▶';
+        ws.getCell(rowIdx, endCol).alignment = { horizontal: 'right', vertical: 'middle' };
+        ws.getCell(rowIdx, endCol).font = { name: FONT_NAME, size: 8, bold: true, color: { argb: barBorderArgb } };
       }
     }
   }
