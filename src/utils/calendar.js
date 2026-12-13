@@ -33,6 +33,7 @@ export function buildWeeks(calendar, maxWeeksOverride = null) {
   const start = parseISODate(calendar?.startDate || '2026-09-07');
   const total = maxWeeksOverride || calendar?.totalWeeks || 26;
   const weekOffset = Number(calendar?.weekNumberOffset) || 0;
+  const endOffset = calendar?.weekEndOffsetDays != null ? Number(calendar.weekEndOffsetDays) : 5;
   const holidays = calendar?.holidays || [];
   const dayOffs = calendar?.dayOffs || [];
 
@@ -41,7 +42,7 @@ export function buildWeeks(calendar, maxWeeksOverride = null) {
     const weekNum = i + 1;
     const displayWeek = weekNum + weekOffset;
     const mon = addDays(start, i * 7);
-    const sat = addDays(mon, 5);
+    const sat = addDays(mon, endOffset);
     const holiday = holidays.find((h) => weekNum >= h.startWeek && weekNum <= h.endWeek) || null;
     const weekDayOffs = dayOffs.filter((d) => Number(d.week) === weekNum);
     weeks.push({
@@ -117,6 +118,51 @@ export function parseScheduleSlots(slotStr) {
 export function getHoursFromSlot(slotStr) {
   const count = parseScheduleSlots(slotStr).size;
   return count > 0 ? count * 4 : 0;
+}
+
+/**
+ * Format a single segment's slot string so multi-session combos within the SAME week use "+"
+ * instead of ";" (preventing confusion with multi-stage splits).
+ * e.g. "SC6,7;C3,5" -> "SC6,7 + C3,5"
+ */
+export function formatSingleSlot(slotStr) {
+  if (!slotStr || typeof slotStr !== 'string') return '';
+  return slotStr
+    .split(/[;+]/)
+    .map((p) => p.trim())
+    .filter(Boolean)
+    .join(' + ');
+}
+
+/**
+ * Format an assignment's schedule slot for human-readable display (Web App & Excel "TIẾN ĐỘ ĐT").
+ * - Single-stage (or multi-segment across holiday with identical slot & hoursPerWeek): "SC6,7 + C3,5"
+ * - Multi-stage with different slots or rhythms:
+ *     "T30-37: S5,6\n→ T39: C5"
+ */
+export function formatAssignmentSlotDisplay(assignment, weekOffset = 0) {
+  if (!assignment) return '';
+  const normalSegs = (assignment.segments || []).filter((s) => !s.isTransfer);
+  if (normalSegs.length === 0) {
+    return formatSingleSlot(assignment.scheduleSlot || '');
+  }
+  const segInfos = normalSegs.map((s) => {
+    const sw = Number(s.startWeek) + Number(weekOffset || 0);
+    const ew = Number(s.endWeek) + Number(weekOffset || 0);
+    const wTag = sw === ew ? `T${sw}` : `T${sw}-${ew}`;
+    const slotText = formatSingleSlot(s.slot || assignment.scheduleSlot || '');
+    return { wTag, slotText, hpw: Number(s.hoursPerWeek) || 0 };
+  });
+
+  const firstSlot = segInfos[0].slotText;
+  const firstHpw = segInfos[0].hpw;
+  const allSame = segInfos.every((x) => x.slotText === firstSlot && x.hpw === firstHpw);
+  if (allSame || segInfos.length === 1) {
+    return firstSlot || formatSingleSlot(assignment.scheduleSlot || '');
+  }
+  return segInfos
+    .map((x, idx) => `${idx === 0 ? '' : '→ '}${x.wTag}: ${x.slotText}`)
+    .join('\n');
 }
 
 /**

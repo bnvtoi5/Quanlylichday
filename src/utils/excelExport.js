@@ -3,6 +3,7 @@ import {
   buildWeeks,
   computeAssignmentProgress,
   computeTeacherWorkload,
+  formatAssignmentSlotDisplay,
   formatFullDate,
 } from './calendar.js';
 
@@ -205,18 +206,55 @@ function paintTimelineRow(ws, rowIdx, segments, weeks, tlStartCol, assignment = 
       seg.room && assignment?.room && seg.room.trim().toLowerCase() !== assignment.room.trim().toLowerCase()
         ? ` [P.${seg.room.trim()}]`
         : '';
-    const rawSegText = `${seg.label || ''}${segRoomTag}`;
-    const segText = isLastSeg && endCol === startCol ? `▶ ${rawSegText}`.trim() : rawSegText;
-    const existingStartVal = ws.getCell(rowIdx, startCol).value;
-    ws.getCell(rowIdx, startCol).value =
-      existingStartVal && existingStartVal !== '▶' ? `${existingStartVal} + ${segText}` : segText;
-    ws.getCell(rowIdx, startCol).alignment = { horizontal: 'left', vertical: 'middle' };
-    if (isLastSeg && endCol > startCol) {
-      const existingEndVal = ws.getCell(rowIdx, endCol).value;
-      if (!existingEndVal) {
-        ws.getCell(rowIdx, endCol).value = '▶';
-        ws.getCell(rowIdx, endCol).alignment = { horizontal: 'right', vertical: 'middle' };
-        ws.getCell(rowIdx, endCol).font = { name: FONT_NAME, size: 8, bold: true, color: { argb: barBorderArgb } };
+    const spanCols = endCol - startCol + 1;
+    let rawLabel = seg.label || '';
+    if (spanCols <= 3) {
+      rawLabel = rawLabel.replace(/\s*x\s*/gi, '×').replace(/\s*=\s*/g, '=');
+    }
+    const rawSegText = `${rawLabel}${segRoomTag}`;
+    const hasHolidayInside = weeks.slice(sIdx - 1, eIdx).some((w) => w?.holiday);
+    const overlapsSibling = normalSegs.some(
+      (s2) => s2 !== seg && Math.max(sIdx, Math.max(1, s2.startWeek)) <= Math.min(eIdx, Math.min(weeks.length, s2.endWeek))
+    );
+
+    if (endCol > startCol && !hasHolidayInside && !overlapsSibling) {
+      ws.mergeCells(rowIdx, startCol, rowIdx, endCol);
+      const mergedCell = ws.getCell(rowIdx, startCol);
+      mergedCell.value = isLastSeg ? `${rawSegText} ▶`.trim() : rawSegText;
+      mergedCell.alignment = {
+        horizontal: spanCols <= 3 ? 'center' : 'left',
+        vertical: 'middle',
+        shrinkToFit: spanCols <= 3,
+      };
+      mergedCell.font = {
+        name: FONT_NAME,
+        size: spanCols <= 2 ? 7 : spanCols === 3 ? 7.5 : 8,
+        bold: true,
+        color: { argb: barBorderArgb },
+      };
+    } else {
+      const segText = isLastSeg && endCol === startCol ? `${rawSegText} ▶`.trim() : rawSegText;
+      const existingStartVal = ws.getCell(rowIdx, startCol).value;
+      ws.getCell(rowIdx, startCol).value =
+        existingStartVal && existingStartVal !== '▶' ? `${existingStartVal} + ${segText}` : segText;
+      ws.getCell(rowIdx, startCol).alignment = {
+        horizontal: spanCols === 1 ? 'center' : 'left',
+        vertical: 'middle',
+        shrinkToFit: spanCols <= 2,
+      };
+      ws.getCell(rowIdx, startCol).font = {
+        name: FONT_NAME,
+        size: spanCols <= 2 ? 7 : 8,
+        bold: true,
+        color: { argb: barBorderArgb },
+      };
+      if (isLastSeg && endCol > startCol) {
+        const existingEndVal = ws.getCell(rowIdx, endCol).value;
+        if (!existingEndVal) {
+          ws.getCell(rowIdx, endCol).value = '▶';
+          ws.getCell(rowIdx, endCol).alignment = { horizontal: 'right', vertical: 'middle' };
+          ws.getCell(rowIdx, endCol).font = { name: FONT_NAME, size: 8, bold: true, color: { argb: barBorderArgb } };
+        }
       }
     }
   }
@@ -287,7 +325,7 @@ function buildTienDoLopSheet(wb, data) {
     ws.getCell(6, col).font = { name: FONT_NAME, size: 9, bold: true };
     ws.getCell(6, col).alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
     ws.getCell(6, col).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF1F5F9' } };
-    ws.getColumn(col).width = i === 4 ? 18 : 11;
+    ws.getColumn(col).width = i === 3 ? 22 : i === 4 ? 20 : 11;
     for (let r = 6; r <= 10; r++) ws.getCell(r, col).border = thinBorder;
   });
 
@@ -371,15 +409,24 @@ function buildTienDoLopSheet(wb, data) {
 
       paintTimelineRow(ws, r, a.segments, weeks, tlStartCol, a);
 
+      const weekOffset = Number(data.calendar?.weekNumberOffset) || 0;
+      const slotDisplay = formatAssignmentSlotDisplay(a, weekOffset);
       ws.getCell(r, rightStart).value = hrs;
       ws.getCell(r, rightStart + 2).value = teacher?.shortName || a.originalTeacherShort || '';
-      ws.getCell(r, rightStart + 3).value = a.scheduleSlot || '';
+      ws.getCell(r, rightStart + 3).value = slotDisplay;
       ws.getCell(r, rightStart + 4).value = a.changeNote || '';
       for (let i = 0; i < 5; i++) {
         const cell = ws.getCell(r, rightStart + i);
         cell.border = thinBorder;
-        cell.font = { name: FONT_NAME, size: 9 };
-        cell.alignment = { horizontal: i === 4 ? 'left' : 'center', vertical: 'middle' };
+        cell.font = { name: FONT_NAME, size: i === 3 && slotDisplay.includes('\n') ? 8.5 : 9 };
+        cell.alignment = {
+          horizontal: i === 4 ? 'left' : 'center',
+          vertical: 'middle',
+          wrapText: i === 3 || i === 4,
+        };
+      }
+      if (slotDisplay.includes('\n')) {
+        ws.getRow(r).height = 26;
       }
 
       r++;
@@ -470,7 +517,7 @@ function buildBatchSheet(wb, data, batch) {
     ws.getCell(6, col).font = { name: FONT_NAME, size: 8.5, bold: true };
     ws.getCell(6, col).alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
     ws.getCell(6, col).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF1F5F9' } };
-    ws.getColumn(col).width = h === 'GHI CHÚ' ? 20 : 10;
+    ws.getColumn(col).width = h === 'GHI CHÚ' ? 20 : (h === 'TIẾN ĐỘ ĐT' || h === 'GV DẠY') ? 22 : 10;
     for (let r = 6; r <= 10; r++) ws.getCell(r, col).border = thinBorder;
   });
 
@@ -515,22 +562,28 @@ function buildBatchSheet(wb, data, batch) {
 
       paintTimelineRow(ws, r, a.segments, weeks, tlStartCol, a);
 
+      const weekOffset = Number(data.calendar?.weekNumberOffset) || 0;
+      const slotDisplay = formatAssignmentSlotDisplay(a, weekOffset);
       if (isCoHuu) {
         ws.getCell(r, rightStart + 2).value = hrs;
         ws.getCell(r, rightStart + 8).value = a.changeNote || '';
-        ws.getCell(r, rightStart + 9).value = a.scheduleSlot || '';
+        ws.getCell(r, rightStart + 9).value = slotDisplay;
       } else {
         ws.getCell(r, rightStart + 1).value = hrs;
         ws.getCell(r, rightStart + 3).value = a.changeNote || '';
-        ws.getCell(r, rightStart + 4).value = a.teacherAvailableSlot || '';
-        ws.getCell(r, rightStart + 5).value = a.scheduleSlot || '';
+        ws.getCell(r, rightStart + 4).value = slotDisplay;
+        ws.getCell(r, rightStart + 5).value = slotDisplay;
       }
 
       for (let i = 0; i < rightHeaders.length; i++) {
         const cell = ws.getCell(r, rightStart + i);
         cell.border = thinBorder;
-        cell.font = { name: FONT_NAME, size: 9 };
-        cell.alignment = { horizontal: 'center', vertical: 'middle' };
+        const isSlotCol = isCoHuu ? i === 9 : (i === 4 || i === 5);
+        cell.font = { name: FONT_NAME, size: isSlotCol && slotDisplay.includes('\n') ? 8.5 : 9 };
+        cell.alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
+      }
+      if (slotDisplay.includes('\n')) {
+        ws.getRow(r).height = 26;
       }
       r++;
     });

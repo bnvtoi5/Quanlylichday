@@ -17,6 +17,7 @@ import {
   buildWeeks,
   computeAssignmentProgress,
   computeTeacherWorkload,
+  formatAssignmentSlotDisplay,
   getRemainderInfo,
 } from '../utils/calendar';
 import {
@@ -548,15 +549,21 @@ export default function TeacherPlanView({
                                 <td className="text-center" />
                                 <td className="text-center" />
                                 <td className="px-1.5 text-[10px] text-slate-600">{a.changeNote || ''}</td>
-                                <td className="text-center font-semibold text-indigo-700">{a.scheduleSlot || ''}</td>
+                                <td className="text-center font-semibold text-indigo-700 whitespace-pre-line leading-tight text-[10.5px] px-1">
+                                  {formatAssignmentSlotDisplay(a, Number(data.calendar?.weekNumberOffset) || 0)}
+                                </td>
                               </>
                             ) : (
                               <>
                                 <td className="text-center font-bold font-mono text-slate-800">{hrs}</td>
                                 <td className="text-center" />
                                 <td className="px-1.5 text-[10px] text-amber-800 font-medium">{a.changeNote || ''}</td>
-                                <td className="text-center text-slate-600">{a.teacherAvailableSlot || ''}</td>
-                                <td className="text-center font-semibold text-indigo-700">{a.scheduleSlot || ''}</td>
+                                <td className="text-center text-slate-600 whitespace-pre-line leading-tight text-[10.5px] px-1">
+                                  {formatAssignmentSlotDisplay(a, Number(data.calendar?.weekNumberOffset) || 0)}
+                                </td>
+                                <td className="text-center font-semibold text-indigo-700 whitespace-pre-line leading-tight text-[10.5px] px-1">
+                                  {formatAssignmentSlotDisplay(a, Number(data.calendar?.weekNumberOffset) || 0)}
+                                </td>
                               </>
                             )}
 

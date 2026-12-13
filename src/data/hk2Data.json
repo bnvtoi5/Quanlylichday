@@ -59,7 +59,8 @@
         "day": 7,
         "session": "SC"
       }
-    ]
+    ],
+    "weekEndOffsetDays": 6
   },
   "rooms": [
     {
@@ -1774,8 +1775,8 @@
       "teacherId": "nguyen-tan-duc",
       "realTeacherId": "nguyen-tan-duc",
       "originalTeacherShort": "T.Đức",
-      "scheduleSlot": "SC2;S3",
-      "teacherAvailableSlot": "SC2;S3",
+      "scheduleSlot": "SC2 + S3",
+      "teacherAvailableSlot": "SC2 + S3",
       "segments": [
         {
           "startWeek": 16,
@@ -1783,7 +1784,7 @@
           "weeks": 5,
           "hoursPerWeek": 12,
           "label": "5T x 12G = 60G",
-          "slot": "SC2;S3"
+          "slot": "SC2 + S3"
         }
       ],
       "absences": [],
@@ -1809,8 +1810,8 @@
       "teacherId": "nguyen-tan-duc",
       "realTeacherId": "nguyen-tan-duc",
       "originalTeacherShort": "T.Đức",
-      "scheduleSlot": "S5,6;C5",
-      "teacherAvailableSlot": "S5,6;C5",
+      "scheduleSlot": "T30-37: S5,6 → T39: C5",
+      "teacherAvailableSlot": "T30-37: S5,6 → T39: C5",
       "segments": [
         {
           "startWeek": 7,
@@ -1887,8 +1888,8 @@
       "teacherId": "vo-thi-kim-lien",
       "realTeacherId": "vo-thi-kim-lien",
       "originalTeacherShort": "C.Liên",
-      "scheduleSlot": "SC4,6,7;C7",
-      "teacherAvailableSlot": "SC4,6,7;C7",
+      "scheduleSlot": "T39-40: SC4,6,7 → T41-43: C7",
+      "teacherAvailableSlot": "T39-40: SC4,6,7 → T41-43: C7",
       "segments": [
         {
           "startWeek": 16,
@@ -1930,8 +1931,8 @@
       "teacherId": "bui-duc-tuan",
       "realTeacherId": "bui-duc-tuan",
       "originalTeacherShort": "T.Tuấn",
-      "scheduleSlot": "C5,7;SC5;S6;C7",
-      "teacherAvailableSlot": "C5,7;SC5;S6;C7",
+      "scheduleSlot": "T39: C5,7 → T40-43: SC5 + S6 + C7",
+      "teacherAvailableSlot": "T39: C5,7 → T40-43: SC5 + S6 + C7",
       "segments": [
         {
           "startWeek": 16,
@@ -1947,7 +1948,7 @@
           "weeks": 4,
           "hoursPerWeek": 16,
           "label": "4T x 16G = 64G",
-          "slot": "SC5;S6;C7"
+          "slot": "SC5 + S6 + C7"
         }
       ],
       "absences": [],
@@ -2008,8 +2009,8 @@
       "teacherId": "le-pham-ba-hoc",
       "realTeacherId": "le-pham-ba-hoc",
       "originalTeacherShort": "T.Học",
-      "scheduleSlot": "C6,7;SC4;S7;C3,6",
-      "teacherAvailableSlot": "C6,7;SC4;S7;C3,6",
+      "scheduleSlot": "T32-37: C6,7 → T39-40: SC4 + S7 + C3,6",
+      "teacherAvailableSlot": "T32-37: C6,7 → T39-40: SC4 + S7 + C3,6",
       "segments": [
         {
           "startWeek": 9,
@@ -2025,7 +2026,7 @@
           "weeks": 2,
           "hoursPerWeek": 20,
           "label": "2T x 20G = 40G",
-          "slot": "SC4;S7;C3,6"
+          "slot": "SC4 + S7 + C3,6"
         }
       ],
       "absences": [],
@@ -2051,8 +2052,8 @@
       "teacherId": "le-pham-ba-hoc",
       "realTeacherId": "le-pham-ba-hoc",
       "originalTeacherShort": "T.Học",
-      "scheduleSlot": "SC4,6;S7;C5",
-      "teacherAvailableSlot": "SC4,6;S7;C5",
+      "scheduleSlot": "SC4,6 + S7 + C5",
+      "teacherAvailableSlot": "SC4,6 + S7 + C5",
       "segments": [
         {
           "startWeek": 18,
@@ -2060,7 +2061,7 @@
           "weeks": 3,
           "hoursPerWeek": 24,
           "label": "3T x 24G = 72G",
-          "slot": "SC4,6;S7;C5"
+          "slot": "SC4,6 + S7 + C5"
         }
       ],
       "absences": [],
@@ -2224,8 +2225,8 @@
       "teacherId": "nguyen-gia-huy",
       "realTeacherId": "nguyen-thanh-loc",
       "originalTeacherShort": "T.Lộc",
-      "scheduleSlot": "SC2;C3",
-      "teacherAvailableSlot": "SC2;C3",
+      "scheduleSlot": "SC2 + C3",
+      "teacherAvailableSlot": "SC2 + C3",
       "segments": [
         {
           "startWeek": 16,
@@ -2233,7 +2234,7 @@
           "weeks": 5,
           "hoursPerWeek": 12,
           "label": "5T x 12G = 60G",
-          "slot": "SC2;C3"
+          "slot": "SC2 + C3"
         }
       ],
       "absences": [],
@@ -2259,8 +2260,8 @@
       "teacherId": "nguyen-gia-huy",
       "realTeacherId": "le-pham-ba-hoc",
       "originalTeacherShort": "T.Học",
-      "scheduleSlot": "S5,6;S3",
-      "teacherAvailableSlot": "S5,6;S3",
+      "scheduleSlot": "T30-37: S5,6 → T39: S3",
+      "teacherAvailableSlot": "T30-37: S5,6 → T39: S3",
       "segments": [
         {
           "startWeek": 7,
@@ -2302,8 +2303,8 @@
       "teacherId": "vo-thi-kim-lien",
       "realTeacherId": "vo-thi-kim-lien",
       "originalTeacherShort": "C.Liên",
-      "scheduleSlot": "C6,7;C5",
-      "teacherAvailableSlot": "C6,7;C5",
+      "scheduleSlot": "T30-37: C6,7 → T39-43: C5",
+      "teacherAvailableSlot": "T30-37: C6,7 → T39-43: C5",
       "segments": [
         {
           "startWeek": 7,
@@ -2345,8 +2346,8 @@
       "teacherId": "vo-thi-kim-lien",
       "realTeacherId": "vo-thi-kim-lien",
       "originalTeacherShort": "C.Liên",
-      "scheduleSlot": "S7;S5",
-      "teacherAvailableSlot": "S7;S5",
+      "scheduleSlot": "T24-37: S7 → T39-43: S5",
+      "teacherAvailableSlot": "T24-37: S7 → T39-43: S5",
       "segments": [
         {
           "startWeek": 1,
@@ -2388,8 +2389,8 @@
       "teacherId": "pham-thi-duyen",
       "realTeacherId": "pham-thi-duyen",
       "originalTeacherShort": "C.Duyên",
-      "scheduleSlot": "SC4;S3",
-      "teacherAvailableSlot": "SC4;S3",
+      "scheduleSlot": "SC4 + S3",
+      "teacherAvailableSlot": "SC4 + S3",
       "segments": [
         {
           "startWeek": 16,
@@ -2397,7 +2398,7 @@
           "weeks": 5,
           "hoursPerWeek": 12,
           "label": "5T x 12G = 60G",
-          "slot": "SC4;S3"
+          "slot": "SC4 + S3"
         }
       ],
       "absences": [],
@@ -2423,8 +2424,8 @@
       "teacherId": "pham-thi-duyen",
       "realTeacherId": "pham-thi-duyen",
       "originalTeacherShort": "C.Duyên",
-      "scheduleSlot": "C6,7;S2;C5",
-      "teacherAvailableSlot": "C6,7;S2;C5",
+      "scheduleSlot": "T34-37: C6,7 → T39-43: S2 + C5",
+      "teacherAvailableSlot": "T34-37: C6,7 → T39-43: S2 + C5",
       "segments": [
         {
           "startWeek": 11,
@@ -2440,7 +2441,7 @@
           "weeks": 5,
           "hoursPerWeek": 8,
           "label": "5T x 8G = 40G",
-          "slot": "S2;C5"
+          "slot": "S2 + C5"
         }
       ],
       "absences": [],
@@ -2534,8 +2535,8 @@
       "teacherId": "nguyen-tan-duc",
       "realTeacherId": "nguyen-tan-duc",
       "originalTeacherShort": "T.Đức",
-      "scheduleSlot": "S7;S5",
-      "teacherAvailableSlot": "S7;S5",
+      "scheduleSlot": "T34-37: S7 → T39-43: S5",
+      "teacherAvailableSlot": "T34-37: S7 → T39-43: S5",
       "segments": [
         {
           "startWeek": 11,
@@ -2612,8 +2613,8 @@
       "teacherId": "nguyen-thanh-loc",
       "realTeacherId": "nguyen-thanh-loc",
       "originalTeacherShort": "T.Lộc",
-      "scheduleSlot": "S7;C6",
-      "teacherAvailableSlot": "S7;C6",
+      "scheduleSlot": "S7 + C6",
+      "teacherAvailableSlot": "S7 + C6",
       "segments": [
         {
           "startWeek": 1,
@@ -2621,7 +2622,7 @@
           "weeks": 8,
           "hoursPerWeek": 8,
           "label": "8T x 8G = 64G",
-          "slot": "S7;C6"
+          "slot": "S7 + C6"
         }
       ],
       "absences": [],
@@ -2647,8 +2648,8 @@
       "teacherId": "nguyen-gia-huy",
       "realTeacherId": "nguyen-thanh-loc",
       "originalTeacherShort": "T.Lộc",
-      "scheduleSlot": "S6;C5,7",
-      "teacherAvailableSlot": "S6;C5,7",
+      "scheduleSlot": "S6 + C5,7",
+      "teacherAvailableSlot": "S6 + C5,7",
       "segments": [
         {
           "startWeek": 16,
@@ -2656,7 +2657,7 @@
           "weeks": 5,
           "hoursPerWeek": 12,
           "label": "5T x 12G = 60G",
-          "slot": "S6;C5,7"
+          "slot": "S6 + C5,7"
         }
       ],
       "absences": [],
@@ -2682,8 +2683,8 @@
       "teacherId": "vo-thi-kim-lien",
       "realTeacherId": "vo-thi-kim-lien",
       "originalTeacherShort": "C.Liên",
-      "scheduleSlot": "SC2;SC2;S7;C3,6",
-      "teacherAvailableSlot": "SC2;SC2;S7;C3,6",
+      "scheduleSlot": "T39-40: SC2 → T41-43: SC2 + S7 + C3,6",
+      "teacherAvailableSlot": "T39-40: SC2 → T41-43: SC2 + S7 + C3,6",
       "segments": [
         {
           "startWeek": 16,
@@ -2699,7 +2700,7 @@
           "weeks": 3,
           "hoursPerWeek": 20,
           "label": "3T x 20G = 60G",
-          "slot": "SC2;S7;C3,6"
+          "slot": "SC2 + S7 + C3,6"
         }
       ],
       "absences": [],
@@ -2725,8 +2726,8 @@
       "teacherId": "nguyen-thi-tuyet-anh",
       "realTeacherId": "nguyen-thi-tuyet-anh",
       "originalTeacherShort": "C.T.Anh",
-      "scheduleSlot": "C6,7;SC3",
-      "teacherAvailableSlot": "C6,7;SC3",
+      "scheduleSlot": "T32-37: C6,7 → T39-43: SC3",
+      "teacherAvailableSlot": "T32-37: C6,7 → T39-43: SC3",
       "segments": [
         {
           "startWeek": 9,
@@ -2803,8 +2804,8 @@
       "teacherId": "nguyen-thi-tuyet-anh",
       "realTeacherId": "nguyen-thi-tuyet-anh",
       "originalTeacherShort": "C.T.Anh",
-      "scheduleSlot": "S5,6;C7",
-      "teacherAvailableSlot": "S5,6;C7",
+      "scheduleSlot": "S5,6 + C7",
+      "teacherAvailableSlot": "S5,6 + C7",
       "segments": [
         {
           "startWeek": 1,
@@ -2812,7 +2813,7 @@
           "weeks": 6,
           "hoursPerWeek": 12,
           "label": "6T x 12G = 72G",
-          "slot": "S5,6;C7"
+          "slot": "S5,6 + C7"
         }
       ],
       "absences": [],
@@ -2838,8 +2839,8 @@
       "teacherId": "hoang-van-nhan",
       "realTeacherId": "hoang-van-nhan",
       "originalTeacherShort": "T.Nhân",
-      "scheduleSlot": "S5,6,7;S3,6;C7",
-      "teacherAvailableSlot": "S5,6,7;S3,6;C7",
+      "scheduleSlot": "T37: S5,6,7 → T39-43: S3,6 + C7",
+      "teacherAvailableSlot": "T37: S5,6,7 → T39-43: S3,6 + C7",
       "segments": [
         {
           "startWeek": 14,
@@ -2855,7 +2856,7 @@
           "weeks": 5,
           "hoursPerWeek": 12,
           "label": "5T x 12G = 60G",
-          "slot": "S3,6;C7"
+          "slot": "S3,6 + C7"
         }
       ],
       "absences": [],
@@ -2881,8 +2882,8 @@
       "teacherId": "le-pham-ba-hoc",
       "realTeacherId": "le-pham-ba-hoc",
       "originalTeacherShort": "T.Học",
-      "scheduleSlot": "S7;SC2;S5",
-      "teacherAvailableSlot": "S7;SC2;S5",
+      "scheduleSlot": "T33-37: S7 → T39-43: SC2 + S5",
+      "teacherAvailableSlot": "T33-37: S7 → T39-43: SC2 + S5",
       "segments": [
         {
           "startWeek": 10,
@@ -2898,7 +2899,7 @@
           "weeks": 5,
           "hoursPerWeek": 12,
           "label": "5T x 12G = 60G",
-          "slot": "SC2;S5"
+          "slot": "SC2 + S5"
         }
       ],
       "absences": [],
@@ -2924,8 +2925,8 @@
       "teacherId": "nguyen-thanh-loc",
       "realTeacherId": "nguyen-thanh-loc",
       "originalTeacherShort": "T.Lộc",
-      "scheduleSlot": "S5,6;C7",
-      "teacherAvailableSlot": "S5,6;C7",
+      "scheduleSlot": "S5,6 + C7",
+      "teacherAvailableSlot": "S5,6 + C7",
       "segments": [
         {
           "startWeek": 1,
@@ -2933,7 +2934,7 @@
           "weeks": 6,
           "hoursPerWeek": 12,
           "label": "6T x 12G = 72G",
-          "slot": "S5,6;C7"
+          "slot": "S5,6 + C7"
         }
       ],
       "absences": [],
@@ -2959,8 +2960,8 @@
       "teacherId": "nguyen-gia-huy",
       "realTeacherId": "nguyen-thanh-loc",
       "originalTeacherShort": "T.Lộc",
-      "scheduleSlot": "SC4;S7;C6",
-      "teacherAvailableSlot": "SC4;S7;C6",
+      "scheduleSlot": "SC4 + S7 + C6",
+      "teacherAvailableSlot": "SC4 + S7 + C6",
       "segments": [
         {
           "startWeek": 16,
@@ -2968,7 +2969,7 @@
           "weeks": 5,
           "hoursPerWeek": 16,
           "label": "5T x 16G = 80G",
-          "slot": "SC4;S7;C6"
+          "slot": "SC4 + S7 + C6"
         }
       ],
       "absences": [],
@@ -3274,8 +3275,8 @@
       "teacherId": "nguyen-thanh-tuan",
       "realTeacherId": "nguyen-thanh-tuan",
       "originalTeacherShort": "T.Th.Tuấn",
-      "scheduleSlot": "SC4;S2,3,7;C5",
-      "teacherAvailableSlot": "SC4;S2,3,7;C5",
+      "scheduleSlot": "SC4 + S2,3,7 + C5",
+      "teacherAvailableSlot": "SC4 + S2,3,7 + C5",
       "segments": [
         {
           "startWeek": 16,
@@ -3283,7 +3284,7 @@
           "weeks": 2,
           "hoursPerWeek": 24,
           "label": "2T x 24G = 48G",
-          "slot": "SC4;S2,3,7;C5"
+          "slot": "SC4 + S2,3,7 + C5"
         }
       ],
       "absences": [],
@@ -3309,8 +3310,8 @@
       "teacherId": "nguyen-thanh-tuan",
       "realTeacherId": "nguyen-thanh-tuan",
       "originalTeacherShort": "T.Th.Tuấn",
-      "scheduleSlot": "SC4;S2,3",
-      "teacherAvailableSlot": "SC4;S2,3",
+      "scheduleSlot": "SC4 + S2,3",
+      "teacherAvailableSlot": "SC4 + S2,3",
       "segments": [
         {
           "startWeek": 18,
@@ -3318,7 +3319,7 @@
           "weeks": 3,
           "hoursPerWeek": 16,
           "label": "3T x 16G = 48G",
-          "slot": "SC4;S2,3"
+          "slot": "SC4 + S2,3"
         }
       ],
       "absences": [],
@@ -3379,8 +3380,8 @@
       "teacherId": "nguyen-thanh-tuan",
       "realTeacherId": "nguyen-thanh-tuan",
       "originalTeacherShort": "T.Th.Tuấn",
-      "scheduleSlot": "SC6,7;S5;C3",
-      "teacherAvailableSlot": "SC6,7;S5;C3",
+      "scheduleSlot": "SC6,7 + S5 + C3",
+      "teacherAvailableSlot": "SC6,7 + S5 + C3",
       "segments": [
         {
           "startWeek": 19,
@@ -3388,7 +3389,7 @@
           "weeks": 2,
           "hoursPerWeek": 24,
           "label": "2T x 24G = 48G",
-          "slot": "SC6,7;S5;C3"
+          "slot": "SC6,7 + S5 + C3"
         }
       ],
       "absences": [],
@@ -3414,8 +3415,8 @@
       "teacherId": "tran-van-dai",
       "realTeacherId": "nguyen-tan-duc",
       "originalTeacherShort": "T.Đức",
-      "scheduleSlot": "SC6;C3,7",
-      "teacherAvailableSlot": "SC6;C3,7",
+      "scheduleSlot": "SC6 + C3,7",
+      "teacherAvailableSlot": "SC6 + C3,7",
       "segments": [
         {
           "startWeek": 16,
@@ -3423,7 +3424,7 @@
           "weeks": 3,
           "hoursPerWeek": 16,
           "label": "3T x 16G = 48G",
-          "slot": "SC6;C3,7"
+          "slot": "SC6 + C3,7"
         }
       ],
       "absences": [],
@@ -3449,8 +3450,8 @@
       "teacherId": "tran-van-dai",
       "realTeacherId": "nguyen-tan-duc",
       "originalTeacherShort": "T.Đức",
-      "scheduleSlot": "SC6,7;C3,5",
-      "teacherAvailableSlot": "SC6,7;C3,5",
+      "scheduleSlot": "SC6,7 + C3,5",
+      "teacherAvailableSlot": "SC6,7 + C3,5",
       "segments": [
         {
           "startWeek": 19,
@@ -3458,7 +3459,7 @@
           "weeks": 2,
           "hoursPerWeek": 24,
           "label": "2T x 24G = 48G",
-          "slot": "SC6,7;C3,5"
+          "slot": "SC6,7 + C3,5"
         }
       ],
       "absences": [],
@@ -3484,8 +3485,8 @@
       "teacherId": "luong-xuan-quang",
       "realTeacherId": "luong-xuan-quang",
       "originalTeacherShort": "T.Quang",
-      "scheduleSlot": "SC4;C6",
-      "teacherAvailableSlot": "SC4;C6",
+      "scheduleSlot": "SC4 + C6",
+      "teacherAvailableSlot": "SC4 + C6",
       "segments": [
         {
           "startWeek": 16,
@@ -3493,7 +3494,7 @@
           "weeks": 5,
           "hoursPerWeek": 12,
           "label": "5T x 12G = 60G",
-          "slot": "SC4;C6"
+          "slot": "SC4 + C6"
         }
       ],
       "absences": [],
@@ -3519,8 +3520,8 @@
       "teacherId": "nguyen-thi-thu-phong",
       "realTeacherId": "nguyen-thi-thu-phong",
       "originalTeacherShort": "C.Thu Phong",
-      "scheduleSlot": "S6;C3,7",
-      "teacherAvailableSlot": "S6;C3,7",
+      "scheduleSlot": "S6 + C3,7",
+      "teacherAvailableSlot": "S6 + C3,7",
       "segments": [
         {
           "startWeek": 16,
@@ -3528,7 +3529,7 @@
           "weeks": 5,
           "hoursPerWeek": 12,
           "label": "5T x 12G = 60G",
-          "slot": "S6;C3,7"
+          "slot": "S6 + C3,7"
         }
       ],
       "absences": [],

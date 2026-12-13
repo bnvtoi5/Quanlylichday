@@ -13,6 +13,7 @@ import {
 import {
   buildWeeks,
   computeAssignmentProgress,
+  formatAssignmentSlotDisplay,
   getRemainderInfo,
 } from '../utils/calendar';
 import {
@@ -447,8 +448,8 @@ export default function TienDoLopView({
                         <td className="text-center text-slate-700 whitespace-nowrap px-0.5">
                           {teacher?.shortName || a.originalTeacherShort || ''}
                         </td>
-                        <td className="text-center font-semibold text-indigo-700 whitespace-nowrap px-0.5">
-                          {a.scheduleSlot || ''}
+                        <td className="text-center font-semibold text-indigo-700 whitespace-pre-line leading-tight text-[10.5px] px-1">
+                          {formatAssignmentSlotDisplay(a, Number(data.calendar?.weekNumberOffset) || 0)}
                         </td>
                         <td className="no-print text-center px-0.5 whitespace-nowrap">
                           <div className="inline-flex items-center gap-0.5">

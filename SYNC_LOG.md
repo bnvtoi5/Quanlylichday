@@ -1,4 +1,16 @@
-﻿## [2026-12-13 19:45] Chốt lịch PA 2 HK2 (`3 phòng LT xuyên suốt: 4.4, 3.8, 3.9` · bỏ hẳn `4.15`), dọn sạch 0 đứt quãng & trả giao diện Gantt gọn cũ (`v13 → v14`)
+﻿## [2026-12-13 20:15] Chuẩn hóa ngày tuần HK2 khớp 100% cổng web trường (`T2–CN`) & phân tách rõ ký hiệu chặng `+` / `→` + sửa cắt chữ thanh Excel (`v14 → v15`)
+- **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
+- **Đã hoàn tất:**
+  1. **Khớp ngày tuần HK2 theo cổng `ktktso2.phanmemdaotao.edu.vn`:** Thêm `weekEndOffsetDays: 6` (Thứ 2 → Chủ nhật) cho HK2 trong `calendar.js` & `hk2Data.json` (HK1 vẫn giữ mặc định `+5` Thứ 2–Thứ 7) → mọi cột tuần HK2 hiển thị chuẩn `T24: 15/02–21/02`, `T25: 22/02–28/02`, …, `T46: 19/07–25/07` trên Web App, Excel KHGV và `DANH_SACH_MON_THEO_GV`.
+  2. **Phân biệt rõ 1 chặng vs tách 2 chặng ở cột `TIẾN ĐỘ ĐT`:** Thêm `formatAssignmentSlotDisplay()` trong `calendar.js` và áp dụng đồng bộ trên `excelExport.js`, `TienDoLopView.jsx`, `TeacherPlanView.jsx`:
+     - Trong cùng 1 chặng: dùng dấu **`+`** (VD `SC6,7 + C3,5`, `SC4 + S2,3,7 + C5`) để không nhầm với tách chặng.
+     - Môn tách 2 chặng thật sự (qua TVH hoặc 3 môn đổi nhịp sau TVH): xuống 2 dòng rõ ràng kèm số tuần và mũi tên **`→`** (VD `T39-40: SC4,6,7` / `→ T41-43: C7`).
+  3. **Sửa cắt chữ thanh ngắn 2–3 tuần trên Excel (`excelExport.js`):** Merge ô thanh cùng chặng & co chữ gọn (`2T×24G=48G ▶`, `3T×16G=48G ▶`), hết bị cắt thành `2T x 2 ▶`.
+  4. **Kiểm định & đồng bộ:** Đạt **5/5 (`0 lỗi`)** + **12/12 audit độc lập**, đồng bộ MD5 cả 3 file HK2 vào `khgv-files/02_HK2_CHOT/` & `PHAN_CONG_HK2_26-27/03_KHGV_DAU_RA/`, nâng `STORAGE_KEY_MAP.HK2` (`v14 → v15`), `npm run build` & `git push origin main`.
+
+---
+
+## [2026-12-13 19:45] Chốt lịch PA 2 HK2 (`3 phòng LT xuyên suốt: 4.4, 3.8, 3.9` · bỏ hẳn `4.15`), dọn sạch 0 đứt quãng & trả giao diện Gantt gọn cũ (`v13 → v14`)
 - **Nguồn cập nhật:** Máy chính (`Làm KHGV`) — giữ nguyên 100% phân công GV (`PHANCONG_HK2` không đổi, T. Thanh Tuấn giữ 9 lớp Tin học `405G`).
 - **Đã hoàn tất:**
   1. **Tối ưu phòng học (`3 → 3` xuyên suốt HK2):** Dồn **`50/71` môn (`70,4%`)** vào 6 phòng TH Khoa CNTT (`3.4: 12`, `4.5: 10`, `2.6: 8`, `3.5: 7`, `3.7: 7`, `3.6: 6` độc quyền T.Ái/Thông — trong đó nhét được **`7/28` môn LT** vào phòng máy TH: `015/016/019/032 → 3.5`, `043 → 3.6`, `047 → 2.6`, `053 → 4.5`). Chỉ còn **`21/71` môn** chia đều **`7–7–7`** trên đúng **3 phòng LT (`4.4, 3.8, 3.9`)**, trả trắng sau `T43` — **bỏ hẳn `4.15`**, `0` phòng Khoa VH (`4.10`, `tuyển sinh`).
