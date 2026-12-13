@@ -1,4 +1,13 @@
-﻿## [2026-12-13 20:15] Chuẩn hóa ngày tuần HK2 khớp 100% cổng web trường (`T2–CN`) & phân tách rõ ký hiệu chặng `+` / `→` + sửa cắt chữ thanh Excel (`v14 → v15`)
+﻿## [2026-12-13 20:35] Chuẩn hóa buổi gọn `S...; C...` (tách chặng dùng `→`) & gắn đủ tam giác `▶` trên 100% thanh ngắn Excel (`v15 → v16`)
+- **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
+- **Đã hoàn tất:**
+  1. `calendar.js` & `hk2Data.json`: chuẩn hóa mọi buổi học về đúng 2 cụm gọn `S...; C...` (chỉ viết `SC...` khi Sáng và Chiều trùng khít các thứ, VD `SC5 + S6 + C7 → S5,6; C5,7`, `SC4 + S2,3,7 + C5 → S2,3,4,7; C4,5`), còn tách chặng dùng rõ mũi tên `→` kèm tuần.
+  2. `excelExport.js`: gắn ` ▶` ngay sau nhãn với thanh ngắn `1–4` tuần (`1T x 12G = 12G ▶`, `2T x 24G = 48G ▶`, `3T x 16G = 48G ▶`, `4T x 12G = 48G ▶`) và giữ `▶` ở ô cuối với thanh `≥ 5` tuần → 100% môn đều có tam giác kết thúc, không co chữ, tràn mượt 8pt.
+  3. Kiểm định **5/5 (`0 lỗi`) + 12/12 audit**, xuất lại & đồng bộ MD5 cả 3 file HK2, nâng `STORAGE_KEY_MAP.HK2` (`v15 → v16`), `npm run build` & `git push origin main`.
+
+---
+
+## [2026-12-13 20:15] Chuẩn hóa ngày tuần HK2 khớp 100% cổng web trường (`T2–CN`) & phân tách rõ ký hiệu chặng `+` / `→` + sửa cắt chữ thanh Excel (`v14 → v15`)
 - **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
 - **Đã hoàn tất:**
   1. **Khớp ngày tuần HK2 theo cổng `ktktso2.phanmemdaotao.edu.vn`:** Thêm `weekEndOffsetDays: 6` (Thứ 2 → Chủ nhật) cho HK2 trong `calendar.js` & `hk2Data.json` (HK1 vẫn giữ mặc định `+5` Thứ 2–Thứ 7) → mọi cột tuần HK2 hiển thị chuẩn `T24: 15/02–21/02`, `T25: 22/02–28/02`, …, `T46: 19/07–25/07` trên Web App, Excel KHGV và `DANH_SACH_MON_THEO_GV`.

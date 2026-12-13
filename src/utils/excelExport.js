@@ -207,7 +207,11 @@ function paintTimelineRow(ws, rowIdx, segments, weeks, tlStartCol, assignment = 
         ? ` [P.${seg.room.trim()}]`
         : '';
     const spanCols = endCol - startCol + 1;
-    const rawSegText = `${seg.label || ''}${segRoomTag}`;
+    const baseText = `${seg.label || ''}${segRoomTag}`;
+    // For short 1-4 week bars, append ▶ directly to the label so it stays at full 8pt
+    // and overflows cleanly to the right without endCol blocking it; for >=5 week bars,
+    // place ▶ right-aligned in endCol.
+    const rawSegText = isLastSeg && spanCols < 5 ? `${baseText} ▶`.trim() : baseText;
     const existingStartVal = ws.getCell(rowIdx, startCol).value;
     ws.getCell(rowIdx, startCol).value =
       existingStartVal && existingStartVal !== '▶' ? `${existingStartVal} + ${rawSegText}` : rawSegText;
@@ -218,8 +222,6 @@ function paintTimelineRow(ws, rowIdx, segments, weeks, tlStartCol, assignment = 
       bold: true,
       color: { argb: barBorderArgb },
     };
-    // Only place separate right-aligned ▶ in endCol when bar is wide enough (>= 5 cols)
-    // so short 1-4 week bars overflow cleanly to the right at full 8pt without clipping or shrinking!
     if (isLastSeg && spanCols >= 5) {
       const existingEndVal = ws.getCell(rowIdx, endCol).value;
       if (!existingEndVal) {

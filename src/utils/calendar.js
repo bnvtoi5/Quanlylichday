@@ -121,17 +121,24 @@ export function getHoursFromSlot(slotStr) {
 }
 
 /**
- * Format a single segment's slot string so multi-session combos within the SAME week use "+"
- * instead of ";" (preventing confusion with multi-stage splits).
- * e.g. "SC6,7;C3,5" -> "SC6,7 + C3,5"
+ * Format a single segment's slot string cleanly:
+ * - If S and C cover the EXACT same days: "SC2,3", "SC4,5", "SC5,6,7"
+ * - If only S or only C: "S5,6,7", "C2,3,6,7"
+ * - If S and C differ: compact 2-group "S5,6; C5,7" (max 1 semicolon; never 3 pieces like SC5+S6+C7)
  */
 export function formatSingleSlot(slotStr) {
   if (!slotStr || typeof slotStr !== 'string') return '';
-  return slotStr
-    .split(/[;+]/)
-    .map((p) => p.trim())
-    .filter(Boolean)
-    .join(' + ');
+  const slots = parseScheduleSlots(slotStr);
+  if (slots.size === 0) return slotStr.trim();
+  const sDays = '234567'.split('').filter((d) => slots.has(`S${d}`));
+  const cDays = '234567'.split('').filter((d) => slots.has(`C${d}`));
+  if (sDays.length > 0 && cDays.length > 0 && sDays.join(',') === cDays.join(',')) {
+    return `SC${sDays.join(',')}`;
+  }
+  const parts = [];
+  if (sDays.length > 0) parts.push(`S${sDays.join(',')}`);
+  if (cDays.length > 0) parts.push(`C${cDays.join(',')}`);
+  return parts.join('; ');
 }
 
 /**
