@@ -167,9 +167,7 @@ export function formatAssignmentSlotDisplay(assignment, weekOffset = 0) {
   if (allSame || segInfos.length === 1) {
     return firstSlot || formatSingleSlot(assignment.scheduleSlot || '');
   }
-  return segInfos
-    .map((x, idx) => `${idx === 0 ? '' : '→ '}${x.wTag}: ${x.slotText}`)
-    .join('\n');
+  return segInfos.map((x) => x.slotText).join(' → ');
 }
 
 /**

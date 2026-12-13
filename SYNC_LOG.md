@@ -1,4 +1,15 @@
-﻿## [2026-12-13 20:35] Chuẩn hóa buổi gọn `S...; C...` (tách chặng dùng `→`) & gắn đủ tam giác `▶` trên 100% thanh ngắn Excel (`v15 → v16`)
+﻿## [2026-12-13 20:45] Gọt khuyết tuần đồng giảng (0 trùng ô tuần) & rút gọn cột `TIẾN ĐỘ ĐT` chỉ dùng `→` (`v16 → v17`)
+- **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
+- **Đã hoàn tất:**
+  1. **Tách rạch ròi 2 cặp đồng giảng (0 trùng ô tuần trên cả Excel & Web):**
+     - `LTMT24TH · Lập trình QL (P.3.6, SC2,3)`: `T. Lê Quang Ái` dạy `10G` ở **`T30`**, `T. Nguyễn Cao Thông` nối tiếp khuyết ô `T30`, dạy **`T31–T36` (`6T x 16G = 96G` khớp `95G`)**.
+     - `QTM25TH N2 · CN Mạng KD (P.3.4, C5,6,7)`: `T. Võ Triệu Bảo` dạy `10G` ở **`T39`**, `T. Trần Đào Minh Hải` nối tiếp khuyết ô `T39`, dạy **`T40–T45` (`6T x 12G = 72G` khớp `65G`)**.
+  2. **Rút gọn cột `TIẾN ĐỘ ĐT` (`calendar.js`, `hk2Data.json`, `DANH_SACH_MON_THEO_GV`):** Bỏ tiền tố `T..-..:`, chỉ dùng `→` giữa các chặng (VD `C5,7 → S5,6; C5,7`, `S5,6 → C5`, `SC4,6,7 → C7`).
+  3. Kiểm định **5/5 (`0 lỗi`) + 12/12 audit**, đồng bộ MD5 cả 3 file HK2, nâng `STORAGE_KEY_MAP.HK2` (`v16 → v17`), `npm run build` & `git push origin main`.
+
+---
+
+## [2026-12-13 20:35] Chuẩn hóa buổi gọn `S...; C...` (tách chặng dùng `→`) & gắn đủ tam giác `▶` trên 100% thanh ngắn Excel (`v15 → v16`)
 - **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
 - **Đã hoàn tất:**
   1. `calendar.js` & `hk2Data.json`: chuẩn hóa mọi buổi học về đúng 2 cụm gọn `S...; C...` (chỉ viết `SC...` khi Sáng và Chiều trùng khít các thứ, VD `SC5 + S6 + C7 → S5,6; C5,7`, `SC4 + S2,3,7 + C5 → S2,3,4,7; C4,5`), còn tách chặng dùng rõ mũi tên `→` kèm tuần.

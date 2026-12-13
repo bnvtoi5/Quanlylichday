@@ -668,13 +668,11 @@
       "teacherAvailableSlot": "SC2,3",
       "segments": [
         {
-          "startWeek": 7,
+          "startWeek": 8,
           "endWeek": 13,
-          "weeks": 7,
+          "weeks": 6,
           "hoursPerWeek": 16,
-          "startFrac": 0.625,
-          "endFrac": 1,
-          "label": "7T x 16G = 102G",
+          "label": "6T x 16G = 96G",
           "slot": "SC2,3"
         }
       ],
@@ -682,7 +680,7 @@
       "status": "auto",
       "activeInProgress": true,
       "isTeacherChanged": false,
-      "changeNote": "Đồng giảng nối tiếp sau T. Lê Quang Ái (10G LT), gộp gọn 1 chặng xong T36",
+      "changeNote": "Đồng giảng nối tiếp sau T. Lê Quang Ái (T30: 10G LT) → dạy liền T31–T36 (95G)",
       "batchId": "hop-dong-chinh",
       "supersededByBatchId": null,
       "curriculumTag": "CTĐT K2022"
@@ -709,8 +707,6 @@
           "endWeek": 7,
           "weeks": 1,
           "hoursPerWeek": 16,
-          "startFrac": 0,
-          "endFrac": 0.625,
           "label": "10G",
           "slot": "SC2,3"
         }
@@ -719,7 +715,7 @@
       "status": "auto",
       "activeInProgress": true,
       "isTeacherChanged": false,
-      "changeNote": "Đồng giảng cùng Nguyễn Cao Thông (95G) — dạy trước 10G LT",
+      "changeNote": "Đồng giảng cùng Nguyễn Cao Thông (95G) — dạy trước 10G LT ở T30",
       "batchId": "co-huu-chinh",
       "supersededByBatchId": null,
       "curriculumTag": "CTĐT K2022"
@@ -1705,21 +1701,19 @@
       "teacherAvailableSlot": "C5,6,7",
       "segments": [
         {
-          "startWeek": 16,
-          "endWeek": 21,
+          "startWeek": 17,
+          "endWeek": 22,
           "weeks": 6,
           "hoursPerWeek": 12,
           "label": "6T x 12G = 72G",
-          "slot": "C5,6,7",
-          "startFrac": 0.833,
-          "endFrac": 1
+          "slot": "C5,6,7"
         }
       ],
       "absences": [],
       "status": "auto",
       "activeInProgress": true,
       "isTeacherChanged": false,
-      "changeNote": "Đồng giảng nối tiếp sau Võ Triệu Bảo (10G LT)",
+      "changeNote": "Đồng giảng nối tiếp sau T. Võ Triệu Bảo (T39: 10G LT) → dạy liền T40–T45 (65G)",
       "batchId": "co-huu-chinh",
       "supersededByBatchId": null,
       "curriculumTag": "CTĐT K2022"
@@ -1746,8 +1740,6 @@
           "endWeek": 16,
           "weeks": 1,
           "hoursPerWeek": 12,
-          "startFrac": 0,
-          "endFrac": 0.833,
           "label": "10G",
           "slot": "C5,6,7"
         }
@@ -1756,7 +1748,7 @@
       "status": "auto",
       "activeInProgress": true,
       "isTeacherChanged": false,
-      "changeNote": "Tách 10G LT đồng giảng từ T. Hải để đạt trần 200G/năm",
+      "changeNote": "Đồng giảng cùng T. Trần Đào Minh Hải (65G) — dạy trước 10G LT ở T39",
       "batchId": "hop-dong-chinh",
       "supersededByBatchId": null,
       "curriculumTag": "CTĐT K2022"
@@ -1810,8 +1802,8 @@
       "teacherId": "nguyen-tan-duc",
       "realTeacherId": "nguyen-tan-duc",
       "originalTeacherShort": "T.Đức",
-      "scheduleSlot": "T30-37: S5,6 → T39: C5",
-      "teacherAvailableSlot": "T30-37: S5,6 → T39: C5",
+      "scheduleSlot": "S5,6 → C5",
+      "teacherAvailableSlot": "S5,6 → C5",
       "segments": [
         {
           "startWeek": 7,
@@ -1888,8 +1880,8 @@
       "teacherId": "vo-thi-kim-lien",
       "realTeacherId": "vo-thi-kim-lien",
       "originalTeacherShort": "C.Liên",
-      "scheduleSlot": "T39-40: SC4,6,7 → T41-43: C7",
-      "teacherAvailableSlot": "T39-40: SC4,6,7 → T41-43: C7",
+      "scheduleSlot": "SC4,6,7 → C7",
+      "teacherAvailableSlot": "SC4,6,7 → C7",
       "segments": [
         {
           "startWeek": 16,
@@ -1931,8 +1923,8 @@
       "teacherId": "bui-duc-tuan",
       "realTeacherId": "bui-duc-tuan",
       "originalTeacherShort": "T.Tuấn",
-      "scheduleSlot": "T39: C5,7 → T40-43: S5,6; C5,7",
-      "teacherAvailableSlot": "T39: C5,7 → T40-43: S5,6; C5,7",
+      "scheduleSlot": "C5,7 → S5,6; C5,7",
+      "teacherAvailableSlot": "C5,7 → S5,6; C5,7",
       "segments": [
         {
           "startWeek": 16,
@@ -2009,8 +2001,8 @@
       "teacherId": "le-pham-ba-hoc",
       "realTeacherId": "le-pham-ba-hoc",
       "originalTeacherShort": "T.Học",
-      "scheduleSlot": "T32-37: C6,7 → T39-40: S4,7; C3,4,6",
-      "teacherAvailableSlot": "T32-37: C6,7 → T39-40: S4,7; C3,4,6",
+      "scheduleSlot": "C6,7 → S4,7; C3,4,6",
+      "teacherAvailableSlot": "C6,7 → S4,7; C3,4,6",
       "segments": [
         {
           "startWeek": 9,
@@ -2260,8 +2252,8 @@
       "teacherId": "nguyen-gia-huy",
       "realTeacherId": "le-pham-ba-hoc",
       "originalTeacherShort": "T.Học",
-      "scheduleSlot": "T30-37: S5,6 → T39: S3",
-      "teacherAvailableSlot": "T30-37: S5,6 → T39: S3",
+      "scheduleSlot": "S5,6 → S3",
+      "teacherAvailableSlot": "S5,6 → S3",
       "segments": [
         {
           "startWeek": 7,
@@ -2303,8 +2295,8 @@
       "teacherId": "vo-thi-kim-lien",
       "realTeacherId": "vo-thi-kim-lien",
       "originalTeacherShort": "C.Liên",
-      "scheduleSlot": "T30-37: C6,7 → T39-43: C5",
-      "teacherAvailableSlot": "T30-37: C6,7 → T39-43: C5",
+      "scheduleSlot": "C6,7 → C5",
+      "teacherAvailableSlot": "C6,7 → C5",
       "segments": [
         {
           "startWeek": 7,
@@ -2346,8 +2338,8 @@
       "teacherId": "vo-thi-kim-lien",
       "realTeacherId": "vo-thi-kim-lien",
       "originalTeacherShort": "C.Liên",
-      "scheduleSlot": "T24-37: S7 → T39-43: S5",
-      "teacherAvailableSlot": "T24-37: S7 → T39-43: S5",
+      "scheduleSlot": "S7 → S5",
+      "teacherAvailableSlot": "S7 → S5",
       "segments": [
         {
           "startWeek": 1,
@@ -2424,8 +2416,8 @@
       "teacherId": "pham-thi-duyen",
       "realTeacherId": "pham-thi-duyen",
       "originalTeacherShort": "C.Duyên",
-      "scheduleSlot": "T34-37: C6,7 → T39-43: S2; C5",
-      "teacherAvailableSlot": "T34-37: C6,7 → T39-43: S2; C5",
+      "scheduleSlot": "C6,7 → S2; C5",
+      "teacherAvailableSlot": "C6,7 → S2; C5",
       "segments": [
         {
           "startWeek": 11,
@@ -2535,8 +2527,8 @@
       "teacherId": "nguyen-tan-duc",
       "realTeacherId": "nguyen-tan-duc",
       "originalTeacherShort": "T.Đức",
-      "scheduleSlot": "T34-37: S7 → T39-43: S5",
-      "teacherAvailableSlot": "T34-37: S7 → T39-43: S5",
+      "scheduleSlot": "S7 → S5",
+      "teacherAvailableSlot": "S7 → S5",
       "segments": [
         {
           "startWeek": 11,
@@ -2683,8 +2675,8 @@
       "teacherId": "vo-thi-kim-lien",
       "realTeacherId": "vo-thi-kim-lien",
       "originalTeacherShort": "C.Liên",
-      "scheduleSlot": "T39-40: SC2 → T41-43: S2,7; C2,3,6",
-      "teacherAvailableSlot": "T39-40: SC2 → T41-43: S2,7; C2,3,6",
+      "scheduleSlot": "SC2 → S2,7; C2,3,6",
+      "teacherAvailableSlot": "SC2 → S2,7; C2,3,6",
       "segments": [
         {
           "startWeek": 16,
@@ -2726,8 +2718,8 @@
       "teacherId": "nguyen-thi-tuyet-anh",
       "realTeacherId": "nguyen-thi-tuyet-anh",
       "originalTeacherShort": "C.T.Anh",
-      "scheduleSlot": "T32-37: C6,7 → T39-43: SC3",
-      "teacherAvailableSlot": "T32-37: C6,7 → T39-43: SC3",
+      "scheduleSlot": "C6,7 → SC3",
+      "teacherAvailableSlot": "C6,7 → SC3",
       "segments": [
         {
           "startWeek": 9,
@@ -2839,8 +2831,8 @@
       "teacherId": "hoang-van-nhan",
       "realTeacherId": "hoang-van-nhan",
       "originalTeacherShort": "T.Nhân",
-      "scheduleSlot": "T37: S5,6,7 → T39-43: S3,6; C7",
-      "teacherAvailableSlot": "T37: S5,6,7 → T39-43: S3,6; C7",
+      "scheduleSlot": "S5,6,7 → S3,6; C7",
+      "teacherAvailableSlot": "S5,6,7 → S3,6; C7",
       "segments": [
         {
           "startWeek": 14,
@@ -2882,8 +2874,8 @@
       "teacherId": "le-pham-ba-hoc",
       "realTeacherId": "le-pham-ba-hoc",
       "originalTeacherShort": "T.Học",
-      "scheduleSlot": "T33-37: S7 → T39-43: S2,5; C2",
-      "teacherAvailableSlot": "T33-37: S7 → T39-43: S2,5; C2",
+      "scheduleSlot": "S7 → S2,5; C2",
+      "teacherAvailableSlot": "S7 → S2,5; C2",
       "segments": [
         {
           "startWeek": 10,
