@@ -143,12 +143,25 @@ export default function TeacherScheduleGridModal({
                 isRoomOverride,
                 isPaired,
                 isDayOff,
+                coTeachers: [
+                  {
+                    teacherId: a.teacherId,
+                    hours: (Number(a.theoryHours) || 0) + (Number(a.practiceHours) || 0),
+                  },
+                ],
                 colorClass: colorMap.get(`${a.className}||${a.group}||${a.subject}`) || CARD_PALETTES[0],
               });
               // Do NOT count fixed holiday day-offs as taught sessions/hours!
               if (!isDayOff) {
                 wHours[w] = (wHours[w] || 0) + 4;
                 sessCount++;
+              }
+            } else {
+              if (!dupSibling.coTeachers.some((ct) => ct.teacherId === a.teacherId)) {
+                dupSibling.coTeachers.push({
+                  teacherId: a.teacherId,
+                  hours: (Number(a.theoryHours) || 0) + (Number(a.practiceHours) || 0),
+                });
               }
             }
           }
@@ -230,7 +243,8 @@ export default function TeacherScheduleGridModal({
       if (entries.length === 0) return 'EMPTY';
       if (entries.length > 1) return `CONFLICT::${w.weekNum}`; // Keep conflicts unmerged so they stand out
       const e = entries[0];
-      return `ONE::${e.assignment.id}::${e.effectiveRoom}::${e.isRoomOverride ? '1' : '0'}`;
+      const coTag = e.coTeachers && e.coTeachers.length > 1 ? `CO${e.coTeachers.length}` : '0';
+      return `ONE::${e.assignment.id}::${e.effectiveRoom}::${e.isRoomOverride ? '1' : '0'}::${coTag}`;
     };
 
     const runs = [];
@@ -519,6 +533,12 @@ export default function TeacherScheduleGridModal({
                                 const dEnd = run.endWeek + weekOffset;
                                 const weekBadge =
                                   run.span > 1 ? `T${dStart}–${dEnd}` : `T${dStart}`;
+                                const coLabel =
+                                  item.coTeachers && item.coTeachers.length > 1
+                                    ? item.coTeachers
+                                        .map((ct) => `${teacherMap[ct.teacherId]?.shortName || ct.teacherId} (${ct.hours}G)`)
+                                        .join(' + ')
+                                    : '';
                                 return (
                                   <button
                                     key={`${item.assignment.id}-${eIdx}`}
@@ -529,7 +549,7 @@ export default function TeacherScheduleGridModal({
                                         onEditAssignment(item.assignment);
                                       }
                                     }}
-                                    title={`${weekBadge} (${row.dayFull} ${row.sessLabel})\n${item.assignment.className} (Nhóm ${item.assignment.group}) — ${item.assignment.subject}\nPhòng: ${item.effectiveRoom || 'Chưa xếp'}${item.isRoomOverride ? ' (đổi phòng riêng chặng này)' : ''}${item.isPaired ? `\nĐứng tên HĐ: ${teacherMap[item.assignment.teacherId]?.name || item.assignment.teacherId}` : ''}\nBấm để mở sửa phân công`}
+                                    title={`${weekBadge} (${row.dayFull} ${row.sessLabel})\n${item.assignment.className} (Nhóm ${item.assignment.group}) — ${item.assignment.subject}\nPhòng: ${item.effectiveRoom || 'Chưa xếp'}${item.isRoomOverride ? ' (đổi phòng riêng chặng này)' : ''}${coLabel ? `\nĐồng giảng nối tiếp: ${coLabel}` : ''}${item.isPaired && !coLabel ? `\nĐứng tên HĐ: ${teacherMap[item.assignment.teacherId]?.name || item.assignment.teacherId}` : ''}\nBấm để mở sửa phân công`}
                                     className={`w-full text-left rounded-md border transition hover:brightness-95 cursor-pointer leading-tight overflow-hidden ${
                                       fitMode ? 'px-1.5 py-1' : 'p-1.5 rounded-lg'
                                     } ${
@@ -555,8 +575,13 @@ export default function TeacherScheduleGridModal({
                                         </span>
                                       )}
                                     </div>
-                                    <div className="text-[9.5px] font-medium truncate mt-0.5">
-                                      {item.assignment.subject}
+                                    <div className="text-[9.5px] font-medium truncate mt-0.5 flex items-center gap-1">
+                                      <span className="truncate">{item.assignment.subject}</span>
+                                      {coLabel && (
+                                        <span className="shrink-0 px-1 py-0 rounded bg-violet-600 text-white text-[8px] font-bold">
+                                          ĐG
+                                        </span>
+                                      )}
                                     </div>
                                     {(run.span > 1 || !fitMode) && (
                                       <div className="flex items-center justify-between gap-1 text-[8.5px] opacity-75 mt-0.5">

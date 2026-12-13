@@ -436,7 +436,7 @@ export function detectConflicts(assignments, teachers) {
       // Skip split teaching of exact same class + group + subject
       if (
         a.className === b.className &&
-        a.group === b.group &&
+        Number(a.group) === Number(b.group) &&
         a.subject.trim().toLowerCase() === b.subject.trim().toLowerCase()
       ) {
         continue;

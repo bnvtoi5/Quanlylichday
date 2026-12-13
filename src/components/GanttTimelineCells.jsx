@@ -169,19 +169,30 @@ export function GanttTimelineRowCells({
               ? Math.min(1, Number(seg.endFrac))
               : 1;
 
+          const spanCols = Math.max(0.15, endW - startW + endFrac - startFrac);
           const leftPct = ((startW - 1 + startFrac) / totalCols) * 100;
-          const spanPct = Math.max(
-            (0.4 / totalCols) * 100,
-            ((endW - startW + endFrac - startFrac) / totalCols) * 100
-          );
+          const spanPct = (spanCols / totalCols) * 100;
 
+          const isHandoffEnd = endFrac < 0.999;
+          const isHandoffStart = startFrac > 0.001;
           const isLastSeg = idx === lastNormalIdx;
+          const isUltraNarrow =
+            spanCols < 0.92 ||
+            (spanCols <= 1.01 && isLastSeg && (seg.label || '').length > 5);
+          const canFloatRight = endW <= totalCols - 3;
           const showMergeBadge =
             showRemainderHints && isLastSeg && remainderInfo?.kind === 'merge_last';
 
-          const handoffNote = seg.handoffWeek
-            ? `\nChuyển giao đồng giảng trong Tuần ${seg.handoffWeek} (nối sát, không dư buổi)`
-            : '';
+          const weekOffset = weeks?.[0]
+            ? (weeks[0].displayWeek ?? weeks[0].weekNum) - weeks[0].weekNum
+            : 0;
+          const dispStart = Number(seg.startWeek) + weekOffset;
+          const dispEnd = Number(seg.endWeek) + weekOffset;
+
+          const handoffNote =
+            seg.handoffWeek || isHandoffStart || isHandoffEnd
+              ? `\nĐồng giảng nối tiếp trong Tuần ${(seg.handoffWeek ? Number(seg.handoffWeek) : isHandoffStart ? Number(seg.startWeek) : Number(seg.endWeek)) + weekOffset} (không trùng lịch, không dư buổi)`
+              : '';
           const segRoomNote = seg.room ? `\nPhòng riêng chặng này: ${seg.room}` : '';
           const segSlotNote = seg.slot ? ` · Buổi: ${seg.slot}` : '';
 
@@ -198,29 +209,66 @@ export function GanttTimelineRowCells({
                 : 'top-1/2 bottom-0'
               : 'top-0.5 bottom-0.5';
 
-          const weekOffset = weeks?.[0]
-            ? (weeks[0].displayWeek ?? weeks[0].weekNum) - weeks[0].weekNum
-            : 0;
-          const dispStart = Number(seg.startWeek) + weekOffset;
-          const dispEnd = Number(seg.endWeek) + weekOffset;
+          const seamClass = [
+            isHandoffEnd ? 'rounded-r-none border-r-2 border-r-violet-600' : '',
+            isHandoffStart ? 'rounded-l-none border-l-2 border-l-violet-600' : '',
+          ]
+            .filter(Boolean)
+            .join(' ');
+
+          const tooltipText = showMergeBadge
+            ? `Tuần ${dispStart} → Tuần ${dispEnd}: ${seg.label}${segSlotNote}${segRoomNote}\n${remainderInfo.tooltip}`
+            : `Tuần ${dispStart} → Tuần ${dispEnd}: ${seg.label}${segSlotNote}${segRoomNote}${handoffNote}`;
+
+          if (isUltraNarrow) {
+            return (
+              <React.Fragment key={idx}>
+                <button
+                  type="button"
+                  onClick={onClickBar}
+                  title={tooltipText}
+                  style={{
+                    left: `calc(${leftPct}% + 0.5px)`,
+                    width: `calc(${spanPct}% - 1px)`,
+                  }}
+                  className={`absolute ${stackPosClass} rounded-[3px] border-b-2 border transition-all hover:brightness-95 cursor-pointer ${barStyle} ${seamClass}`}
+                />
+                <button
+                  type="button"
+                  onClick={onClickBar}
+                  title={tooltipText}
+                  style={
+                    canFloatRight
+                      ? { left: `calc(${leftPct + spanPct}% + 2px)` }
+                      : { right: `calc(${100 - leftPct}% + 2px)` }
+                  }
+                  className="absolute top-0.5 bottom-0.5 z-10 inline-flex items-center gap-0.5 px-1 rounded bg-white/95 border border-violet-300 text-violet-900 text-[8.5px] font-extrabold leading-none whitespace-nowrap shadow-2xs hover:bg-violet-50 cursor-pointer"
+                >
+                  <span>{seg.label}</span>
+                  {isHandoffEnd ? (
+                    <span className="text-violet-600">⇢</span>
+                  ) : isLastSeg ? (
+                    <span className="text-[7.5px] opacity-80">▶</span>
+                  ) : null}
+                </button>
+              </React.Fragment>
+            );
+          }
 
           return (
             <button
               key={idx}
               type="button"
               onClick={onClickBar}
-              title={
-                showMergeBadge
-                  ? `Tuần ${dispStart} → Tuần ${dispEnd}: ${seg.label}${segSlotNote}${segRoomNote}\n${remainderInfo.tooltip}`
-                  : `Tuần ${dispStart} → Tuần ${dispEnd}: ${seg.label}${segSlotNote}${segRoomNote}${handoffNote}`
-              }
+              title={tooltipText}
               style={{
-                left: `calc(${leftPct}% + 1px)`,
-                width: `calc(${spanPct}% - 2px)`,
+                left: `calc(${leftPct}% + 0.5px)`,
+                width: `calc(${spanPct}% - 1px)`,
               }}
-              className={`absolute ${stackPosClass} rounded-[3px] border-b-2 border px-1 flex items-center justify-between gap-0.5 text-[9.5px] font-bold leading-none transition-all hover:brightness-95 hover:shadow-sm cursor-pointer overflow-hidden whitespace-nowrap ${barStyle}`}
+              className={`absolute ${stackPosClass} rounded-[3px] border-b-2 border px-1 flex items-center justify-between gap-0.5 text-[9.5px] font-bold leading-none transition-all hover:brightness-95 hover:shadow-sm cursor-pointer overflow-hidden whitespace-nowrap ${barStyle} ${seamClass}`}
             >
               <span className="truncate">
+                {isHandoffStart && <span className="text-violet-700 mr-0.5">⇢</span>}
                 {seg.label}
                 {seg.room ? ` [${seg.room}]` : ''}
               </span>
@@ -242,6 +290,9 @@ export function GanttTimelineRowCells({
         Object.entries(remainderInfo?.disruptions?.markersByWeek || {}).map(([wkStr, items]) => {
           const wk = Number(wkStr);
           if (wk < 1 || wk > totalCols || !items.length) return null;
+          const weekOffset = weeks?.[0]
+            ? (weeks[0].displayWeek ?? weeks[0].weekNum) - weeks[0].weekNum
+            : 0;
           const hasUnmadeAbsence = items.some((x) => x.kind === 'absence');
           const hasHoliday = items.some((x) => x.kind === 'holiday');
           const dotColor = hasUnmadeAbsence
@@ -255,7 +306,7 @@ export function GanttTimelineRowCells({
               key={`mk-${wk}`}
               type="button"
               onClick={onClickBar}
-              title={`Tuần ${wk}:\n${items.map((x) => '• ' + x.text).join('\n')}`}
+              title={`Tuần ${wk + weekOffset}:\n${items.map((x) => '• ' + x.text).join('\n')}`}
               style={{ left: `calc(${centerPct}% - 4px)` }}
               className={`no-print absolute top-0.5 w-2 h-2 rounded-full ring-1 z-10 cursor-pointer ${dotColor}`}
             />

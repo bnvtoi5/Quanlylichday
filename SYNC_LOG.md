@@ -1,4 +1,14 @@
-﻿## [2026-12-12 09:40] Kiểm định & sửa lỗi kỹ thuật bản HK2 11.12.26 (của máy kia)
+﻿## [2026-12-13 11:50] Sửa giao diện môn đồng giảng trên Web App, nâng khóa cache HK2 (`v12 → v13`) & sửa ghi chú `T24–T29`
+- **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
+- **Đã hoàn tất:**
+  1. `src/App.jsx`: tăng `STORAGE_KEY_MAP.HK2` từ `v12 → v13` để mọi trình duyệt tự nạp bản đã khôi phục `startFrac` đồng giảng (hết dính trùng cache cũ ở `LTMT24` T30 và `QTM25 N2` T39).
+  2. `src/components/GanttTimelineCells.jsx`: tách ranh giới đồng giảng bằng đường nối tím nét nổi (`⇢`), đưa nhãn thanh hẹp (`10G ⇢`, `1T x 12G = 12G ▶`) nổi rõ bên cạnh để không bị cắt/chồng chữ, và cộng đúng `weekOffset` vào tooltip nghỉ lễ/chuyển giao.
+  3. `src/components/TeacherScheduleGridModal.jsx` & `src/utils/calendar.js`: gắn nhãn `ĐG` (Đồng giảng nối tiếp) kèm tên đầy đủ 2 GV trên lưới lịch dạy GV (không báo trùng đỏ hay nuốt mất GV thứ 2); chuẩn hóa so sánh nhóm `Number(a.group) === Number(b.group)` trong `detectConflicts`.
+  4. `src/data/hk2Data.json`: sửa 1 ghi chú cũ `T24–T32 → T24–T29` ở `hk2-asgn-043` (`LTMT26 N2 · CTDL`), xuất lại `KHGV_HK2_2026-2027_KHOA_CNTT_CHUAN 11.12.26.xlsx`, đồng bộ thư mục local & đẩy GitHub/Vercel.
+
+---
+
+## [2026-12-12 09:40] Kiểm định & sửa lỗi kỹ thuật bản HK2 11.12.26 (của máy kia)
 - **Nguồn cập nhật:** Máy chính (`Làm KHGV`) — giữ nguyên toàn bộ khung lịch K24/K25/K26 của máy kia.
 - **Đã sửa:**
   1. Khôi phục `startFrac` cho 2 cặp đồng giảng bị mất khi xếp lại: `hk2-asgn-002` (LTMT24 LTQL, Thông nối sau Ái 10G ở T30, `startFrac 0.42`) và `hk2-asgn-030` (QTM25 N2 CN Mạng KD, Hải nối sau Bảo 10G ở T39, `startFrac 0.833`) → hết trùng lịch ảo, tải T.Ái/T.Hải về `36G/tuần`.
