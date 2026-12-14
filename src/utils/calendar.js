@@ -1166,13 +1166,153 @@ export function autoAssignRooms(assignments, rooms, { mode = 'empty_only' } = {}
 }
 
 /**
- * Compute exact teaching progress (taughtHours / totalHours / percent / state) for an assignment as of `currentWeek`.
- * Supports ONLY 2 user-facing modes:
- *  - 'unscheduled': dashed-border mode (even if weeks are planned, treated as 0% not yet scheduled/started)
- *  - 'auto' (any non-unscheduled, non-transfer status): auto-calculates exact hours taught through `currentWeek`,
- *    accounting for multi-segments, mid-week handoffs, +1->5t merge, +2/+3 spillover, school day-offs & unmade-up absences!
+ * Return 1-based calendar week number for a given JS Date (or null if outside semester range).
  */
-export function computeAssignmentProgress(assignment, currentWeek, calendar) {
+export function getWeekNumForDate(date, calendar) {
+  if (!(date instanceof Date) || Number.isNaN(date.getTime()) || !calendar?.startDate) return null;
+  const start = parseISODate(calendar.startDate);
+  const localMid = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  const diffDays = Math.round((localMid.getTime() - start.getTime()) / 86400000);
+  if (diffDays < 0) return null;
+  const wk = Math.floor(diffDays / 7) + 1;
+  const maxW = Number(calendar.totalWeeks || 26);
+  return wk >= 1 && wk <= maxW ? wk : null;
+}
+
+/**
+ * If currentWeek equals today's real calendar week, returns today's ISO date ('YYYY-MM-DD')
+ * so intra-week progress only counts teaching days <= today. Otherwise returns null (full week).
+ */
+export function getAutoAsOfDateForWeek(currentWeek, calendar, now = new Date()) {
+  const cw = Number(currentWeek);
+  if (!cw || cw <= 0) return null;
+  const todayWk = getWeekNumForDate(now, calendar);
+  if (todayWk === cw) {
+    return toISODate(now);
+  }
+  return null;
+}
+
+/**
+ * Compute fraction (0..1) of a course's teaching load in `weekNum` completed as of `asOfDateISO`.
+ * Rule: inclusive by calendar day ("cứ vào ngày thì coi như xong": weekday <= asOfDayOfWeek).
+ */
+export function getWeekProgressFractionByDate(assignment, weekNum, calendar, asOfDateISO) {
+  if (!asOfDateISO || !calendar?.startDate) return 1;
+  const weekMonday = addDays(parseISODate(calendar.startDate), (weekNum - 1) * 7);
+  const asOfDt = parseISODate(asOfDateISO);
+  const diffFromMon = Math.round((asOfDt.getTime() - weekMonday.getTime()) / 86400000);
+  if (diffFromMon < 0) return 0;
+  if (diffFromMon >= 6) return 1; // Sunday or later -> entire Mon-Sat week finished
+
+  const asOfDayOfWeek = diffFromMon + 2; // 2=Mon .. 7=Sat
+
+  const segs = (assignment.segments || []).filter((s) => !s.isTransfer);
+  const activeSeg =
+    segs.find((s) => weekNum >= Number(s.startWeek) && weekNum <= Number(s.endWeek)) ||
+    segs[segs.length - 1];
+  const slotStr = activeSeg?.slot || assignment.scheduleSlot || '';
+  const slotSet = parseScheduleSlots(slotStr);
+
+  if (slotSet.size > 0) {
+    const wkDayOffs = (calendar?.dayOffs || []).filter((d) => Number(d.week) === weekNum);
+    const activeSlots = [...slotSet].filter((s) => {
+      const sess = s[0];
+      const day = Number(s.slice(1));
+      if (day < 2 || day > 7) return false;
+      return !wkDayOffs.some(
+        (d) => Number(d.day) === day && (d.session === 'SC' || d.session === sess)
+      );
+    });
+    const slotsToUse = activeSlots.length > 0 ? activeSlots : [...slotSet];
+    const doneCount = slotsToUse.filter((s) => Number(s.slice(1)) <= asOfDayOfWeek).length;
+    return slotsToUse.length > 0 ? doneCount / slotsToUse.length : 1;
+  }
+
+  // Fallback when no scheduleSlot is specified: linear Mon(2)..Sat(7)
+  return Math.min(1, Math.max(0, (asOfDayOfWeek - 1) / 6));
+}
+
+/**
+ * Lightweight end-date metadata for an assignment (no recursion into computeAssignmentProgress).
+ */
+function getAssignmentEndDateMeta(assignment, calendar) {
+  if (!assignment || assignment.status === 'transfer' || assignment.status === 'unscheduled') {
+    return null;
+  }
+  const segs = (assignment.segments || []).filter((s) => !s.isTransfer);
+  if (!segs.length) return null;
+
+  const remInfo = getRemainderInfo(assignment, calendar);
+  let endWeek = Math.max(...segs.map((s) => Number(s.endWeek) || 0));
+
+  const whMap = assignment.weeklyHours;
+  if (whMap && typeof whMap === 'object' && Object.keys(whMap).length > 0) {
+    const positiveWeeks = Object.entries(whMap)
+      .filter(([, hrs]) => (Number(hrs) || 0) > 0)
+      .map(([wk]) => Number(wk))
+      .filter((wk) => !Number.isNaN(wk));
+    if (positiveWeeks.length > 0) {
+      endWeek = Math.max(endWeek, Math.max(...positiveWeeks));
+    }
+  } else if (remInfo.kind === 'next_week' && remInfo.spilloverWeek > endWeek) {
+    endWeek = remInfo.spilloverWeek;
+  }
+
+  if (endWeek <= 0) return null;
+
+  const lastSeg = [...segs].sort((a, b) => (Number(b.endWeek) || 0) - (Number(a.endWeek) || 0))[0];
+  const slotStr = lastSeg?.slot || assignment.scheduleSlot || '';
+  const slotSet = parseScheduleSlots(slotStr);
+
+  const endWeekDayOffs = (calendar?.dayOffs || []).filter((d) => Number(d.week) === endWeek);
+  const activeDays = [];
+  for (const s of slotSet) {
+    const sess = s[0];
+    const day = Number(s.slice(1));
+    if (day < 2 || day > 7) continue;
+    const blocked = endWeekDayOffs.some(
+      (d) => Number(d.day) === day && (d.session === 'SC' || d.session === sess)
+    );
+    if (!blocked) activeDays.push(day);
+  }
+
+  let endDayOfWeek = 7; // Default Thứ 7
+  if (activeDays.length > 0) {
+    endDayOfWeek = Math.max(...activeDays);
+  } else if (slotSet.size > 0) {
+    const allDays = [...slotSet].map((s) => Number(s.slice(1))).filter((d) => d >= 2 && d <= 7);
+    if (allDays.length > 0) endDayOfWeek = Math.max(...allDays);
+  }
+
+  const calStart = parseISODate(calendar?.startDate || '2026-09-07');
+  const weekMonday = addDays(calStart, (endWeek - 1) * 7);
+  const endDate = addDays(weekMonday, endDayOfWeek - 2);
+  const endDateISO = toISODate(endDate);
+  const weekOffset = Number(calendar?.weekNumberOffset) || 0;
+  const displayEndWeek = endWeek + weekOffset;
+
+  return {
+    endWeek,
+    displayEndWeek,
+    endDayOfWeek,
+    dayShort: `T${endDayOfWeek}`,
+    endDate,
+    endDateISO,
+    endDateShort: formatShortDate(endDate),
+    endDateFull: formatFullDate(endDate),
+  };
+}
+
+/**
+ * Compute exact teaching progress (taughtHours / totalHours / percent / state) for an assignment
+ * as of `currentWeek` and optional real calendar date `asOfDate`:
+ *  - `asOfDate === undefined`: automatically cuts by today's local date when `currentWeek === today's week`
+ *    (inclusive by calendar day: entering a teaching day counts that day as taught).
+ *  - `asOfDate === null`: explicitly calculates through the end of `currentWeek` (full week).
+ *  - `asOfDate === 'YYYY-MM-DD'`: explicitly calculates through that exact date.
+ */
+export function computeAssignmentProgress(assignment, currentWeek, calendar, asOfDate = undefined) {
   const totalHours =
     Math.round(((Number(assignment.theoryHours) || 0) + (Number(assignment.practiceHours) || 0)) * 100) / 100;
 
@@ -1184,6 +1324,7 @@ export function computeAssignmentProgress(assignment, currentWeek, calendar) {
       taughtHours: 0,
       remainingHours: totalHours,
       percent: 0,
+      asOfDateISO: null,
     };
   }
 
@@ -1195,6 +1336,7 @@ export function computeAssignmentProgress(assignment, currentWeek, calendar) {
       taughtHours: 0,
       remainingHours: totalHours,
       percent: 0,
+      asOfDateISO: null,
     };
   }
 
@@ -1207,6 +1349,7 @@ export function computeAssignmentProgress(assignment, currentWeek, calendar) {
       taughtHours: 0,
       remainingHours: totalHours,
       percent: 0,
+      asOfDateISO: null,
     };
   }
 
@@ -1221,11 +1364,30 @@ export function computeAssignmentProgress(assignment, currentWeek, calendar) {
       percent: 0,
       disruptions: getCourseDisruptions(assignment, calendar),
       remInfo: getRemainderInfo(assignment, calendar),
+      asOfDateISO: null,
     };
   }
+
+  const effectiveAsOfISO =
+    asOfDate === undefined
+      ? getAutoAsOfDateForWeek(cw, calendar)
+      : asOfDate || null;
+
   const disruptions = getCourseDisruptions(assignment, calendar);
   const remInfo = getRemainderInfo(assignment, calendar);
-  const maxEndWeek = Math.max(...segs.map((s) => Number(s.endWeek) || 0));
+  const endMeta = getAssignmentEndDateMeta(assignment, calendar);
+  const maxEndWeek = endMeta ? endMeta.endWeek : Math.max(...segs.map((s) => Number(s.endWeek) || 0));
+
+  const cwFrac = effectiveAsOfISO
+    ? getWeekProgressFractionByDate(assignment, cw, calendar, effectiveAsOfISO)
+    : 1;
+
+  let cwAsOfDay = 7;
+  if (effectiveAsOfISO && calendar?.startDate) {
+    const wkMon = addDays(parseISODate(calendar.startDate), (cw - 1) * 7);
+    const diff = Math.round((parseISODate(effectiveAsOfISO).getTime() - wkMon.getTime()) / 86400000);
+    cwAsOfDay = diff < 0 ? 1 : Math.min(7, diff + 2);
+  }
 
   let rawTaught = 0;
 
@@ -1238,10 +1400,11 @@ export function computeAssignmentProgress(assignment, currentWeek, calendar) {
       const wk = Number(wkKey);
       const hrs = Number(hrsVal) || 0;
       sumAll += hrs;
-      if (wk <= cw) sumSoFar += hrs;
+      if (wk < cw) sumSoFar += hrs;
+      else if (wk === cw) sumSoFar += hrs * cwFrac;
     }
     if (sumAll > totalHours && sumAll > 0) {
-      // Scale proportionally (handles co-teaching splits or +4G portal variance so 100% is reached ONLY at maxEndWeek)
+      // Scale proportionally (handles co-teaching splits or +4G portal variance so 100% is reached ONLY on/after endDate)
       rawTaught = (sumSoFar / sumAll) * totalHours;
     } else {
       // Keep exact hours when scheduled hours <= totalHours (honestly reflects under-scheduled courses like 28/60G)
@@ -1263,14 +1426,15 @@ export function computeAssignmentProgress(assignment, currentWeek, calendar) {
 
       if (cw < seg.startWeek) continue;
       if (seg.exactHours != null) {
-        if (cw >= seg.endWeek) {
+        if (cw > seg.endWeek || (cw === seg.endWeek && cwFrac >= 1)) {
           rawTaught += Number(seg.exactHours) || 0;
         } else {
           let acc = 0;
-          for (let w = seg.startWeek; w <= cw; w++) {
+          for (let w = seg.startWeek; w <= Math.min(seg.endWeek, cw); w++) {
             if (isHolidayWeek(w, calendar)) continue;
             const sFrac = w === seg.startWeek ? Number(seg.startFrac) || 0 : 0;
-            acc += (1 - sFrac) * hpw;
+            const wMult = w === cw ? cwFrac : 1;
+            acc += (1 - sFrac) * hpw * wMult;
           }
           rawTaught += Math.min(Number(seg.exactHours) || 0, acc);
         }
@@ -1278,35 +1442,38 @@ export function computeAssignmentProgress(assignment, currentWeek, calendar) {
         const capWeek = Math.min(seg.endWeek, cw);
         let taughtWeeks = 0;
         for (let w = seg.startWeek; w <= capWeek; w++) {
-          if (!isHolidayWeek(w, calendar)) taughtWeeks++;
+          if (isHolidayWeek(w, calendar)) continue;
+          taughtWeeks += w === cw ? cwFrac : 1;
         }
         rawTaught += taughtWeeks * hpw;
       }
     }
 
-    // Subtract holiday hits & unmade-up absences that already occurred on or before currentWeek
+    // Subtract holiday hits & unmade-up absences that already occurred on or before currentWeek / asOfDate
     const lostSoFar =
       disruptions.holidayHits
-        .filter((h) => h.week <= cw)
+        .filter((h) => h.week < cw || (h.week === cw && (!effectiveAsOfISO || Number(h.day) <= cwAsOfDay)))
         .reduce((s, h) => s + h.hours, 0) +
       disruptions.unmadeUpAbsences
-        .filter((a) => Number(a.week) <= cw)
+        .filter((a) => Number(a.week) < cw || (Number(a.week) === cw && cwFrac >= 1))
         .reduce((s, a) => s + (Number(a.hours) || 4), 0);
 
     rawTaught = Math.max(0, rawTaught - lostSoFar);
     const effectivePlannedTotal = Math.max(0, totalPlannedRaw - disruptions.totalMissedHours);
 
     // If planned Gantt hours exceed totalHours (e.g. co-teaching split or skipped weeks),
-    // scale proportionally so a course NEVER hits 100% before reaching its final week!
+    // scale proportionally so a course NEVER hits 100% before reaching its final day!
     if (effectivePlannedTotal > totalHours && effectivePlannedTotal > 0) {
       rawTaught = (rawTaught / effectivePlannedTotal) * totalHours;
     } else {
-      // If +1t->5t merged into final session and we've reached finalWeek, add that +1h so it hits exact 100%
-      if (remInfo.kind === 'merge_last' && cw >= remInfo.finalWeek) {
+      const reachedFinal =
+        cw > remInfo.finalWeek || (cw === remInfo.finalWeek && cwFrac >= 1);
+      if (remInfo.kind === 'merge_last' && reachedFinal) {
         rawTaught += remInfo.remainder;
       }
-      // If spillover week has been reached, add spillover hours
-      if (remInfo.kind === 'next_week' && cw >= remInfo.spilloverWeek) {
+      const reachedSpill =
+        cw > remInfo.spilloverWeek || (cw === remInfo.spilloverWeek && cwFrac >= 1);
+      if (remInfo.kind === 'next_week' && reachedSpill) {
         rawTaught += remInfo.remainder;
       }
     }
@@ -1316,15 +1483,20 @@ export function computeAssignmentProgress(assignment, currentWeek, calendar) {
   let remainingHours = Math.max(0, Math.round((totalHours - taughtHours) * 10) / 10);
   let percent = totalHours > 0 ? Math.min(100, Math.round((taughtHours / totalHours) * 100)) : 0;
 
-  // Hard invariant guard: if the course still has future weeks beyond currentWeek, NEVER show 100% / completed!
-  if (cw < maxEndWeek && percent >= 100) {
+  // Hard invariant guard: if the course still has future weeks OR future teaching days beyond asOfDate,
+  // NEVER show 100% / completed!
+  const isBeforeEnd =
+    cw < maxEndWeek ||
+    (Boolean(effectiveAsOfISO) && Boolean(endMeta?.endDateISO) && effectiveAsOfISO < endMeta.endDateISO);
+
+  if (isBeforeEnd && percent >= 100) {
     percent = 99;
     taughtHours = Math.min(taughtHours, Math.max(0, Math.round((totalHours - 1) * 10) / 10));
     remainingHours = Math.max(1, Math.round((totalHours - taughtHours) * 10) / 10);
   }
 
   let state = 'upcoming';
-  if (cw >= maxEndWeek && (percent >= 100 || remainingHours <= 0)) state = 'completed';
+  if (!isBeforeEnd && (percent >= 100 || remainingHours <= 0)) state = 'completed';
   else if (taughtHours > 0) state = 'in_progress';
 
   return {
@@ -1336,6 +1508,7 @@ export function computeAssignmentProgress(assignment, currentWeek, calendar) {
     percent,
     disruptions,
     remInfo,
+    asOfDateISO: effectiveAsOfISO,
   };
 }
 
@@ -1374,76 +1547,15 @@ export function isActiveInWeek(assignment, weekNum, calendar) {
  * Uses last active week (from weeklyHours or segments + spillover) and last teaching weekday in that week.
  */
 export function getAssignmentCompletionInfo(assignment, calendar) {
-  if (!assignment || assignment.status === 'transfer' || assignment.status === 'unscheduled') {
-    return null;
-  }
-  const segs = (assignment.segments || []).filter((s) => !s.isTransfer);
-  if (!segs.length) return null;
+  const meta = getAssignmentEndDateMeta(assignment, calendar);
+  if (!meta) return null;
 
-  const remInfo = getRemainderInfo(assignment, calendar);
-  let endWeek = Math.max(...segs.map((s) => Number(s.endWeek) || 0));
-
-  const whMap = assignment.weeklyHours;
-  if (whMap && typeof whMap === 'object' && Object.keys(whMap).length > 0) {
-    const positiveWeeks = Object.entries(whMap)
-      .filter(([, hrs]) => (Number(hrs) || 0) > 0)
-      .map(([wk]) => Number(wk))
-      .filter((wk) => !Number.isNaN(wk));
-    if (positiveWeeks.length > 0) {
-      endWeek = Math.max(endWeek, Math.max(...positiveWeeks));
-    }
-  } else if (remInfo.kind === 'next_week' && remInfo.spilloverWeek > endWeek) {
-    endWeek = remInfo.spilloverWeek;
-  }
-
-  if (endWeek <= 0) return null;
-
-  // Find last active segment to extract weekday of final session
-  const lastSeg = [...segs].sort((a, b) => (Number(b.endWeek) || 0) - (Number(a.endWeek) || 0))[0];
-  const slotStr = lastSeg?.slot || assignment.scheduleSlot || '';
-  const slotSet = parseScheduleSlots(slotStr);
-
-  // Exclude whole-day school holidays on endWeek if any
-  const endWeekDayOffs = (calendar?.dayOffs || []).filter((d) => Number(d.week) === endWeek);
-  const activeDays = [];
-  for (const s of slotSet) {
-    const sess = s[0];
-    const day = Number(s.slice(1));
-    if (day < 2 || day > 7) continue;
-    const blocked = endWeekDayOffs.some(
-      (d) => Number(d.day) === day && (d.session === 'SC' || d.session === sess)
-    );
-    if (!blocked) activeDays.push(day);
-  }
-
-  let endDayOfWeek = 7; // Default Thứ 7 (conservative end of teaching week)
-  if (activeDays.length > 0) {
-    endDayOfWeek = Math.max(...activeDays);
-  } else if (slotSet.size > 0) {
-    const allDays = [...slotSet].map((s) => Number(s.slice(1))).filter((d) => d >= 2 && d <= 7);
-    if (allDays.length > 0) endDayOfWeek = Math.max(...allDays);
-  }
-
-  const calStart = parseISODate(calendar?.startDate || '2026-09-07');
-  const weekMonday = addDays(calStart, (endWeek - 1) * 7);
-  const endDate = addDays(weekMonday, endDayOfWeek - 2);
-  const endDateISO = toISODate(endDate);
-  const weekOffset = Number(calendar?.weekNumberOffset) || 0;
-  const displayEndWeek = endWeek + weekOffset;
-
-  // Check whether this course actually reaches 100% by endWeek (flags under-scheduled courses honestly)
-  const projectedProg = computeAssignmentProgress(assignment, endWeek, calendar);
+  // Explicitly pass `null` as 4th arg so we evaluate end-of-endWeek (unclipped by today's date)
+  const projectedProg = computeAssignmentProgress(assignment, meta.endWeek, calendar, null);
   const reachesFull100 = projectedProg.percent >= 100;
 
   return {
-    endWeek,
-    displayEndWeek,
-    endDayOfWeek,
-    dayShort: `T${endDayOfWeek}`,
-    endDate,
-    endDateISO,
-    endDateShort: formatShortDate(endDate),
-    endDateFull: formatFullDate(endDate),
+    ...meta,
     reachesFull100,
     projectedFinalPercent: projectedProg.percent,
   };

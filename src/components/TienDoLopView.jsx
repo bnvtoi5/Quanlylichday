@@ -22,6 +22,7 @@ import {
   formatAssignmentSlotDisplay,
   formatFullDate,
   formatShortDate,
+  getAutoAsOfDateForWeek,
   getRemainderInfo,
   parseISODate,
   toISODate,
@@ -65,6 +66,10 @@ export default function TienDoLopView({
   const currentWeek = data.meta.currentWeek == null ? 1 : Number(data.meta.currentWeek);
   const weekOffset = Number(data.calendar?.weekNumberOffset) || 0;
   const displayCurrentWeek = currentWeek === 0 ? 0 : currentWeek + weekOffset;
+  const autoTodayISO = useMemo(
+    () => getAutoAsOfDateForWeek(currentWeek, data.calendar),
+    [currentWeek, data.calendar]
+  );
 
   const cutoffPresets = useMemo(() => {
     const baseStart = parseISODate(data.calendar?.startDate || '2026-09-07');
@@ -399,7 +404,10 @@ export default function TienDoLopView({
             )}
           </div>
           <span className="text-[11px] text-violet-700 italic">
-            Nhãn % tiến độ giữ nguyên thực tế theo Tuần {displayCurrentWeek}
+            Nhãn % tiến độ giữ nguyên thực tế theo{' '}
+            {autoTodayISO
+              ? `ngày ${formatFullDate(parseISODate(autoTodayISO))} (Tuần ${displayCurrentWeek})`
+              : `Tuần ${displayCurrentWeek}`}
           </span>
         </div>
       )}
@@ -409,7 +417,9 @@ export default function TienDoLopView({
         <div className="no-print flex flex-wrap items-center justify-between gap-2 px-1 text-xs">
           <div className="flex flex-wrap items-center gap-3">
             <span className="text-slate-500 font-medium">
-              Tự động theo Tuần {data.meta.currentWeek} (bấm ô môn để chuyển Tự động ↔ Chưa lên lịch):
+              {autoTodayISO
+                ? `Tự động theo ngày ${formatFullDate(parseISODate(autoTodayISO))} · Tuần ${displayCurrentWeek} (bấm ô môn để chuyển Tự động ↔ Chưa lên lịch):`
+                : `Tự động theo Tuần ${displayCurrentWeek} (bấm ô môn để chuyển Tự động ↔ Chưa lên lịch):`}
             </span>
             <span className="inline-flex items-center gap-1">
               <span className="w-4 h-3 rounded bg-emerald-200 border-l-2 border-emerald-600 inline-block" />

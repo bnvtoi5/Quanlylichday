@@ -1,4 +1,14 @@
-﻿## [2026-12-14 10:42] Thêm bộ sắp xếp (Sort) môn dự kiến đạt `100%` trước ngày kiểm tra (giữ nguyên nhãn `%` tiến độ thực tế)
+﻿## [2026-12-14 10:56] Tự động cắt tiến độ theo **ngày thực tế trong tuần** (vào ngày dạy mới tính xong, không nhảy `100%` sớm cho các buổi chưa tới)
+- **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
+- **Đã hoàn tất:**
+  1. **Nâng cấp `computeAssignmentProgress()` (`src/utils/calendar.js`):** Thêm `getWeekNumForDate()`, `getAutoAsOfDateForWeek()`, `getWeekProgressFractionByDate()`. Khi tuần đang xem trùng với tuần lịch thực tế hôm nay (VD Thứ 2 `14/12/2026` thuộc `T15`), hệ thống tự cắt theo ngày (`<= hôm nay`, cứ vào ngày dạy coi như xong, không cần chia theo buổi) và khóa cứng không cho nhảy `100%` trước ngày dạy buổi cuối.
+  2. **Khắc phục triệt để 6 môn kết thúc T5–T7 Tuần 15:** Tại Thứ 2 `14/12`, 6 môn (`SQL 85%`, `KTLT 93%`, `Mos 93%`, `CSDL 96%`, `Lắp ráp N1–N2 98%`) giữ đúng phần trăm thực tế, chỉ tự nhảy `100%` khi bước sang đúng ngày dạy buổi cuối (`17/12`, `18/12`, `19/12`), và tự nổi lên đầu ở nhóm **`Sắp 100% trước 21/12`** khi bật Sort theo ngày kiểm tra.
+  3. **Giao diện minh bạch (`DeanDashboard.jsx`, `TienDoLopView.jsx`):** Hiển thị rõ *"Hôm nay (Thứ 2, 14/12/2026) · trong Tuần 15"* kèm nút 1 chạm `Xem hết Tuần 15` ↔ `Về hôm nay`; khi bấm `‹ ›` sang tuần khác vẫn tính trọn tuần bình thường.
+  4. **Kiểm định & đồng bộ:** `npm run build` sạch `0 lỗi` & `git push origin main`.
+
+---
+
+## [2026-12-14 10:42] Thêm bộ sắp xếp (Sort) môn dự kiến đạt `100%` trước ngày kiểm tra (giữ nguyên nhãn `%` tiến độ thực tế)
 - **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
 - **Đã hoàn tất:**
   1. **Tiện ích tính ngày kết thúc & phân nhóm mốc ngày (`src/utils/calendar.js`):** Thêm `toISODate()`, `getAssignmentCompletionInfo()` (tính chính xác ngày kết thúc theo tuần cuối + thứ cuối trong lịch giảng, trừ ngày nghỉ lễ, đồng thời kiểm tra `reachesFull100` để không báo nhầm môn thiếu giờ), `classifyAssignmentByCutoff()`, và `compareByCutoff()`. **Tuyệt đối không làm thay đổi `prog.percent` hay trạng thái `%` thực tế.**

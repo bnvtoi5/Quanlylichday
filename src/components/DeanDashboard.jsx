@@ -29,6 +29,7 @@ import {
   detectConflicts,
   formatFullDate,
   formatShortDate,
+  getAutoAsOfDateForWeek,
   parseISODate,
   toISODate,
 } from '../utils/calendar';
@@ -75,6 +76,7 @@ export default function DeanDashboard({
   const [stateFilter, setStateFilter] = useState('ALL'); // ALL | completed | in_progress | unscheduled | upcoming
   const [cutoffDate, setCutoffDate] = useState(''); // 'YYYY-MM-DD' — sort/filter courses finishing 100% before this date (NEVER alters % labels!)
   const [cutoffMode, setCutoffMode] = useState('sort'); // 'sort' | 'only_soon' | 'only_before'
+  const [useFullCurrentWeek, setUseFullCurrentWeek] = useState(false); // false = auto-cut by today's real date inside current week
   const [expandedIds, setExpandedIds] = useState(() => new Set());
 
   const currentWeek = data.meta.currentWeek == null ? 1 : Number(data.meta.currentWeek);
@@ -82,6 +84,19 @@ export default function DeanDashboard({
   const displayCurrentWeek = currentWeek === 0 ? 0 : currentWeek + weekOffset;
   const { weeks } = useMemo(() => buildWeeks(data.calendar), [data.calendar]);
   const weekInfo = currentWeek === 0 ? null : weeks.find((w) => w.weekNum === currentWeek) || weeks[0];
+
+  const autoTodayISO = useMemo(
+    () => getAutoAsOfDateForWeek(currentWeek, data.calendar),
+    [currentWeek, data.calendar]
+  );
+  const effectiveAsOfISO = autoTodayISO && !useFullCurrentWeek ? autoTodayISO : null;
+  const effectiveAsOfLabel = useMemo(() => {
+    if (!effectiveAsOfISO) return '';
+    const dt = parseISODate(effectiveAsOfISO);
+    const dow = dt.getDay();
+    const dayName = dow === 0 ? 'Chủ nhật' : `Thứ ${dow + 1}`;
+    return `${dayName}, ${formatFullDate(dt)}`;
+  }, [effectiveAsOfISO]);
 
   // Quick cutoff date presets (Monday of next week, +2 weeks, end of semester)
   const cutoffPresets = useMemo(() => {
@@ -125,11 +140,11 @@ export default function DeanDashboard({
           shortName: a.teacherId,
           type: 'hop_dong',
         };
-        const prog = computeAssignmentProgress(a, currentWeek, data.calendar);
+        const prog = computeAssignmentProgress(a, currentWeek, data.calendar, effectiveAsOfISO);
         const cutoff = classifyAssignmentByCutoff(a, prog, data.calendar, cutoffDate);
         return { assignment: a, teacher, prog, cutoff };
       });
-  }, [data.assignments, teacherMap, currentWeek, data.calendar, cutoffDate]);
+  }, [data.assignments, teacherMap, currentWeek, data.calendar, effectiveAsOfISO, cutoffDate]);
 
   // Summary counts for the selected cutoff date
   const cutoffStats = useMemo(() => {
@@ -395,8 +410,37 @@ export default function DeanDashboard({
                 </>
               ) : weekInfo ? (
                 <>
-                  Thống kê tự động tính đến hết <strong className="text-white">Tuần {displayCurrentWeek}</strong> (Thứ 2{' '}
-                  {formatFullDate(weekInfo.start)} – Thứ 7 {formatFullDate(weekInfo.end)})
+                  {effectiveAsOfISO ? (
+                    <>
+                      Thống kê tính theo ngày thực tế:{' '}
+                      <strong className="text-emerald-300">Hôm nay ({effectiveAsOfLabel})</strong> · trong Tuần{' '}
+                      {displayCurrentWeek} ({formatShortDate(weekInfo.start)} – {formatShortDate(weekInfo.end)})
+                      <button
+                        type="button"
+                        onClick={() => setUseFullCurrentWeek(true)}
+                        className="ml-2 px-2 py-0.5 rounded bg-white/15 hover:bg-white/25 text-indigo-100 border border-white/20 text-[11px] font-semibold transition cursor-pointer"
+                      >
+                        Xem hết Tuần {displayCurrentWeek}
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      Thống kê tự động tính đến hết{' '}
+                      <strong className="text-white">Tuần {displayCurrentWeek}</strong> (Thứ 2{' '}
+                      {formatFullDate(weekInfo.start)} –{' '}
+                      {Number(data.calendar?.weekEndOffsetDays) === 6 ? 'Chủ nhật' : 'Thứ 7'}{' '}
+                      {formatFullDate(weekInfo.end)})
+                      {autoTodayISO && (
+                        <button
+                          type="button"
+                          onClick={() => setUseFullCurrentWeek(false)}
+                          className="ml-2 px-2 py-0.5 rounded bg-emerald-500/25 hover:bg-emerald-500/40 text-emerald-200 border border-emerald-400/40 text-[11px] font-semibold transition cursor-pointer"
+                        >
+                          Về hôm nay ({formatShortDate(parseISODate(autoTodayISO))})
+                        </button>
+                      )}
+                    </>
+                  )}
                   {weekInfo.holiday && (
                     <span className="ml-2 px-2 py-0.5 rounded bg-orange-500/25 text-orange-200 border border-orange-400/40 text-xs font-semibold">
                       {weekInfo.holiday.label}
@@ -759,7 +803,11 @@ export default function DeanDashboard({
                 </span>
               )}
               <span className="text-[10.5px] text-slate-500 italic">
-                (Nhãn % giữ nguyên theo Tuần {displayCurrentWeek})
+                (Nhãn % giữ nguyên theo{' '}
+                {effectiveAsOfISO
+                  ? `ngày ${formatShortDate(parseISODate(effectiveAsOfISO))}`
+                  : `Tuần ${displayCurrentWeek}`}
+                )
               </span>
             </div>
           ) : (
