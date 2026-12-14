@@ -5,6 +5,7 @@ import {
   computeTeacherWorkload,
   formatAssignmentSlotDisplay,
   formatFullDate,
+  getRealTeacherShortName,
 } from './calendar.js';
 
 const FONT_NAME = 'Times New Roman';
@@ -385,8 +386,9 @@ function buildTienDoLopSheet(wb, data) {
 
       const weekOffset = Number(data.calendar?.weekNumberOffset) || 0;
       const slotDisplay = formatAssignmentSlotDisplay(a, weekOffset);
+      const realTeacherShort = getRealTeacherShortName(a, teacherMap);
       ws.getCell(r, rightStart).value = hrs;
-      ws.getCell(r, rightStart + 2).value = teacher?.shortName || a.originalTeacherShort || '';
+      ws.getCell(r, rightStart + 2).value = realTeacherShort;
       ws.getCell(r, rightStart + 3).value = slotDisplay;
       ws.getCell(r, rightStart + 4).value = a.changeNote || '';
       for (let i = 0; i < 5; i++) {
@@ -538,6 +540,7 @@ function buildBatchSheet(wb, data, batch) {
 
       const weekOffset = Number(data.calendar?.weekNumberOffset) || 0;
       const slotDisplay = formatAssignmentSlotDisplay(a, weekOffset);
+      const realTeacherShort = getRealTeacherShortName(a, teacherMap);
       if (isCoHuu) {
         ws.getCell(r, rightStart + 2).value = hrs;
         ws.getCell(r, rightStart + 8).value = a.changeNote || '';
@@ -545,14 +548,14 @@ function buildBatchSheet(wb, data, batch) {
       } else {
         ws.getCell(r, rightStart + 1).value = hrs;
         ws.getCell(r, rightStart + 3).value = a.changeNote || '';
-        ws.getCell(r, rightStart + 4).value = slotDisplay;
+        ws.getCell(r, rightStart + 4).value = realTeacherShort;
         ws.getCell(r, rightStart + 5).value = slotDisplay;
       }
 
       for (let i = 0; i < rightHeaders.length; i++) {
         const cell = ws.getCell(r, rightStart + i);
         cell.border = thinBorder;
-        const isSlotCol = isCoHuu ? i === 9 : (i === 4 || i === 5);
+        const isSlotCol = isCoHuu ? i === 9 : i === 5;
         cell.font = { name: FONT_NAME, size: isSlotCol && slotDisplay.includes('\n') ? 8.5 : 9 };
         cell.alignment = { horizontal: 'center', vertical: 'middle', wrapText: true };
       }

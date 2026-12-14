@@ -1542,6 +1542,30 @@ export function isActiveInWeek(assignment, weekNum, calendar) {
   return getWeekActivityType(assignment, weekNum, calendar) !== null;
 }
 
+const STAND_IN_REAL_MAP = {
+  'nguyen-cao-thong': 'le-quang-ai',
+  'vo-trieu-bao': 'tran-dao-minh-hai',
+  'do-van-thien': 'bui-duc-tuan',
+  'tran-van-dai': 'nguyen-tan-duc',
+};
+
+/**
+ * Return the short name of the REAL teaching lecturer (e.g. "T.Ái", "T.Lộc", "T.Học", "T.Hải", "T.Tuấn", "T.Đức")
+ * for the "GV DẠY" column on both Web UI and Excel exports, resolving stand-in contract holders like T.Huy / T.Thông / T.Bảo.
+ */
+export function getRealTeacherShortName(assignment, teacherMap) {
+  if (!assignment) return '';
+  if (assignment.realTeacherId && teacherMap?.[assignment.realTeacherId]?.shortName) {
+    return teacherMap[assignment.realTeacherId].shortName;
+  }
+  const nominal = teacherMap?.[assignment.teacherId];
+  const mappedRealId = nominal?.realTeacherId || STAND_IN_REAL_MAP[assignment.teacherId];
+  if (mappedRealId && teacherMap?.[mappedRealId]?.shortName) {
+    return teacherMap[mappedRealId].shortName;
+  }
+  return nominal?.shortName || assignment.originalTeacherShort || '';
+}
+
 /**
  * Compute exact projected completion date of an assignment (WITHOUT changing its current progress %).
  * Uses last active week (from weeklyHours or segments + spillover) and last teaching weekday in that week.

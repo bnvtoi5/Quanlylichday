@@ -23,6 +23,7 @@ import {
   formatFullDate,
   formatShortDate,
   getAutoAsOfDateForWeek,
+  getRealTeacherShortName,
   getRemainderInfo,
   parseISODate,
   toISODate,
@@ -655,8 +656,8 @@ export default function TienDoLopView({
                             className="text-center text-slate-400 bg-white"
                           />
                         )}
-                        <td className="text-center text-slate-700 whitespace-nowrap px-0.5">
-                          {teacher?.shortName || a.originalTeacherShort || ''}
+                        <td className="text-center text-slate-700 font-medium whitespace-nowrap px-0.5">
+                          {getRealTeacherShortName(a, teacherMap)}
                         </td>
                         <td className="text-center font-semibold text-indigo-700 whitespace-pre-line leading-tight text-[10.5px] px-1">
                           <div>

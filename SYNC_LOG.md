@@ -1,4 +1,16 @@
-﻿## [2026-12-14 11:20] San tải & kéo sớm về trước TVH cho **Học – Lộc – Tuyết Anh** (và bảng tên **Nguyễn Gia Huy**) · Tăng phòng TH lên `57/71` (`80.3%`) (`HK2 v21 → v22`)
+﻿## [2026-12-14 11:55] Sửa cột **`GV DẠY`** trên Web & Excel hiện đúng **GV thực dạy** (`T.Ái / T.Hải / T.Tuấn / T.Đức / T.Lộc / T.Học` thay vì tên đứng tên `T.Huy / T.Thông / T.Bảo / T.Thiện / T.Đại`)
+- **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
+- **Nguyên nhân lỗi:**
+  1. Cột `GV DẠY` ở `TIẾN ĐỘ LỚP` (`excelExport.js` & `TienDoLopView.jsx`) trước đây lấy `teacher.shortName` (tên đứng tên hợp đồng) trước nên hiện `T.Thông, T.Thiện, T.Huy, T.Đại, T.Bảo` thay vì người thực dạy như mẫu HK1 gốc.
+  2. Cột `GV DẠY` ở sheet `KH GV Hợp đồng` (`excelExport.js` & `TeacherPlanView.jsx`) trước đây bị in trùng chuỗi buổi học `TIẾN ĐỘ ĐT` thay vì tên người thực dạy.
+- **Đã hoàn tất:**
+  1. Thêm hàm chuẩn `getRealTeacherShortName()` (`src/utils/calendar.js`) ưu tiên `assignment.realTeacherId` và bảng quy đổi đứng tên (`T.Thông → T.Ái`, `T.Bảo → T.Hải`, `T.Thiện → T.Tuấn`, `T.Đại → T.Đức`, `T.Huy → T.Lộc / T.Học / T.Ái`), đồng thời vẫn giữ đúng tên GV mới cho các ca thay GV (`isTeacherChanged`).
+  2. Áp dụng đồng bộ vào `excelExport.js` (cả `TIEN DO LOP` lẫn `KH GV Hợp đồng`), `TienDoLopView.jsx`, `TeacherPlanView.jsx`, và chuẩn hóa 2 dòng `originalTeacherShort` trong `hk2Data.json`.
+  3. Xuất lại Excel chuẩn (`0 lỗi`), kiểm tra trực tiếp bằng `openpyxl` xác nhận **0 tên đứng tên sót lại ở cột `GV DẠY`**, đồng bộ MD5 cả 3 file HK2, `npm run build` & `git push origin main`.
+
+---
+
+## [2026-12-14 11:20] San tải & kéo sớm về trước TVH cho **Học – Lộc – Tuyết Anh** (và bảng tên **Nguyễn Gia Huy**) · Tăng phòng TH lên `57/71` (`80.3%`) (`HK2 v21 → v22`)
 - **Nguồn cập nhật:** Máy chính (`Làm KHGV`) — xử lý triệt để phản ánh Trưởng khoa về tình trạng rỗng đầu/giữa kỳ rồi dồn nặng cuối kỳ của 3 thầy cô Học, Lộc, Tuyết Anh.
 - **Đã hoàn tất:**
   1. **T. Lê Phạm Bá Học (`T.Học` + 2 môn `T.Huy` thực dạy):** Đưa `QTM26 N2 PTTK` (`P.2.6`) sang `T30–T35` và kéo `LTMT26 N2 CSDL` (`P.4.4`) lên bắt đầu từ `T30–T37 S7` (`8T x 4G - 4G lễ = 28G`) + `T39–T42 C4,5,6` (`48G`) → **hạ đỉnh thực dạy `40G → 32G/tuần`**, hết hẳn tuần trống `0G` (`T30–31`) và `LTMT26 N2` giảm đỉnh `48G → 40–44G`.

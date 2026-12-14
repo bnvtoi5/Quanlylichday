@@ -1844,7 +1844,7 @@
       "room": "4.4",
       "teacherId": "nguyen-gia-huy",
       "realTeacherId": "le-pham-ba-hoc",
-      "originalTeacherShort": "T.Huy",
+      "originalTeacherShort": "T.Học",
       "scheduleSlot": "C6,7",
       "teacherAvailableSlot": "C6,7",
       "segments": [
@@ -2173,7 +2173,7 @@
       "room": "3.6",
       "teacherId": "nguyen-gia-huy",
       "realTeacherId": "le-quang-ai",
-      "originalTeacherShort": "T.Huy",
+      "originalTeacherShort": "T.Ái",
       "scheduleSlot": "S5,6,7",
       "teacherAvailableSlot": "S5,6,7",
       "segments": [
