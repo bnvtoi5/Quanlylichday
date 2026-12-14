@@ -1,4 +1,14 @@
-﻿## [2026-12-14 09:55] Đồng bộ lịch thực tế HK1 2026–2027 lên Web từ bảng `lichtest` cổng ĐT (`HK1 v4 → v5`)
+﻿## [2026-12-14 10:22] Chuyển `QTM26TH` sang khung `SC2,3 + S4` trước TVH · Cắt bỏ hẳn `P.3.9` (chỉ còn 2 phòng LT: `4.4, 3.8`), 0 đứt quãng, 0 chẻ khúc (`HK2 v20 → v21`)
+- **Nguồn cập nhật:** Máy chính (`Làm KHGV`) — áp dụng khung mới sau khi xin được `QTM26TH N1–2` học full Thứ 2, 3 và Sáng 4 trước TVH (`LTMT26, CNTT26` và 8 lớp ngoài khoa giữ nguyên `S5; SC6,7` trước TVH).
+- **Đã hoàn tất:**
+  1. **Cắt bỏ hoàn toàn phòng `P.3.9` (`3 phòng LT → 2 phòng LT`):** Toàn HK2 chỉ còn mượn đúng **`P.4.4` (7 môn)** và **`P.3.8` (8 môn)** = **`15/71` môn**; **6 phòng máy TH của Khoa** gánh tới **`56/71` môn (`78.9%`)** (`3.4: 12`, `2.6: 11`, `4.5: 10`, `3.5: 10`, `3.7: 7`, `3.6: 6`).
+  2. **Tận dụng 6 tuần trống `T24–T29` (`SC2,3 + S4`) cho `QTM26TH`:** Đưa `8/10` môn `QTM26TH` lên học trước TVH trên `P.3.5` & `P.2.6` (`0` dính lễ, `6/10` môn xong gọn 1 chặng trước `T35`).
+  3. **Dọn sạch `0 đứt quãng` & `0 chẻ khúc cùng giai đoạn`:** Khắc phục triệt để 1 ca đứt quãng cũ (`CNTT26 N2 CSDL`) và cả 4 ca chẻ khúc cũ (`035, 036, 056, 073`) → 100% môn chạy mượt.
+  4. **Kiểm định & đồng bộ:** Đạt **12/12 audit độc lập (`0 lỗi`) + 5/5 `verify_and_export` (`0 lỗi`)**, đồng bộ MD5 cả 3 file HK2 vào `khgv-files/02_HK2_CHOT/` & `PHAN_CONG_HK2_26-27/03_KHGV_DAU_RA/`, nâng `STORAGE_KEY_MAP.HK2` (`v20 → v21`), `npm run build` & `git push origin main`.
+
+---
+
+## [2026-12-14 09:55] Đồng bộ lịch thực tế HK1 2026–2027 lên Web từ bảng `lichtest` cổng ĐT (`HK1 v4 → v5`)
 - **Nguồn cập nhật:** Máy chính (`Làm KHGV`) — đối chiếu toàn bộ 56 dòng CNTT trong file `lichtest` (`T1: 07/09–13/09` → `T20: 18/01–24/01`).
 - **Đã hoàn tất:**
   1. **Mốc tuần & ngày tuần HK1 (`initialData.json`):** Cập nhật `currentWeek: 14 → 15` (`14/12–20/12`) và `weekEndOffsetDays: 6` (Thứ 2–Chủ nhật khớp cổng web trường).

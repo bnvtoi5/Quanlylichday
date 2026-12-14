@@ -1327,7 +1327,7 @@
       "theoryHours": 30,
       "practiceHours": 45,
       "roomType": "LT",
-      "room": "3.9",
+      "room": "4.4",
       "teacherId": "hoang-van-nhan",
       "realTeacherId": "hoang-van-nhan",
       "originalTeacherShort": "T.Nhân",
@@ -1347,7 +1347,7 @@
       "status": "auto",
       "activeInProgress": true,
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Chuyển từ P.3.9 sang P.4.4 (bỏ hẳn P.3.9)",
       "batchId": "hop-dong-chinh",
       "supersededByBatchId": null,
       "curriculumTag": "CTĐT K2022"
@@ -1767,8 +1767,8 @@
       "teacherId": "nguyen-tan-duc",
       "realTeacherId": "nguyen-tan-duc",
       "originalTeacherShort": "T.Đức",
-      "scheduleSlot": "S2,3; C2",
-      "teacherAvailableSlot": "S2,3; C2",
+      "scheduleSlot": "S2,3,4",
+      "teacherAvailableSlot": "S2,3,4",
       "segments": [
         {
           "startWeek": 16,
@@ -1776,14 +1776,14 @@
           "weeks": 5,
           "hoursPerWeek": 12,
           "label": "5T x 12G = 60G",
-          "slot": "S2,3; C2"
+          "slot": "S2,3,4"
         }
       ],
       "absences": [],
       "status": "auto",
       "activeInProgress": true,
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Đưa vào phòng TH P.3.5 (1 chặng gọn)",
       "batchId": "co-huu-chinh",
       "supersededByBatchId": null,
       "curriculumTag": "CTĐT K2026"
@@ -1798,12 +1798,12 @@
       "theoryHours": 30,
       "practiceHours": 30,
       "roomType": "LT",
-      "room": "3.9",
+      "room": "4.4",
       "teacherId": "nguyen-tan-duc",
       "realTeacherId": "nguyen-tan-duc",
       "originalTeacherShort": "T.Đức",
-      "scheduleSlot": "S5,6 → C5",
-      "teacherAvailableSlot": "S5,6 → C5",
+      "scheduleSlot": "S5,6 → S5",
+      "teacherAvailableSlot": "S5,6 → S5",
       "segments": [
         {
           "startWeek": 7,
@@ -1819,14 +1819,14 @@
           "weeks": 1,
           "hoursPerWeek": 4,
           "label": "1T x 4G = 4G",
-          "slot": "C5"
+          "slot": "S5"
         }
       ],
       "absences": [],
       "status": "auto",
       "activeInProgress": true,
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Bỏ P.3.9 sang P.4.4, đã bù 8G lễ, nối T39 xong gọn",
       "batchId": "co-huu-chinh",
       "supersededByBatchId": null,
       "curriculumTag": "CTĐT K2026"
@@ -1841,7 +1841,7 @@
       "theoryHours": 15,
       "practiceHours": 45,
       "roomType": "LT",
-      "room": "3.9",
+      "room": "4.4",
       "teacherId": "nguyen-gia-huy",
       "realTeacherId": "le-pham-ba-hoc",
       "originalTeacherShort": "T.Huy",
@@ -1861,7 +1861,7 @@
       "status": "auto",
       "activeInProgress": true,
       "isTeacherChanged": true,
-      "changeNote": "",
+      "changeNote": "Chuyển từ P.3.9 sang P.4.4 (bỏ hẳn P.3.9)",
       "batchId": "hop-dong-chinh",
       "supersededByBatchId": null,
       "curriculumTag": "CTĐT K2026"
@@ -1876,35 +1876,27 @@
       "theoryHours": 15,
       "practiceHours": 45,
       "roomType": "LT",
-      "room": "3.9",
+      "room": "3.8",
       "teacherId": "vo-thi-kim-lien",
       "realTeacherId": "vo-thi-kim-lien",
       "originalTeacherShort": "C.Liên",
-      "scheduleSlot": "SC4,6,7 → C7",
-      "teacherAvailableSlot": "SC4,6,7 → C7",
+      "scheduleSlot": "S4,6; C4",
+      "teacherAvailableSlot": "S4,6; C4",
       "segments": [
         {
           "startWeek": 16,
-          "endWeek": 17,
-          "weeks": 2,
-          "hoursPerWeek": 24,
-          "label": "2T x 24G = 48G",
-          "slot": "SC4,6,7"
-        },
-        {
-          "startWeek": 18,
           "endWeek": 20,
-          "weeks": 3,
-          "hoursPerWeek": 4,
-          "label": "3T x 4G = 12G",
-          "slot": "C7"
+          "weeks": 5,
+          "hoursPerWeek": 12,
+          "label": "5T x 12G = 60G",
+          "slot": "S4,6; C4"
         }
       ],
       "absences": [],
       "status": "auto",
       "activeInProgress": true,
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Bản tối ưu QTM26 T2–3 & S4 (chỉ dùng 2 phòng LT: 4.4, 3.8)",
       "batchId": "hop-dong-chinh",
       "supersededByBatchId": null,
       "curriculumTag": "CTĐT K2026"
@@ -1923,31 +1915,23 @@
       "teacherId": "bui-duc-tuan",
       "realTeacherId": "bui-duc-tuan",
       "originalTeacherShort": "T.Tuấn",
-      "scheduleSlot": "C5,7 → S5,6; C5,7",
-      "teacherAvailableSlot": "C5,7 → S5,6; C5,7",
+      "scheduleSlot": "S5,6,7; C5,6",
+      "teacherAvailableSlot": "S5,6,7; C5,6",
       "segments": [
-        {
-          "startWeek": 16,
-          "endWeek": 16,
-          "weeks": 1,
-          "hoursPerWeek": 8,
-          "label": "1T x 8G = 8G",
-          "slot": "C5,7"
-        },
         {
           "startWeek": 17,
           "endWeek": 20,
           "weeks": 4,
-          "hoursPerWeek": 16,
-          "label": "4T x 16G = 64G",
-          "slot": "S5,6; C5,7"
+          "hoursPerWeek": 20,
+          "label": "4T x 20G = 80G",
+          "slot": "S5,6,7; C5,6"
         }
       ],
       "absences": [],
       "status": "auto",
       "activeInProgress": true,
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Gộp gọn 1 chặng 4T sau TVH (0 chẻ khúc)",
       "batchId": "co-huu-chinh",
       "supersededByBatchId": null,
       "curriculumTag": "CTĐT K2026"
@@ -2001,8 +1985,8 @@
       "teacherId": "le-pham-ba-hoc",
       "realTeacherId": "le-pham-ba-hoc",
       "originalTeacherShort": "T.Học",
-      "scheduleSlot": "C6,7 → S4,7; C3,4,6",
-      "teacherAvailableSlot": "C6,7 → S4,7; C3,4,6",
+      "scheduleSlot": "C6,7 → C2,3",
+      "teacherAvailableSlot": "C6,7 → C2,3",
       "segments": [
         {
           "startWeek": 9,
@@ -2014,18 +1998,18 @@
         },
         {
           "startWeek": 16,
-          "endWeek": 17,
-          "weeks": 2,
-          "hoursPerWeek": 20,
-          "label": "2T x 20G = 40G",
-          "slot": "S4,7; C3,4,6"
+          "endWeek": 20,
+          "weeks": 5,
+          "hoursPerWeek": 8,
+          "label": "5T x 8G = 40G",
+          "slot": "C2,3"
         }
       ],
       "absences": [],
       "status": "auto",
       "activeInProgress": true,
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Đã bù 12G lễ, nối tiếp ngay T39",
       "batchId": "co-huu-chinh",
       "supersededByBatchId": null,
       "curriculumTag": "CTĐT K2026"
@@ -2040,27 +2024,27 @@
       "theoryHours": 30,
       "practiceHours": 45,
       "roomType": "LT",
-      "room": "3.9",
+      "room": "4.4",
       "teacherId": "le-pham-ba-hoc",
       "realTeacherId": "le-pham-ba-hoc",
       "originalTeacherShort": "T.Học",
-      "scheduleSlot": "S4,6,7; C4,5,6",
-      "teacherAvailableSlot": "S4,6,7; C4,5,6",
+      "scheduleSlot": "S5,7; C5,6,7",
+      "teacherAvailableSlot": "S5,7; C5,6,7",
       "segments": [
         {
-          "startWeek": 18,
+          "startWeek": 17,
           "endWeek": 20,
-          "weeks": 3,
-          "hoursPerWeek": 24,
-          "label": "3T x 24G = 72G",
-          "slot": "S4,6,7; C4,5,6"
+          "weeks": 4,
+          "hoursPerWeek": 20,
+          "label": "4T x 20G = 80G",
+          "slot": "S5,7; C5,6,7"
         }
       ],
       "absences": [],
       "status": "auto",
       "activeInProgress": true,
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Bản tối ưu QTM26 T2–3 & S4 (chỉ dùng 2 phòng LT: 4.4, 3.8)",
       "batchId": "co-huu-chinh",
       "supersededByBatchId": null,
       "curriculumTag": "CTĐT K2026"
@@ -2163,7 +2147,7 @@
       "status": "auto",
       "activeInProgress": true,
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Đã bù 12G lễ",
       "batchId": "hop-dong-chinh",
       "supersededByBatchId": null,
       "curriculumTag": "CTĐT K2026"
@@ -2217,8 +2201,8 @@
       "teacherId": "nguyen-gia-huy",
       "realTeacherId": "nguyen-thanh-loc",
       "originalTeacherShort": "T.Lộc",
-      "scheduleSlot": "S2; C2,3",
-      "teacherAvailableSlot": "S2; C2,3",
+      "scheduleSlot": "S5; C5,6",
+      "teacherAvailableSlot": "S5; C5,6",
       "segments": [
         {
           "startWeek": 16,
@@ -2226,14 +2210,14 @@
           "weeks": 5,
           "hoursPerWeek": 12,
           "label": "5T x 12G = 60G",
-          "slot": "S2; C2,3"
+          "slot": "S5; C5,6"
         }
       ],
       "absences": [],
       "status": "auto",
       "activeInProgress": true,
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Bản tối ưu QTM26 T2–3 & S4 (chỉ dùng 2 phòng LT: 4.4, 3.8)",
       "batchId": "hop-dong-chinh",
       "supersededByBatchId": null,
       "curriculumTag": "CTĐT K2026"
@@ -2252,31 +2236,23 @@
       "teacherId": "nguyen-gia-huy",
       "realTeacherId": "le-pham-ba-hoc",
       "originalTeacherShort": "T.Học",
-      "scheduleSlot": "S5,6 → S3",
-      "teacherAvailableSlot": "S5,6 → S3",
+      "scheduleSlot": "S4,6; C4",
+      "teacherAvailableSlot": "S4,6; C4",
       "segments": [
         {
-          "startWeek": 7,
-          "endWeek": 14,
-          "weeks": 8,
-          "hoursPerWeek": 8,
-          "label": "8T x 8G - 8G lễ = 56G",
-          "slot": "S5,6"
-        },
-        {
           "startWeek": 16,
-          "endWeek": 16,
-          "weeks": 1,
-          "hoursPerWeek": 4,
-          "label": "1T x 4G = 4G",
-          "slot": "S3"
+          "endWeek": 20,
+          "weeks": 5,
+          "hoursPerWeek": 12,
+          "label": "5T x 12G = 60G",
+          "slot": "S4,6; C4"
         }
       ],
       "absences": [],
       "status": "auto",
       "activeInProgress": true,
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Bản tối ưu QTM26 T2–3 & S4 (chỉ dùng 2 phòng LT: 4.4, 3.8)",
       "batchId": "hop-dong-chinh",
       "supersededByBatchId": null,
       "curriculumTag": "CTĐT K2026"
@@ -2295,8 +2271,8 @@
       "teacherId": "vo-thi-kim-lien",
       "realTeacherId": "vo-thi-kim-lien",
       "originalTeacherShort": "C.Liên",
-      "scheduleSlot": "C6,7 → C5",
-      "teacherAvailableSlot": "C6,7 → C5",
+      "scheduleSlot": "C6,7 → S2,7; C7",
+      "teacherAvailableSlot": "C6,7 → S2,7; C7",
       "segments": [
         {
           "startWeek": 7,
@@ -2308,18 +2284,18 @@
         },
         {
           "startWeek": 16,
-          "endWeek": 20,
-          "weeks": 5,
-          "hoursPerWeek": 4,
-          "label": "5T x 4G = 20G",
-          "slot": "C5"
+          "endWeek": 17,
+          "weeks": 2,
+          "hoursPerWeek": 12,
+          "label": "2T x 12G = 24G",
+          "slot": "S2,7; C7"
         }
       ],
       "absences": [],
       "status": "auto",
       "activeInProgress": true,
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Đã bù 12G lễ, nối tiếp ngay T39 (đủ 76G)",
       "batchId": "hop-dong-chinh",
       "supersededByBatchId": null,
       "curriculumTag": "CTĐT K2026"
@@ -2338,8 +2314,8 @@
       "teacherId": "vo-thi-kim-lien",
       "realTeacherId": "vo-thi-kim-lien",
       "originalTeacherShort": "C.Liên",
-      "scheduleSlot": "S7 → S4,5",
-      "teacherAvailableSlot": "S7 → S4,5",
+      "scheduleSlot": "S7 → S5; C2",
+      "teacherAvailableSlot": "S7 → S5; C2",
       "segments": [
         {
           "startWeek": 1,
@@ -2350,19 +2326,19 @@
           "slot": "S7"
         },
         {
-          "startWeek": 18,
-          "endWeek": 20,
+          "startWeek": 16,
+          "endWeek": 18,
           "weeks": 3,
           "hoursPerWeek": 8,
           "label": "3T x 8G = 24G",
-          "slot": "S4,5"
+          "slot": "S5; C2"
         }
       ],
       "absences": [],
       "status": "auto",
       "activeInProgress": true,
       "isTeacherChanged": false,
-      "changeNote": "Đã bù 4G lễ 01/05 (52G + 24G = 76G thực dạy, P.2.6)",
+      "changeNote": "Đã bù 4G lễ, nối tiếp ngay T39 (0 đứt quãng, đủ 76G)",
       "batchId": "hop-dong-chinh",
       "supersededByBatchId": null,
       "curriculumTag": "CTĐT K2026"
@@ -2440,7 +2416,7 @@
       "status": "auto",
       "activeInProgress": true,
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Đã bù 8G lễ, nối tiếp ngay T39",
       "batchId": "hop-dong-chinh",
       "supersededByBatchId": null,
       "curriculumTag": "CTĐT K2026"
@@ -2523,35 +2499,27 @@
       "theoryHours": 15,
       "practiceHours": 15,
       "roomType": "LT",
-      "room": "4.4",
+      "room": "2.6",
       "teacherId": "nguyen-tan-duc",
       "realTeacherId": "nguyen-tan-duc",
       "originalTeacherShort": "T.Đức",
-      "scheduleSlot": "S7 → S5",
-      "teacherAvailableSlot": "S7 → S5",
+      "scheduleSlot": "S5,6",
+      "teacherAvailableSlot": "S5,6",
       "segments": [
         {
-          "startWeek": 11,
-          "endWeek": 14,
+          "startWeek": 1,
+          "endWeek": 4,
           "weeks": 4,
-          "hoursPerWeek": 4,
-          "label": "4T x 4G - 4G lễ = 12G",
-          "slot": "S7"
-        },
-        {
-          "startWeek": 16,
-          "endWeek": 20,
-          "weeks": 5,
-          "hoursPerWeek": 4,
-          "label": "5T x 4G = 20G",
-          "slot": "S5"
+          "hoursPerWeek": 8,
+          "label": "4T x 8G = 32G",
+          "slot": "S5,6"
         }
       ],
       "absences": [],
       "status": "auto",
       "activeInProgress": true,
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Đưa vào phòng TH P.2.6 (1 chặng gọn T24–T27, 0 dính lễ)",
       "batchId": "co-huu-chinh",
       "supersededByBatchId": null,
       "curriculumTag": "CTĐT K2026"
@@ -2586,7 +2554,7 @@
       "status": "auto",
       "activeInProgress": true,
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Giữ phòng TH P.4.5 (1 chặng gọn, đã bù 4G lễ)",
       "batchId": "hop-dong-chinh",
       "supersededByBatchId": null,
       "curriculumTag": "CTĐT K2026"
@@ -2601,27 +2569,27 @@
       "theoryHours": 15,
       "practiceHours": 45,
       "roomType": "LT",
-      "room": "4.4",
+      "room": "3.5",
       "teacherId": "nguyen-thanh-loc",
       "realTeacherId": "nguyen-thanh-loc",
       "originalTeacherShort": "T.Lộc",
-      "scheduleSlot": "S7; C6",
-      "teacherAvailableSlot": "S7; C6",
+      "scheduleSlot": "S2,3,4",
+      "teacherAvailableSlot": "S2,3,4",
       "segments": [
         {
           "startWeek": 1,
-          "endWeek": 8,
-          "weeks": 8,
-          "hoursPerWeek": 8,
-          "label": "8T x 8G = 64G",
-          "slot": "S7; C6"
+          "endWeek": 5,
+          "weeks": 5,
+          "hoursPerWeek": 12,
+          "label": "5T x 12G = 60G",
+          "slot": "S2,3,4"
         }
       ],
       "absences": [],
       "status": "auto",
       "activeInProgress": true,
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "QTM26 học T2–3 & S4 trước TVH (phòng TH, 0 dính lễ)",
       "batchId": "co-huu-chinh",
       "supersededByBatchId": null,
       "curriculumTag": "CTĐT K2026"
@@ -2636,27 +2604,27 @@
       "theoryHours": 15,
       "practiceHours": 45,
       "roomType": "LT",
-      "room": "4.4",
+      "room": "2.6",
       "teacherId": "nguyen-gia-huy",
       "realTeacherId": "nguyen-thanh-loc",
       "originalTeacherShort": "T.Lộc",
-      "scheduleSlot": "S6; C5,7",
-      "teacherAvailableSlot": "S6; C5,7",
+      "scheduleSlot": "C2,3",
+      "teacherAvailableSlot": "C2,3",
       "segments": [
         {
-          "startWeek": 16,
-          "endWeek": 20,
-          "weeks": 5,
-          "hoursPerWeek": 12,
-          "label": "5T x 12G = 60G",
-          "slot": "S6; C5,7"
+          "startWeek": 1,
+          "endWeek": 8,
+          "weeks": 8,
+          "hoursPerWeek": 8,
+          "label": "8T x 8G = 64G",
+          "slot": "C2,3"
         }
       ],
       "absences": [],
       "status": "auto",
       "activeInProgress": true,
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "QTM26 học T2–3 & S4 trước TVH (phòng TH, 0 dính lễ)",
       "batchId": "hop-dong-chinh",
       "supersededByBatchId": null,
       "curriculumTag": "CTĐT K2026"
@@ -2671,35 +2639,27 @@
       "theoryHours": 30,
       "practiceHours": 45,
       "roomType": "LT",
-      "room": "4.4",
+      "room": "3.5",
       "teacherId": "vo-thi-kim-lien",
       "realTeacherId": "vo-thi-kim-lien",
       "originalTeacherShort": "C.Liên",
-      "scheduleSlot": "SC2 → S2,7; C2,3,6",
-      "teacherAvailableSlot": "SC2 → S2,7; C2,3,6",
+      "scheduleSlot": "C2,3",
+      "teacherAvailableSlot": "C2,3",
       "segments": [
         {
-          "startWeek": 16,
-          "endWeek": 17,
-          "weeks": 2,
+          "startWeek": 1,
+          "endWeek": 9,
+          "weeks": 9,
           "hoursPerWeek": 8,
-          "label": "2T x 8G = 16G",
-          "slot": "SC2"
-        },
-        {
-          "startWeek": 18,
-          "endWeek": 20,
-          "weeks": 3,
-          "hoursPerWeek": 20,
-          "label": "3T x 20G = 60G",
-          "slot": "S2,7; C2,3,6"
+          "label": "9T x 8G = 72G",
+          "slot": "C2,3"
         }
       ],
       "absences": [],
       "status": "auto",
       "activeInProgress": true,
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "QTM26 học T2–3 & S4 trước TVH (phòng TH, 0 dính lễ)",
       "batchId": "hop-dong-chinh",
       "supersededByBatchId": null,
       "curriculumTag": "CTĐT K2026"
@@ -2714,35 +2674,35 @@
       "theoryHours": 30,
       "practiceHours": 45,
       "roomType": "LT",
-      "room": "3.9",
+      "room": "3.8",
       "teacherId": "nguyen-thi-tuyet-anh",
       "realTeacherId": "nguyen-thi-tuyet-anh",
       "originalTeacherShort": "C.T.Anh",
-      "scheduleSlot": "C6,7 → SC3",
-      "teacherAvailableSlot": "C6,7 → SC3",
+      "scheduleSlot": "C2,3 → S3; C2,3",
+      "teacherAvailableSlot": "C2,3 → S3; C2,3",
       "segments": [
         {
           "startWeek": 9,
           "endWeek": 14,
           "weeks": 6,
           "hoursPerWeek": 8,
-          "label": "6T x 8G - 12G lễ = 36G",
-          "slot": "C6,7"
+          "label": "6T x 8G = 48G",
+          "slot": "C2,3"
         },
         {
           "startWeek": 16,
-          "endWeek": 20,
-          "weeks": 5,
-          "hoursPerWeek": 8,
-          "label": "5T x 8G = 40G",
-          "slot": "SC3"
+          "endWeek": 17,
+          "weeks": 2,
+          "hoursPerWeek": 12,
+          "label": "2T x 12G = 24G",
+          "slot": "S3; C2,3"
         }
       ],
       "absences": [],
       "status": "auto",
       "activeInProgress": true,
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "QTM26 học T2–3 & S4 trước TVH, nối T39–T40 xong gọn",
       "batchId": "hop-dong-chinh",
       "supersededByBatchId": null,
       "curriculumTag": "CTĐT K2026"
@@ -2761,8 +2721,8 @@
       "teacherId": "nguyen-thi-tuyet-anh",
       "realTeacherId": "nguyen-thi-tuyet-anh",
       "originalTeacherShort": "C.T.Anh",
-      "scheduleSlot": "SC4,5",
-      "teacherAvailableSlot": "SC4,5",
+      "scheduleSlot": "S5,6; C4,5",
+      "teacherAvailableSlot": "S5,6; C4,5",
       "segments": [
         {
           "startWeek": 16,
@@ -2770,14 +2730,14 @@
           "weeks": 5,
           "hoursPerWeek": 16,
           "label": "5T x 16G = 80G",
-          "slot": "SC4,5"
+          "slot": "S5,6; C4,5"
         }
       ],
       "absences": [],
       "status": "auto",
       "activeInProgress": true,
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Phòng TH P.3.5, 1 chặng gọn",
       "batchId": "hop-dong-chinh",
       "supersededByBatchId": null,
       "curriculumTag": "CTĐT K2026"
@@ -2796,23 +2756,23 @@
       "teacherId": "nguyen-thi-tuyet-anh",
       "realTeacherId": "nguyen-thi-tuyet-anh",
       "originalTeacherShort": "C.T.Anh",
-      "scheduleSlot": "S5,6; C7",
-      "teacherAvailableSlot": "S5,6; C7",
+      "scheduleSlot": "S2,3,4",
+      "teacherAvailableSlot": "S2,3,4",
       "segments": [
         {
-          "startWeek": 1,
-          "endWeek": 6,
+          "startWeek": 7,
+          "endWeek": 12,
           "weeks": 6,
           "hoursPerWeek": 12,
           "label": "6T x 12G = 72G",
-          "slot": "S5,6; C7"
+          "slot": "S2,3,4"
         }
       ],
       "absences": [],
       "status": "auto",
       "activeInProgress": true,
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "QTM26 học T2–3 & S4 trước TVH (phòng TH, 0 dính lễ)",
       "batchId": "hop-dong-chinh",
       "supersededByBatchId": null,
       "curriculumTag": "CTĐT K2026"
@@ -2827,35 +2787,35 @@
       "theoryHours": 30,
       "practiceHours": 45,
       "roomType": "LT",
-      "room": "3.8",
+      "room": "4.4",
       "teacherId": "hoang-van-nhan",
       "realTeacherId": "hoang-van-nhan",
       "originalTeacherShort": "T.Nhân",
-      "scheduleSlot": "S5,6,7 → S3,6; C7",
-      "teacherAvailableSlot": "S5,6,7 → S3,6; C7",
+      "scheduleSlot": "S2,3,4; C2,3 → S2,7; C7",
+      "teacherAvailableSlot": "S2,3,4; C2,3 → S2,7; C7",
       "segments": [
         {
-          "startWeek": 14,
+          "startWeek": 12,
           "endWeek": 14,
-          "weeks": 1,
-          "hoursPerWeek": 12,
-          "label": "1T x 12G = 12G",
-          "slot": "S5,6,7"
+          "weeks": 3,
+          "hoursPerWeek": 20,
+          "label": "3T x 20G = 60G",
+          "slot": "S2,3,4; C2,3"
         },
         {
           "startWeek": 16,
-          "endWeek": 20,
-          "weeks": 5,
+          "endWeek": 16,
+          "weeks": 1,
           "hoursPerWeek": 12,
-          "label": "5T x 12G = 60G",
-          "slot": "S3,6; C7"
+          "label": "1T x 12G = 12G",
+          "slot": "S2,7; C7"
         }
       ],
       "absences": [],
       "status": "auto",
       "activeInProgress": true,
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "QTM26 học T2–3 & S4 trước TVH, nối T39 xong gọn",
       "batchId": "hop-dong-chinh",
       "supersededByBatchId": null,
       "curriculumTag": "CTĐT K2026"
@@ -2870,35 +2830,27 @@
       "theoryHours": 30,
       "practiceHours": 45,
       "roomType": "LT",
-      "room": "3.9",
+      "room": "2.6",
       "teacherId": "le-pham-ba-hoc",
       "realTeacherId": "le-pham-ba-hoc",
       "originalTeacherShort": "T.Học",
-      "scheduleSlot": "S7 → S2,5; C2",
-      "teacherAvailableSlot": "S7 → S2,5; C2",
+      "scheduleSlot": "S2,3,4",
+      "teacherAvailableSlot": "S2,3,4",
       "segments": [
         {
-          "startWeek": 10,
-          "endWeek": 14,
-          "weeks": 5,
-          "hoursPerWeek": 4,
-          "label": "5T x 4G - 4G lễ = 16G",
-          "slot": "S7"
-        },
-        {
-          "startWeek": 16,
-          "endWeek": 20,
-          "weeks": 5,
+          "startWeek": 1,
+          "endWeek": 6,
+          "weeks": 6,
           "hoursPerWeek": 12,
-          "label": "5T x 12G = 60G",
-          "slot": "S2,5; C2"
+          "label": "6T x 12G = 72G",
+          "slot": "S2,3,4"
         }
       ],
       "absences": [],
       "status": "auto",
       "activeInProgress": true,
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "QTM26 học T2–3 & S4 trước TVH (phòng TH, 0 dính lễ)",
       "batchId": "co-huu-chinh",
       "supersededByBatchId": null,
       "curriculumTag": "CTĐT K2026"
@@ -2913,27 +2865,27 @@
       "theoryHours": 30,
       "practiceHours": 45,
       "roomType": "LT",
-      "room": "4.4",
+      "room": "3.5",
       "teacherId": "nguyen-thanh-loc",
       "realTeacherId": "nguyen-thanh-loc",
       "originalTeacherShort": "T.Lộc",
-      "scheduleSlot": "S5,6; C7",
-      "teacherAvailableSlot": "S5,6; C7",
+      "scheduleSlot": "S2,3,4",
+      "teacherAvailableSlot": "S2,3,4",
       "segments": [
         {
-          "startWeek": 1,
-          "endWeek": 6,
+          "startWeek": 6,
+          "endWeek": 11,
           "weeks": 6,
           "hoursPerWeek": 12,
           "label": "6T x 12G = 72G",
-          "slot": "S5,6; C7"
+          "slot": "S2,3,4"
         }
       ],
       "absences": [],
       "status": "auto",
       "activeInProgress": true,
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "QTM26 học T2–3 & S4 trước TVH (phòng TH, 0 dính lễ)",
       "batchId": "co-huu-chinh",
       "supersededByBatchId": null,
       "curriculumTag": "CTĐT K2026"
@@ -2952,23 +2904,23 @@
       "teacherId": "nguyen-gia-huy",
       "realTeacherId": "nguyen-thanh-loc",
       "originalTeacherShort": "T.Lộc",
-      "scheduleSlot": "S4,7; C4,6",
-      "teacherAvailableSlot": "S4,7; C4,6",
+      "scheduleSlot": "SC2,3,7",
+      "teacherAvailableSlot": "SC2,3,7",
       "segments": [
         {
-          "startWeek": 16,
+          "startWeek": 18,
           "endWeek": 20,
-          "weeks": 5,
-          "hoursPerWeek": 16,
-          "label": "5T x 16G = 80G",
-          "slot": "S4,7; C4,6"
+          "weeks": 3,
+          "hoursPerWeek": 24,
+          "label": "3T x 24G = 72G",
+          "slot": "SC2,3,7"
         }
       ],
       "absences": [],
       "status": "auto",
       "activeInProgress": true,
       "isTeacherChanged": false,
-      "changeNote": "",
+      "changeNote": "Bản tối ưu QTM26 T2–3 & S4 (chỉ dùng 2 phòng LT: 4.4, 3.8)",
       "batchId": "hop-dong-chinh",
       "supersededByBatchId": null,
       "curriculumTag": "CTĐT K2026"
@@ -3073,7 +3025,7 @@
       "status": "auto",
       "activeInProgress": true,
       "isTeacherChanged": true,
-      "changeNote": "",
+      "changeNote": "Đã bù 12G lễ",
       "batchId": "hop-dong-chinh",
       "supersededByBatchId": null,
       "curriculumTag": "CTĐT K2026"
@@ -3143,7 +3095,7 @@
       "status": "auto",
       "activeInProgress": true,
       "isTeacherChanged": false,
-      "changeNote": "Đã bù 8G lễ, gọt gọn 13T (44G thực dạy, xong T36)",
+      "changeNote": "Đã bù 8G lễ, gọn 13T",
       "batchId": "hop-dong-chinh",
       "supersededByBatchId": null,
       "curriculumTag": "CTĐT K2026"
@@ -3248,7 +3200,7 @@
       "status": "auto",
       "activeInProgress": true,
       "isTeacherChanged": false,
-      "changeNote": "Đã bù 12G lễ, gọt gọn 7T (44G thực dạy, xong T36)",
+      "changeNote": "Đã bù 12G lễ, gọn 7T",
       "batchId": "hop-dong-chinh",
       "supersededByBatchId": null,
       "curriculumTag": "CTĐT K2026"
@@ -3302,31 +3254,23 @@
       "teacherId": "nguyen-thanh-tuan",
       "realTeacherId": "nguyen-thanh-tuan",
       "originalTeacherShort": "T.Th.Tuấn",
-      "scheduleSlot": "S2,3; C4,5 → SC2; S3; C4",
-      "teacherAvailableSlot": "S2,3; C4,5 → SC2; S3; C4",
+      "scheduleSlot": "S2,3,4; C4",
+      "teacherAvailableSlot": "S2,3,4; C4",
       "segments": [
         {
           "startWeek": 18,
-          "endWeek": 18,
-          "weeks": 1,
-          "hoursPerWeek": 16,
-          "label": "1T x 16G = 16G",
-          "slot": "S2,3; C4,5"
-        },
-        {
-          "startWeek": 19,
           "endWeek": 20,
-          "weeks": 2,
+          "weeks": 3,
           "hoursPerWeek": 16,
-          "label": "2T x 16G = 32G",
-          "slot": "SC2; S3; C4"
+          "label": "3T x 16G = 48G",
+          "slot": "S2,3,4; C4"
         }
       ],
       "absences": [],
       "status": "auto",
       "activeInProgress": true,
       "isTeacherChanged": false,
-      "changeNote": "Nhường S4 P.2.6 (T41-T43) để CNTT26TH N2 CSDL bù đủ 76G",
+      "changeNote": "Gộp gọn 1 chặng (0 tách khúc)",
       "batchId": "hop-dong-chinh",
       "supersededByBatchId": null,
       "curriculumTag": "CTĐT K2026"
@@ -3485,8 +3429,8 @@
       "teacherId": "luong-xuan-quang",
       "realTeacherId": "luong-xuan-quang",
       "originalTeacherShort": "T.Quang",
-      "scheduleSlot": "S4; C4,6",
-      "teacherAvailableSlot": "S4; C4,6",
+      "scheduleSlot": "S4; C4,7",
+      "teacherAvailableSlot": "S4; C4,7",
       "segments": [
         {
           "startWeek": 16,
@@ -3494,7 +3438,7 @@
           "weeks": 5,
           "hoursPerWeek": 12,
           "label": "5T x 12G = 60G",
-          "slot": "S4; C4,6"
+          "slot": "S4; C4,7"
         }
       ],
       "absences": [],
@@ -3520,8 +3464,8 @@
       "teacherId": "nguyen-thi-thu-phong",
       "realTeacherId": "nguyen-thi-thu-phong",
       "originalTeacherShort": "C.Thu Phong",
-      "scheduleSlot": "S6; C3,7",
-      "teacherAvailableSlot": "S6; C3,7",
+      "scheduleSlot": "C2,3,7",
+      "teacherAvailableSlot": "C2,3,7",
       "segments": [
         {
           "startWeek": 16,
@@ -3529,7 +3473,7 @@
           "weeks": 5,
           "hoursPerWeek": 12,
           "label": "5T x 12G = 60G",
-          "slot": "S6; C3,7"
+          "slot": "C2,3,7"
         }
       ],
       "absences": [],
