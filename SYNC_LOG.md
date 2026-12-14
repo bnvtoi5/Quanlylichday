@@ -1,4 +1,15 @@
-﻿## [2026-12-14 10:56] Tự động cắt tiến độ theo **ngày thực tế trong tuần** (vào ngày dạy mới tính xong, không nhảy `100%` sớm cho các buổi chưa tới)
+﻿## [2026-12-14 11:20] San tải & kéo sớm về trước TVH cho **Học – Lộc – Tuyết Anh** (và bảng tên **Nguyễn Gia Huy**) · Tăng phòng TH lên `57/71` (`80.3%`) (`HK2 v21 → v22`)
+- **Nguồn cập nhật:** Máy chính (`Làm KHGV`) — xử lý triệt để phản ánh Trưởng khoa về tình trạng rỗng đầu/giữa kỳ rồi dồn nặng cuối kỳ của 3 thầy cô Học, Lộc, Tuyết Anh.
+- **Đã hoàn tất:**
+  1. **T. Lê Phạm Bá Học (`T.Học` + 2 môn `T.Huy` thực dạy):** Đưa `QTM26 N2 PTTK` (`P.2.6`) sang `T30–T35` và kéo `LTMT26 N2 CSDL` (`P.4.4`) lên bắt đầu từ `T30–T37 S7` (`8T x 4G - 4G lễ = 28G`) + `T39–T42 C4,5,6` (`48G`) → **hạ đỉnh thực dạy `40G → 32G/tuần`**, hết hẳn tuần trống `0G` (`T30–31`) và `LTMT26 N2` giảm đỉnh `48G → 40–44G`.
+  2. **T. Nguyễn Thành Lộc (`T.Lộc` + 3 môn `T.Huy` thực dạy) & bảng tên `Nguyễn Gia Huy`:** Kéo `QTM26 N2 Lắp ráp` (`P.3.8`) từ `T41–43 (24G/tuần)` lên `T36–T37 S2,3,4` (`24G`) + `T39–T42 S3; C3,4` (`48G`) → **T.Lộc sau TVH hạ từ `36G → 24G/tuần`**, bảng tên **`Nguyễn Gia Huy` hạ hẳn từ `48G → 36G/tuần`** (và `T43` chỉ còn `24G`).
+  3. **Cô Nguyễn Thị Tuyết Anh:** Đưa `QTM26 N2 SQL` (`P.2.6`) lên dạy ngay `T24–T29` (hết trống 6 tuần đầu!), kéo `QTM26 N1 SQL` (`P.3.5`) lên `T35–T37 S2,3,4` + `T39–T43 SC5` và giãn `QTM26 N2 CSDL` (`P.4.4`) sang `T39–T41 S2; C7` (`8G/tuần`) → **hạ đỉnh `28G → 20G/tuần`**, chạy đều toàn kỳ.
+  4. **Bonus đẩy thêm 1 môn LT về phòng TH:** Chuyển `QTM26 N1 PTTK` (`T.Nhân`) từ `P.4.4 (LT)` sang **`P.3.5 (TH)`** (`T33–T37 C2,3` + `T39–T42 S6; C4`), nâng tỷ lệ **phòng máy TH của Khoa lên `57/71` (`80.3%`)**; 2 phòng LT chỉ còn `14/71` (`P.3.8: 7`, `P.4.4: 7`).
+  5. **Kiểm định & đồng bộ:** Đạt **12/12 audit độc lập (`0 lỗi`) + 5/5 `verify_and_export` (`0 lỗi`)**, đồng bộ MD5 cả 3 file HK2 vào `khgv-files/02_HK2_CHOT/` & `PHAN_CONG_HK2_26-27/03_KHGV_DAU_RA/`, nâng `STORAGE_KEY_MAP.HK2` (`v21 → v22`), `npm run build` & `git push origin main`.
+
+---
+
+## [2026-12-14 10:56] Tự động cắt tiến độ theo **ngày thực tế trong tuần** (vào ngày dạy mới tính xong, không nhảy `100%` sớm cho các buổi chưa tới)
 - **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
 - **Đã hoàn tất:**
   1. **Nâng cấp `computeAssignmentProgress()` (`src/utils/calendar.js`):** Thêm `getWeekNumForDate()`, `getAutoAsOfDateForWeek()`, `getWeekProgressFractionByDate()`. Khi tuần đang xem trùng với tuần lịch thực tế hôm nay (VD Thứ 2 `14/12/2026` thuộc `T15`), hệ thống tự cắt theo ngày (`<= hôm nay`, cứ vào ngày dạy coi như xong, không cần chia theo buổi) và khóa cứng không cho nhảy `100%` trước ngày dạy buổi cuối.
