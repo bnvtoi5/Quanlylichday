@@ -1035,7 +1035,7 @@
           "endWeek": 14,
           "weeks": 9,
           "hoursPerWeek": 12,
-          "label": "9T x 12G = 96G (-12G lễ)",
+          "label": "9T x 12G - 12G lễ = 96G",
           "slot": "S5,6,7"
         },
         {
@@ -1156,7 +1156,7 @@
           "endWeek": 11,
           "weeks": 11,
           "hoursPerWeek": 8,
-          "label": "11T x 8G = 76G (-12G lễ)",
+          "label": "11T x 8G - 12G lễ = 76G",
           "slot": "S7; C6"
         }
       ],
@@ -1234,7 +1234,7 @@
           "endWeek": 14,
           "weeks": 14,
           "hoursPerWeek": 8,
-          "label": "14T x 8G = 104G (-8G lễ)",
+          "label": "14T x 8G - 8G lễ = 104G",
           "slot": "S5,6"
         }
       ],
@@ -1269,7 +1269,7 @@
           "endWeek": 14,
           "weeks": 8,
           "hoursPerWeek": 16,
-          "label": "8T x 16G = 116G (-12G lễ)",
+          "label": "8T x 16G - 12G lễ = 116G",
           "slot": "S5,6; C5,7"
         }
       ],
@@ -1304,7 +1304,7 @@
           "endWeek": 11,
           "weeks": 10,
           "hoursPerWeek": 8,
-          "label": "10T x 8G = 76G (-4G lễ)",
+          "label": "10T x 8G - 4G lễ = 76G",
           "slot": "C5,7"
         }
       ],
@@ -1514,7 +1514,7 @@
           "endWeek": 14,
           "weeks": 4,
           "hoursPerWeek": 12,
-          "label": "4T x 12G = 40G (-8G lễ)",
+          "label": "4T x 12G - 8G lễ = 40G",
           "slot": "S5,6,7"
         },
         {
@@ -1557,7 +1557,7 @@
           "endWeek": 11,
           "weeks": 11,
           "hoursPerWeek": 12,
-          "label": "11T x 12G = 120G (-12G lễ)",
+          "label": "11T x 12G - 12G lễ = 120G",
           "slot": "C5,6,7"
         }
       ],
@@ -1592,7 +1592,7 @@
           "endWeek": 9,
           "weeks": 8,
           "hoursPerWeek": 12,
-          "label": "8T x 12G = 92G (-4G lễ)",
+          "label": "8T x 12G - 4G lễ = 92G",
           "slot": "S5,6,7"
         }
       ],
@@ -1627,7 +1627,7 @@
           "endWeek": 14,
           "weeks": 5,
           "hoursPerWeek": 12,
-          "label": "5T x 12G = 52G (-8G lễ)",
+          "label": "5T x 12G - 8G lễ = 52G",
           "slot": "S5,6,7"
         },
         {
@@ -1670,7 +1670,7 @@
           "endWeek": 14,
           "weeks": 7,
           "hoursPerWeek": 12,
-          "label": "7T x 12G = 72G (-12G lễ)",
+          "label": "7T x 12G - 12G lễ = 72G",
           "slot": "C5,6,7"
         }
       ],
@@ -1810,7 +1810,7 @@
           "endWeek": 14,
           "weeks": 8,
           "hoursPerWeek": 8,
-          "label": "8T x 8G = 56G (-8G lễ)",
+          "label": "8T x 8G - 8G lễ = 56G",
           "slot": "S5,6"
         },
         {
@@ -2009,7 +2009,7 @@
           "endWeek": 14,
           "weeks": 6,
           "hoursPerWeek": 8,
-          "label": "6T x 8G = 36G (-12G lễ)",
+          "label": "6T x 8G - 12G lễ = 36G",
           "slot": "C6,7"
         },
         {
@@ -2155,7 +2155,7 @@
           "endWeek": 13,
           "weeks": 7,
           "hoursPerWeek": 12,
-          "label": "7T x 12G = 72G (-12G lễ)",
+          "label": "7T x 12G - 12G lễ = 72G",
           "slot": "S5,6,7"
         }
       ],
@@ -2260,7 +2260,7 @@
           "endWeek": 14,
           "weeks": 8,
           "hoursPerWeek": 8,
-          "label": "8T x 8G = 56G (-8G lễ)",
+          "label": "8T x 8G - 8G lễ = 56G",
           "slot": "S5,6"
         },
         {
@@ -2303,7 +2303,7 @@
           "endWeek": 14,
           "weeks": 8,
           "hoursPerWeek": 8,
-          "label": "8T x 8G = 52G (-12G lễ)",
+          "label": "8T x 8G - 12G lễ = 52G",
           "slot": "C6,7"
         },
         {
@@ -2346,7 +2346,7 @@
           "endWeek": 14,
           "weeks": 14,
           "hoursPerWeek": 4,
-          "label": "14T x 4G = 52G (-4G lễ)",
+          "label": "14T x 4G - 4G lễ = 52G",
           "slot": "S7"
         },
         {
@@ -2424,7 +2424,7 @@
           "endWeek": 14,
           "weeks": 4,
           "hoursPerWeek": 8,
-          "label": "4T x 8G = 24G (-8G lễ)",
+          "label": "4T x 8G - 8G lễ = 24G",
           "slot": "C6,7"
         },
         {
@@ -2535,7 +2535,7 @@
           "endWeek": 14,
           "weeks": 4,
           "hoursPerWeek": 4,
-          "label": "4T x 4G = 12G (-4G lễ)",
+          "label": "4T x 4G - 4G lễ = 12G",
           "slot": "S7"
         },
         {
@@ -2578,7 +2578,7 @@
           "endWeek": 10,
           "weeks": 4,
           "hoursPerWeek": 8,
-          "label": "4T x 8G = 28G (-4G lễ)",
+          "label": "4T x 8G - 4G lễ = 28G",
           "slot": "C6,7"
         }
       ],
@@ -2726,7 +2726,7 @@
           "endWeek": 14,
           "weeks": 6,
           "hoursPerWeek": 8,
-          "label": "6T x 8G = 36G (-12G lễ)",
+          "label": "6T x 8G - 12G lễ = 36G",
           "slot": "C6,7"
         },
         {
@@ -2882,7 +2882,7 @@
           "endWeek": 14,
           "weeks": 5,
           "hoursPerWeek": 4,
-          "label": "5T x 4G = 16G (-4G lễ)",
+          "label": "5T x 4G - 4G lễ = 16G",
           "slot": "S7"
         },
         {
@@ -3065,7 +3065,7 @@
           "endWeek": 13,
           "weeks": 5,
           "hoursPerWeek": 12,
-          "label": "5T x 12G = 48G (-12G lễ)",
+          "label": "5T x 12G - 12G lễ = 48G",
           "slot": "S5,6,7"
         }
       ],
@@ -3135,7 +3135,7 @@
           "endWeek": 13,
           "weeks": 13,
           "hoursPerWeek": 4,
-          "label": "13T x 4G = 44G (-8G lễ)",
+          "label": "13T x 4G - 8G lễ = 44G",
           "slot": "C6"
         }
       ],
@@ -3240,7 +3240,7 @@
           "endWeek": 13,
           "weeks": 7,
           "hoursPerWeek": 8,
-          "label": "7T x 8G = 44G (-12G lễ)",
+          "label": "7T x 8G - 12G lễ = 44G",
           "slot": "C6,7"
         }
       ],

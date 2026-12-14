@@ -1,4 +1,12 @@
-﻿## [2026-12-13 21:26] Cập nhật 24 thanh dính lễ sang định dạng `nT x hpwG = thực_dạyG (-lễG lễ)` (`v18 → v19`)
+﻿## [2026-12-14 07:25] Đổi 24 nhãn dính lễ sang kiểu toán học thẳng `nT x hpwG - lễG lễ = thực_dạyG` (`v19 → v20`)
+- **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
+- **Đã hoàn tất:**
+  1. Đổi toàn bộ **24/24 thanh dính lễ** trong `hk2Data.json` sang định dạng `8T x 8G - 8G lễ = 56G` (VD `CNTT26TH N2 · Mạng MT`: `8T x 8G - 8G lễ = 56G` + `1T x 4G = 4G ▶`; `QTM25TH N2 · Quản trị mạng`: `11T x 12G - 12G lễ = 120G`; `NVNH26TH N1 · Tin học`: `5T x 12G - 12G lễ = 48G ▶`).
+  2. Kiểm định **5/5 (`0 lỗi`) + 12/12 audit**, xuất lại & đồng bộ MD5 cả 3 file HK2 vào `khgv-files/02_HK2_CHOT/` & `PHAN_CONG_HK2_26-27/03_KHGV_DAU_RA/`, nâng `STORAGE_KEY_MAP.HK2` (`v19 → v20`), `npm run build` & `git push origin main`.
+
+---
+
+## [2026-12-13 21:26] Cập nhật 24 thanh dính lễ sang định dạng `nT x hpwG = thực_dạyG (-lễG lễ)` (`v18 → v19`)
 - **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
 - **Đã hoàn tất:**
   1. **Hiển thị rõ số giờ thực dạy sau khi trừ lễ trên 24/24 thanh dính 3 ngày lễ cố định (`T32` Giỗ Tổ, `T34` 30/04–01/05):** Theo mẫu `8T x 8G = 56G (-8G lễ)` (VD `CNTT26TH N2 · Mạng MT`: `8T x 8G = 56G (-8G lễ)` + `1T x 4G = 4G` → cộng nhẩm tròn `60G`; `QTM25TH N2 · QTM`: `11T x 12G = 120G (-12G lễ)`; `NVNH26TH N1 · Tin học`: `5T x 12G = 48G (-12G lễ)`).
