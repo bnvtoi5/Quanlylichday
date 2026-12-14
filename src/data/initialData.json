@@ -7,7 +7,7 @@
     "semesterLabel": "HỌC KỲ I",
     "academicYear": "2026 - 2027",
     "location": "Đồng Nai",
-    "currentWeek": 14,
+    "currentWeek": 15,
     "statusLegend": {
       "done": "Đã xong hoặc tuần hiện tại sẽ xong",
       "teaching": "Đang giảng dạy",
@@ -35,7 +35,8 @@
         "endWeek": 23,
         "color": "#FFCC99"
       }
-    ]
+    ],
+    "weekEndOffsetDays": 6
   },
   "classes": [
     "LTMT24TH",
@@ -86,6 +87,15 @@
       "submittedDate": "Đồng Nai, ngày ... tháng ... năm 2026",
       "isSupplement": true,
       "description": "Thay thế GV môn Nguyên lý HĐH (Nguyễn Thanh Tuấn thay cô Sanh & thầy Thắng) — nộp riêng."
+    },
+    {
+      "id": "hop-dong-bs-3",
+      "type": "hop_dong",
+      "name": "KH GV Hợp đồng (Đợt 3 - Thay GV)",
+      "docTitle": "KẾ HOẠCH GIÁO VIÊN THỈNH GIẢNG",
+      "submittedDate": "Đồng Nai, ngày 14 tháng 12 năm 2026",
+      "isSupplement": true,
+      "description": "Thay thế GV theo lịch thực tế cổng ĐT (14/12): Hoàng Văn Nhân thay Cao Hùng Thiên Bảo (CTDL&GT CNTT26 N1) và Phạm Gia Khánh thay Vũ Thị Hạnh (KTLT LTMT26 N2)."
     },
     {
       "id": "chuyen-khoa",
@@ -347,6 +357,26 @@
       "standardHours": 0,
       "convertedStandardHours": 0,
       "note": ""
+    },
+    {
+      "id": "hoang-van-nhan",
+      "name": "Hoàng Văn Nhân",
+      "shortName": "T.Nhân",
+      "type": "hop_dong",
+      "defaultBatchId": "hop-dong-bs-3",
+      "standardHours": 0,
+      "convertedStandardHours": 0,
+      "note": "Thay T. Cao Hùng Thiên Bảo môn CTDL & GT (CNTT26TH N1) từ T14"
+    },
+    {
+      "id": "pham-gia-khanh",
+      "name": "Phạm Gia Khánh",
+      "shortName": "T.Khánh",
+      "type": "hop_dong",
+      "defaultBatchId": "hop-dong-bs-3",
+      "standardHours": 0,
+      "convertedStandardHours": 0,
+      "note": "Thay C. Vũ Thị Hạnh môn Kỹ thuật lập trình (LTMT26TH N2) từ T14"
     },
     {
       "id": "khoa-van-hoa",
@@ -881,7 +911,7 @@
           "slot": "S5,7"
         }
       ],
-      "status": "teaching",
+      "status": "done",
       "isTeacherChanged": false,
       "changeNote": "Web ĐT (09/12): S5,7 T1–T15 (bù T14, 2t T15)",
       "batchId": "co-huu-chinh",
@@ -1001,16 +1031,16 @@
       "segments": [
         {
           "startWeek": 10,
-          "endWeek": 14,
-          "weeks": 5,
-          "hoursPerWeek": 24,
-          "label": "T10–T14 (5T)",
+          "endWeek": 16,
+          "weeks": 7,
+          "hoursPerWeek": 20,
+          "label": "T10–T16 (7T)",
           "slot": "SC2,3,4"
         }
       ],
       "status": "teaching",
       "isTeacherChanged": false,
-      "changeNote": "Đang dạy, kết thúc T14 (07/12–13/12)",
+      "changeNote": "Lịch ĐT (14/12): dời kết thúc T14 → T16 (7T = 124G: T10 12G, T11–15 20G/T, T16 12G)",
       "batchId": "co-huu-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -1360,7 +1390,7 @@
           "slot": "C5"
         }
       ],
-      "status": "teaching",
+      "status": "done",
       "isTeacherChanged": false,
       "changeNote": "Web ĐT (09/12): C5 T1–T15 (60t)",
       "batchId": "co-huu-bs-1",
@@ -1710,7 +1740,7 @@
           "slot": "SC5,6"
         }
       ],
-      "status": "teaching",
+      "status": "done",
       "isTeacherChanged": false,
       "changeNote": "Web ĐT (09/12): dồn lịch SC5,6 T10–T15 (xong sớm 3T so với T18)",
       "batchId": "hop-dong-chinh",
@@ -1734,17 +1764,17 @@
       "teacherAvailableSlot": "SC5,6, S7",
       "segments": [
         {
-          "startWeek": 11,
+          "startWeek": 10,
           "endWeek": 19,
-          "weeks": 9,
+          "weeks": 10,
           "hoursPerWeek": 12,
-          "label": "T11–T19 (9T)",
+          "label": "T10–T19 (10T)",
           "slot": "S2,3,4"
         }
       ],
       "status": "teaching",
       "isTeacherChanged": false,
-      "changeNote": "Đang dạy, kết thúc T19",
+      "changeNote": "Lịch ĐT (14/12): bắt đầu từ T10 → T19 (10T = 109G, T11 4G, T19 9G)",
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -1766,17 +1796,17 @@
       "teacherAvailableSlot": "C2,3,4",
       "segments": [
         {
-          "startWeek": 11,
+          "startWeek": 10,
           "endWeek": 19,
-          "weeks": 9,
+          "weeks": 10,
           "hoursPerWeek": 12,
-          "label": "T11–T19 (9T)",
+          "label": "T10–T19 (10T)",
           "slot": "C2,3,4"
         }
       ],
       "status": "teaching",
       "isTeacherChanged": false,
-      "changeNote": "Đang dạy, kết thúc T19",
+      "changeNote": "Lịch ĐT (14/12): bắt đầu từ T10 → T19 (10T = 109G, T11 4G, T19 9G)",
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
@@ -2165,11 +2195,11 @@
         }
       ],
       "status": "unscheduled",
-      "isTeacherChanged": false,
-      "changeNote": "Web ĐT (09/12): XÁC NHẬN CHƯA CÓ LỊCH trên cổng trường (0 dòng)",
+      "isTeacherChanged": true,
+      "changeNote": "Đã thay bằng T. Phạm Gia Khánh (Đợt 3 - T14–T20)",
       "batchId": "hop-dong-chinh",
-      "activeInProgress": true,
-      "supersededByBatchId": null,
+      "activeInProgress": false,
+      "supersededByBatchId": "hop-dong-bs-3",
       "roomType": "LT"
     },
     {
@@ -2290,7 +2320,7 @@
           "slot": "C5,7"
         }
       ],
-      "status": "teaching",
+      "status": "done",
       "isTeacherChanged": false,
       "changeNote": "Web ĐT (09/12): C5,7 T1–T15 (bù T14, 2t T15)",
       "batchId": "hop-dong-chinh",
@@ -2577,7 +2607,7 @@
           "slot": "C6,7"
         }
       ],
-      "status": "teaching",
+      "status": "done",
       "isTeacherChanged": false,
       "changeNote": "Web ĐT (09/12): C6,7 T1–T15 (3t S7 T15)",
       "batchId": "hop-dong-chinh",
@@ -2609,7 +2639,7 @@
           "slot": "S6,7"
         }
       ],
-      "status": "teaching",
+      "status": "done",
       "isTeacherChanged": false,
       "changeNote": "Web ĐT (09/12): S6,7 T1–T14 (3t S6 T14)",
       "batchId": "hop-dong-chinh",
@@ -2641,11 +2671,11 @@
         }
       ],
       "status": "unscheduled",
-      "isTeacherChanged": false,
-      "changeNote": "Web ĐT (09/12): XÁC NHẬN CHƯA CÓ LỊCH trên cổng trường (0 dòng)",
+      "isTeacherChanged": true,
+      "changeNote": "Đã thay bằng T. Hoàng Văn Nhân (Đợt 3 - T14–T20)",
       "batchId": "hop-dong-chinh",
-      "activeInProgress": true,
-      "supersededByBatchId": null,
+      "activeInProgress": false,
+      "supersededByBatchId": "hop-dong-bs-3",
       "roomType": "LT"
     },
     {
@@ -2672,7 +2702,7 @@
           "slot": "C6"
         }
       ],
-      "status": "teaching",
+      "status": "done",
       "isTeacherChanged": false,
       "changeNote": "Web ĐT (09/12): thêm S6 T14–T15 nên xong đúng T15",
       "batchId": "hop-dong-chinh",
@@ -2704,7 +2734,7 @@
           "slot": "S6,SC7"
         }
       ],
-      "status": "teaching",
+      "status": "done",
       "isTeacherChanged": false,
       "changeNote": "Web ĐT (09/12): dồn thêm SC7 T13–14 → xong sớm T14 (sớm 1T)",
       "batchId": "hop-dong-chinh",
@@ -2857,17 +2887,87 @@
       "segments": [
         {
           "startWeek": 14,
-          "endWeek": 20,
-          "weeks": 7,
+          "endWeek": 18,
+          "weeks": 5,
           "hoursPerWeek": 12,
-          "label": "T14–T20 (7T)",
+          "label": "T14–T18 (5T)",
+          "slot": "S4,5,7"
+        },
+        {
+          "startWeek": 20,
+          "endWeek": 20,
+          "weeks": 1,
+          "hoursPerWeek": 12,
+          "label": "T20 (1T)",
           "slot": "S4,5,7"
         }
       ],
       "status": "teaching",
       "isTeacherChanged": true,
-      "changeNote": "Web ĐT (09/12): ĐÃ CÓ LỊCH T14–T18 & T20 (P.3.5/2.6)",
+      "changeNote": "Lịch ĐT (14/12): T14–T18 (52G) + nghỉ T19 + T20 (12G) = 64/75G (lưu ý còn thiếu 11G)",
       "batchId": "hop-dong-bs-2",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "LT"
+    },
+    {
+      "id": "asgn-076",
+      "className": "CNTT26TH",
+      "group": 1,
+      "studentCount": 25,
+      "coefficient": 1,
+      "subject": "Cấu trúc dữ liệu và giải thuật",
+      "theoryHours": 30,
+      "practiceHours": 45,
+      "room": "4.4",
+      "teacherId": "hoang-van-nhan",
+      "originalTeacherShort": "T.Th.Bảo",
+      "scheduleSlot": "",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 14,
+          "endWeek": 20,
+          "weeks": 7,
+          "hoursPerWeek": 12,
+          "label": "T14–T20 (7T · 75G)"
+        }
+      ],
+      "status": "teaching",
+      "isTeacherChanged": true,
+      "changeNote": "Lịch ĐT (14/12): T. Hoàng Văn Nhân thay T. Cao Hùng Thiên Bảo, đã lên lịch T14–T20 (75G: 8-8-8-8-4-16-23)",
+      "batchId": "hop-dong-bs-3",
+      "activeInProgress": true,
+      "supersededByBatchId": null,
+      "roomType": "LT"
+    },
+    {
+      "id": "asgn-077",
+      "className": "LTMT26TH",
+      "group": 2,
+      "studentCount": 22,
+      "coefficient": 1,
+      "subject": "Kỹ thuật lập trình",
+      "theoryHours": 30,
+      "practiceHours": 30,
+      "room": "3.8",
+      "teacherId": "pham-gia-khanh",
+      "originalTeacherShort": "C.Hạnh",
+      "scheduleSlot": "",
+      "teacherAvailableSlot": "",
+      "segments": [
+        {
+          "startWeek": 14,
+          "endWeek": 20,
+          "weeks": 7,
+          "hoursPerWeek": 4,
+          "label": "T14–T20 (7T · 28/60G)"
+        }
+      ],
+      "status": "teaching",
+      "isTeacherChanged": true,
+      "changeNote": "Lịch ĐT (14/12): T. Phạm Gia Khánh thay C. Vũ Thị Hạnh, mới lên lịch T14–T20 (7T×4G = 28/60G, lưu ý còn thiếu 32G)",
+      "batchId": "hop-dong-bs-3",
       "activeInProgress": true,
       "supersededByBatchId": null,
       "roomType": "LT"

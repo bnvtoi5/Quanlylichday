@@ -1,4 +1,19 @@
-﻿## [2026-12-14 07:25] Đổi 24 nhãn dính lễ sang kiểu toán học thẳng `nT x hpwG - lễG lễ = thực_dạyG` (`v19 → v20`)
+﻿## [2026-12-14 09:55] Đồng bộ lịch thực tế HK1 2026–2027 lên Web từ bảng `lichtest` cổng ĐT (`HK1 v4 → v5`)
+- **Nguồn cập nhật:** Máy chính (`Làm KHGV`) — đối chiếu toàn bộ 56 dòng CNTT trong file `lichtest` (`T1: 07/09–13/09` → `T20: 18/01–24/01`).
+- **Đã hoàn tất:**
+  1. **Mốc tuần & ngày tuần HK1 (`initialData.json`):** Cập nhật `currentWeek: 14 → 15` (`14/12–20/12`) và `weekEndOffsetDays: 6` (Thứ 2–Chủ nhật khớp cổng web trường).
+  2. **Tạo Đợt 3 thay GV (`hop-dong-bs-3`) cho 2 môn trước đó `chưa lên lịch`:**
+     - `CNTT26TH N1 · CTDL & GT (75G)`: **Hoàng Văn Nhân** thay **Cao Hùng Thiên Bảo** (`T14–T20`, `7T = 75G`).
+     - `LTMT26TH N2 · Kỹ thuật lập trình (60G)`: **Phạm Gia Khánh** thay **Vũ Thị Hạnh** (`T14–T20`, hiện `lichtest` mới xếp `7T × 4G = 28/60G`, ghi chú cảnh báo còn thiếu `32G`).
+  3. **Cập nhật 4 môn đổi mốc tuần thực tế:**
+     - `LTMT24TH · Lập trình Web` (Bùi Đức Tuấn): `T10–T14` → **`T10–T16 (7T)`**.
+     - `CNTT24TH N1 & N2 · HQT CSDL MS Access` (Nguyễn Cao Thông): `T11–T19` → **`T10–T19 (10T)`**.
+     - `QTM25TH N1 · Nguyên lý HĐH` (Nguyễn Thanh Tuấn): tách đúng 2 chặng **`T14–T18 (5T)` + `T20 (1T)`** (nghỉ `T19`, tổng `64/75G`, ghi chú còn thiếu `11G`).
+  4. **Chuyển `8` môn kết thúc ở `T14–T15` sang trạng thái `done`** tại mốc `T15`, nâng `STORAGE_KEY_MAP.HK1` (`v4 → v5`), `npm run build` & `git push origin main`.
+
+---
+
+## [2026-12-14 07:25] Đổi 24 nhãn dính lễ sang kiểu toán học thẳng `nT x hpwG - lễG lễ = thực_dạyG` (`v19 → v20`)
 - **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
 - **Đã hoàn tất:**
   1. Đổi toàn bộ **24/24 thanh dính lễ** trong `hk2Data.json` sang định dạng `8T x 8G - 8G lễ = 56G` (VD `CNTT26TH N2 · Mạng MT`: `8T x 8G - 8G lễ = 56G` + `1T x 4G = 4G ▶`; `QTM25TH N2 · Quản trị mạng`: `11T x 12G - 12G lễ = 120G`; `NVNH26TH N1 · Tin học`: `5T x 12G - 12G lễ = 48G ▶`).
