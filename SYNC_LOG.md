@@ -1,4 +1,14 @@
-﻿## [2026-12-14 10:22] Chuyển `QTM26TH` sang khung `SC2,3 + S4` trước TVH · Cắt bỏ hẳn `P.3.9` (chỉ còn 2 phòng LT: `4.4, 3.8`), 0 đứt quãng, 0 chẻ khúc (`HK2 v20 → v21`)
+﻿## [2026-12-14 10:35] Sửa lỗi hiển thị `100%` sớm ở 12 môn HK1 chưa dạy xong & nạp giờ thực tế `weeklyHours` từ `lichtest` (`HK1 v5 → v6`)
+- **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
+- **Nguyên nhân lỗi:** `computeAssignmentProgress()` trong `src/utils/calendar.js` trước đây nhân đều `số tuần đã qua × giờ/tuần` và cắt trần bằng `totalHours`, nên 12 môn HK1 kết thúc ở `T16–T19` (có tuần nghỉ 20/11, thay đổi số tiết theo tuần, hoặc đồng giảng chia giờ) bị cộng vượt tổng giờ sớm tại `T15` và nhảy thành **`100%` / `completed`**.
+- **Đã hoàn tất:**
+  1. **Nâng cấp `computeAssignmentProgress()` (`src/utils/calendar.js`):** Ưu tiên tính trực tiếp từ `assignment.weeklyHours` nếu có; tự động chia tỷ lệ khi tổng giờ kế hoạch vượt `totalHours` (đồng giảng / tuần trống); bổ sung chốt chặn cứng `if (cw < maxEndWeek && percent >= 100)` → tuyệt đối không bao giờ báo `100%` / `completed` khi môn còn tuần chưa học.
+  2. **Nạp chính xác `weeklyHours` từng tuần từ `lichtest` vào `61` phân công HK1 đang hoạt động (`src/data/initialData.json`):** Khớp nghiêm ngặt tên môn + khung tuần (0 ghi đè, 0 lệch tuần). Kết quả tại `T15`: **0/67 môn** còn tuần `T16–T20` bị báo `100%`; các môn thiếu giờ hiển thị trung thực (`Phạm Gia Khánh: 8/60G = 13%`, `Nguyễn Thanh Tuấn QTM25 N1: 16/75G = 21%`, `Bùi Đức Tuấn LTMT24 Web: 90%`, `Nguyễn Thành Lộc CNTT26 Lắp ráp: 32%`).
+  3. **Kiểm định & đồng bộ:** Đạt `0 lỗi` trên cả HK1 (`T15` & `T20`) và HK2 (`T0` & `T30`), nâng `STORAGE_KEY_MAP.HK1` (`v5 → v6`) trong `src/App.jsx`, `npm run build` & `git push origin main`.
+
+---
+
+## [2026-12-14 10:22] Chuyển `QTM26TH` sang khung `SC2,3 + S4` trước TVH · Cắt bỏ hẳn `P.3.9` (chỉ còn 2 phòng LT: `4.4, 3.8`), 0 đứt quãng, 0 chẻ khúc (`HK2 v20 → v21`)
 - **Nguồn cập nhật:** Máy chính (`Làm KHGV`) — áp dụng khung mới sau khi xin được `QTM26TH N1–2` học full Thứ 2, 3 và Sáng 4 trước TVH (`LTMT26, CNTT26` và 8 lớp ngoài khoa giữ nguyên `S5; SC6,7` trước TVH).
 - **Đã hoàn tất:**
   1. **Cắt bỏ hoàn toàn phòng `P.3.9` (`3 phòng LT → 2 phòng LT`):** Toàn HK2 chỉ còn mượn đúng **`P.4.4` (7 môn)** và **`P.3.8` (8 môn)** = **`15/71` môn**; **6 phòng máy TH của Khoa** gánh tới **`56/71` môn (`78.9%`)** (`3.4: 12`, `2.6: 11`, `4.5: 10`, `3.5: 10`, `3.7: 7`, `3.6: 6`).

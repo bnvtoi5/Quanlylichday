@@ -1217,62 +1217,106 @@ export function computeAssignmentProgress(assignment, currentWeek, calendar) {
   }
   const disruptions = getCourseDisruptions(assignment, calendar);
   const remInfo = getRemainderInfo(assignment, calendar);
+  const maxEndWeek = Math.max(...segs.map((s) => Number(s.endWeek) || 0));
 
   let rawTaught = 0;
 
-  for (const seg of segs) {
-    if (cw < seg.startWeek) continue;
-    const hpw = Number(seg.hoursPerWeek) || 4;
-
-    if (seg.exactHours != null) {
-      if (cw >= seg.endWeek) {
-        rawTaught += Number(seg.exactHours) || 0;
-      } else {
-        // Mid-way through a fractional handoff segment
-        let acc = 0;
-        for (let w = seg.startWeek; w <= cw; w++) {
-          if (isHolidayWeek(w, calendar)) continue;
-          const sFrac = w === seg.startWeek ? Number(seg.startFrac) || 0 : 0;
-          acc += (1 - sFrac) * hpw;
-        }
-        rawTaught += Math.min(Number(seg.exactHours) || 0, acc);
-      }
+  // If exact per-week hours map (e.g. synced from school portal lichtest) is available, use it directly!
+  const whMap = assignment.weeklyHours;
+  if (whMap && typeof whMap === 'object' && Object.keys(whMap).length > 0) {
+    let sumAll = 0;
+    let sumSoFar = 0;
+    for (const [wkKey, hrsVal] of Object.entries(whMap)) {
+      const wk = Number(wkKey);
+      const hrs = Number(hrsVal) || 0;
+      sumAll += hrs;
+      if (wk <= cw) sumSoFar += hrs;
+    }
+    if (sumAll > totalHours && sumAll > 0) {
+      // Scale proportionally (handles co-teaching splits or +4G portal variance so 100% is reached ONLY at maxEndWeek)
+      rawTaught = (sumSoFar / sumAll) * totalHours;
     } else {
-      const capWeek = Math.min(seg.endWeek, cw);
-      let taughtWeeks = 0;
-      for (let w = seg.startWeek; w <= capWeek; w++) {
-        if (!isHolidayWeek(w, calendar)) taughtWeeks++;
+      // Keep exact hours when scheduled hours <= totalHours (honestly reflects under-scheduled courses like 28/60G)
+      rawTaught = sumSoFar;
+    }
+  } else {
+    let totalPlannedRaw = 0;
+    for (const seg of segs) {
+      const hpw = Number(seg.hoursPerWeek) || 4;
+      if (seg.exactHours != null) {
+        totalPlannedRaw += Number(seg.exactHours) || 0;
+      } else {
+        let segWks = 0;
+        for (let w = seg.startWeek; w <= seg.endWeek; w++) {
+          if (!isHolidayWeek(w, calendar)) segWks++;
+        }
+        totalPlannedRaw += segWks * hpw;
       }
-      rawTaught += taughtWeeks * hpw;
+
+      if (cw < seg.startWeek) continue;
+      if (seg.exactHours != null) {
+        if (cw >= seg.endWeek) {
+          rawTaught += Number(seg.exactHours) || 0;
+        } else {
+          let acc = 0;
+          for (let w = seg.startWeek; w <= cw; w++) {
+            if (isHolidayWeek(w, calendar)) continue;
+            const sFrac = w === seg.startWeek ? Number(seg.startFrac) || 0 : 0;
+            acc += (1 - sFrac) * hpw;
+          }
+          rawTaught += Math.min(Number(seg.exactHours) || 0, acc);
+        }
+      } else {
+        const capWeek = Math.min(seg.endWeek, cw);
+        let taughtWeeks = 0;
+        for (let w = seg.startWeek; w <= capWeek; w++) {
+          if (!isHolidayWeek(w, calendar)) taughtWeeks++;
+        }
+        rawTaught += taughtWeeks * hpw;
+      }
+    }
+
+    // Subtract holiday hits & unmade-up absences that already occurred on or before currentWeek
+    const lostSoFar =
+      disruptions.holidayHits
+        .filter((h) => h.week <= cw)
+        .reduce((s, h) => s + h.hours, 0) +
+      disruptions.unmadeUpAbsences
+        .filter((a) => Number(a.week) <= cw)
+        .reduce((s, a) => s + (Number(a.hours) || 4), 0);
+
+    rawTaught = Math.max(0, rawTaught - lostSoFar);
+    const effectivePlannedTotal = Math.max(0, totalPlannedRaw - disruptions.totalMissedHours);
+
+    // If planned Gantt hours exceed totalHours (e.g. co-teaching split or skipped weeks),
+    // scale proportionally so a course NEVER hits 100% before reaching its final week!
+    if (effectivePlannedTotal > totalHours && effectivePlannedTotal > 0) {
+      rawTaught = (rawTaught / effectivePlannedTotal) * totalHours;
+    } else {
+      // If +1t->5t merged into final session and we've reached finalWeek, add that +1h so it hits exact 100%
+      if (remInfo.kind === 'merge_last' && cw >= remInfo.finalWeek) {
+        rawTaught += remInfo.remainder;
+      }
+      // If spillover week has been reached, add spillover hours
+      if (remInfo.kind === 'next_week' && cw >= remInfo.spilloverWeek) {
+        rawTaught += remInfo.remainder;
+      }
     }
   }
 
-  // Subtract holiday hits & unmade-up absences that already occurred on or before currentWeek
-  const lostSoFar =
-    disruptions.holidayHits
-      .filter((h) => h.week <= cw)
-      .reduce((s, h) => s + h.hours, 0) +
-    disruptions.unmadeUpAbsences
-      .filter((a) => Number(a.week) <= cw)
-      .reduce((s, a) => s + (Number(a.hours) || 4), 0);
+  let taughtHours = Math.max(0, Math.min(totalHours, Math.round(rawTaught * 10) / 10));
+  let remainingHours = Math.max(0, Math.round((totalHours - taughtHours) * 10) / 10);
+  let percent = totalHours > 0 ? Math.min(100, Math.round((taughtHours / totalHours) * 100)) : 0;
 
-  rawTaught = Math.max(0, rawTaught - lostSoFar);
-
-  // If +1t->5t merged into final session and we've reached finalWeek, add that +1h so it hits exact 100%
-  if (remInfo.kind === 'merge_last' && cw >= remInfo.finalWeek) {
-    rawTaught += remInfo.remainder;
+  // Hard invariant guard: if the course still has future weeks beyond currentWeek, NEVER show 100% / completed!
+  if (cw < maxEndWeek && percent >= 100) {
+    percent = 99;
+    taughtHours = Math.min(taughtHours, Math.max(0, Math.round((totalHours - 1) * 10) / 10));
+    remainingHours = Math.max(1, Math.round((totalHours - taughtHours) * 10) / 10);
   }
-  // If spillover week has been reached (and there are no future unmade-up absences after spilloverWeek), add spillover hours
-  if (remInfo.kind === 'next_week' && cw >= remInfo.spilloverWeek) {
-    rawTaught += remInfo.remainder;
-  }
-
-  const taughtHours = Math.max(0, Math.min(totalHours, Math.round(rawTaught * 10) / 10));
-  const remainingHours = Math.max(0, Math.round((totalHours - taughtHours) * 10) / 10);
-  const percent = totalHours > 0 ? Math.min(100, Math.round((taughtHours / totalHours) * 100)) : 0;
 
   let state = 'upcoming';
-  if (percent >= 100 || remainingHours <= 0) state = 'completed';
+  if (cw >= maxEndWeek && (percent >= 100 || remainingHours <= 0)) state = 'completed';
   else if (taughtHours > 0) state = 'in_progress';
 
   return {

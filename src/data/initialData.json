@@ -638,7 +638,17 @@
       "batchId": "co-huu-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "TH"
+      "roomType": "TH",
+      "weeklyHours": {
+        "11": 4,
+        "12": 8,
+        "13": 8,
+        "14": 12,
+        "15": 12,
+        "16": 12,
+        "17": 8,
+        "18": 11
+      }
     },
     {
       "id": "asgn-002",
@@ -757,7 +767,19 @@
       "batchId": "co-huu-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "TH"
+      "roomType": "TH",
+      "weeklyHours": {
+        "1": 16,
+        "2": 16,
+        "3": 16,
+        "4": 16,
+        "5": 16,
+        "6": 16,
+        "7": 16,
+        "8": 16,
+        "9": 16,
+        "10": 6
+      }
     },
     {
       "id": "asgn-005",
@@ -789,7 +811,18 @@
       "batchId": "co-huu-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "TH"
+      "roomType": "TH",
+      "weeklyHours": {
+        "1": 8,
+        "2": 8,
+        "3": 8,
+        "4": 8,
+        "5": 8,
+        "6": 8,
+        "7": 8,
+        "8": 8,
+        "9": 11
+      }
     },
     {
       "id": "asgn-006",
@@ -821,7 +854,18 @@
       "batchId": "co-huu-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "TH"
+      "roomType": "TH",
+      "weeklyHours": {
+        "1": 8,
+        "2": 8,
+        "3": 8,
+        "4": 8,
+        "5": 8,
+        "6": 8,
+        "7": 8,
+        "8": 8,
+        "9": 11
+      }
     },
     {
       "id": "asgn-007",
@@ -853,7 +897,17 @@
       "batchId": "co-huu-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "LT"
+      "roomType": "LT",
+      "weeklyHours": {
+        "1": 4,
+        "2": 4,
+        "3": 4,
+        "4": 4,
+        "5": 4,
+        "6": 4,
+        "7": 4,
+        "8": 2
+      }
     },
     {
       "id": "asgn-008",
@@ -885,7 +939,19 @@
       "batchId": "co-huu-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "TH"
+      "roomType": "TH",
+      "weeklyHours": {
+        "1": 8,
+        "2": 8,
+        "3": 8,
+        "4": 8,
+        "5": 8,
+        "6": 8,
+        "7": 8,
+        "8": 8,
+        "9": 8,
+        "10": 3
+      }
     },
     {
       "id": "asgn-009",
@@ -917,7 +983,24 @@
       "batchId": "co-huu-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "LT"
+      "roomType": "LT",
+      "weeklyHours": {
+        "1": 8,
+        "2": 4,
+        "3": 4,
+        "4": 4,
+        "5": 4,
+        "6": 4,
+        "7": 8,
+        "8": 8,
+        "9": 8,
+        "10": 8,
+        "11": 8,
+        "12": 8,
+        "13": 8,
+        "14": 8,
+        "15": 2
+      }
     },
     {
       "id": "asgn-010",
@@ -949,7 +1032,17 @@
       "batchId": "co-huu-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "TH"
+      "roomType": "TH",
+      "weeklyHours": {
+        "10": 4,
+        "11": 4,
+        "12": 8,
+        "13": 8,
+        "14": 8,
+        "15": 8,
+        "16": 4,
+        "17": 5
+      }
     },
     {
       "id": "asgn-011",
@@ -1044,7 +1137,16 @@
       "batchId": "co-huu-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "TH"
+      "roomType": "TH",
+      "weeklyHours": {
+        "10": 12,
+        "11": 20,
+        "12": 20,
+        "13": 20,
+        "14": 20,
+        "15": 20,
+        "16": 12
+      }
     },
     {
       "id": "asgn-014",
@@ -1076,7 +1178,18 @@
       "batchId": "co-huu-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "TH"
+      "roomType": "TH",
+      "weeklyHours": {
+        "1": 12,
+        "2": 12,
+        "3": 12,
+        "4": 12,
+        "5": 12,
+        "6": 12,
+        "7": 12,
+        "8": 12,
+        "9": 9
+      }
     },
     {
       "id": "asgn-015",
@@ -1108,7 +1221,18 @@
       "batchId": "co-huu-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "TH"
+      "roomType": "TH",
+      "weeklyHours": {
+        "1": 12,
+        "2": 12,
+        "3": 12,
+        "4": 12,
+        "5": 12,
+        "6": 12,
+        "7": 12,
+        "8": 8,
+        "9": 13
+      }
     },
     {
       "id": "asgn-016",
@@ -1140,7 +1264,20 @@
       "batchId": "co-huu-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "TH"
+      "roomType": "TH",
+      "weeklyHours": {
+        "1": 12,
+        "2": 12,
+        "3": 12,
+        "4": 12,
+        "5": 12,
+        "6": 12,
+        "7": 12,
+        "8": 8,
+        "9": 12,
+        "10": 12,
+        "11": 4
+      }
     },
     {
       "id": "asgn-017",
@@ -1172,7 +1309,17 @@
       "batchId": "co-huu-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "TH"
+      "roomType": "TH",
+      "weeklyHours": {
+        "11": 4,
+        "12": 8,
+        "13": 8,
+        "14": 12,
+        "15": 12,
+        "16": 12,
+        "17": 8,
+        "18": 11
+      }
     },
     {
       "id": "asgn-018",
@@ -1204,7 +1351,19 @@
       "batchId": "co-huu-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "TH"
+      "roomType": "TH",
+      "weeklyHours": {
+        "1": 8,
+        "2": 8,
+        "3": 8,
+        "4": 8,
+        "5": 8,
+        "6": 8,
+        "7": 8,
+        "8": 8,
+        "9": 8,
+        "10": 3
+      }
     },
     {
       "id": "asgn-019",
@@ -1236,7 +1395,19 @@
       "batchId": "co-huu-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "TH"
+      "roomType": "TH",
+      "weeklyHours": {
+        "1": 8,
+        "2": 4,
+        "3": 8,
+        "4": 8,
+        "5": 8,
+        "6": 8,
+        "7": 8,
+        "8": 8,
+        "9": 8,
+        "10": 7
+      }
     },
     {
       "id": "asgn-020",
@@ -1268,7 +1439,21 @@
       "batchId": "co-huu-bs-1",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "TH"
+      "roomType": "TH",
+      "weeklyHours": {
+        "1": 4,
+        "2": 4,
+        "3": 4,
+        "4": 4,
+        "5": 4,
+        "6": 4,
+        "7": 4,
+        "8": 4,
+        "9": 4,
+        "10": 4,
+        "11": 5,
+        "12": 5
+      }
     },
     {
       "id": "asgn-021",
@@ -1300,7 +1485,25 @@
       "batchId": "co-huu-bs-1",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "TH"
+      "roomType": "TH",
+      "weeklyHours": {
+        "1": 4,
+        "2": 4,
+        "3": 4,
+        "4": 4,
+        "5": 4,
+        "6": 4,
+        "7": 4,
+        "8": 4,
+        "9": 4,
+        "10": 4,
+        "12": 4,
+        "13": 4,
+        "14": 4,
+        "15": 4,
+        "16": 4,
+        "17": 4
+      }
     },
     {
       "id": "asgn-022",
@@ -1332,7 +1535,20 @@
       "batchId": "co-huu-bs-1",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "TH"
+      "roomType": "TH",
+      "weeklyHours": {
+        "1": 4,
+        "2": 4,
+        "3": 4,
+        "4": 4,
+        "5": 4,
+        "6": 4,
+        "7": 4,
+        "8": 4,
+        "9": 4,
+        "10": 4,
+        "12": 5
+      }
     },
     {
       "id": "asgn-023",
@@ -1364,7 +1580,24 @@
       "batchId": "co-huu-bs-1",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "TH"
+      "roomType": "TH",
+      "weeklyHours": {
+        "1": 4,
+        "2": 4,
+        "3": 4,
+        "4": 4,
+        "5": 4,
+        "6": 4,
+        "7": 4,
+        "8": 4,
+        "9": 4,
+        "10": 4,
+        "12": 4,
+        "13": 4,
+        "14": 4,
+        "15": 4,
+        "16": 4
+      }
     },
     {
       "id": "asgn-024",
@@ -1396,7 +1629,24 @@
       "batchId": "co-huu-bs-1",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "TH"
+      "roomType": "TH",
+      "weeklyHours": {
+        "1": 4,
+        "2": 4,
+        "3": 4,
+        "4": 4,
+        "5": 4,
+        "6": 4,
+        "7": 4,
+        "8": 4,
+        "9": 4,
+        "10": 4,
+        "11": 4,
+        "12": 4,
+        "13": 4,
+        "14": 4,
+        "15": 4
+      }
     },
     {
       "id": "asgn-025",
@@ -1427,7 +1677,20 @@
       "batchId": "co-huu-bs-1",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "TH"
+      "roomType": "TH",
+      "weeklyHours": {
+        "1": 4,
+        "2": 4,
+        "3": 4,
+        "4": 4,
+        "5": 4,
+        "6": 4,
+        "8": 4,
+        "9": 4,
+        "10": 4,
+        "12": 4,
+        "13": 5
+      }
     },
     {
       "id": "asgn-026",
@@ -1459,7 +1722,16 @@
       "batchId": "co-huu-bs-1",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "TH"
+      "roomType": "TH",
+      "weeklyHours": {
+        "13": 8,
+        "14": 8,
+        "15": 8,
+        "16": 16,
+        "17": 8,
+        "18": 16,
+        "19": 11
+      }
     },
     {
       "id": "asgn-027",
@@ -1491,7 +1763,20 @@
       "batchId": "co-huu-bs-1",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "TH"
+      "roomType": "TH",
+      "weeklyHours": {
+        "1": 4,
+        "2": 4,
+        "3": 4,
+        "4": 4,
+        "5": 4,
+        "6": 4,
+        "8": 4,
+        "9": 4,
+        "10": 4,
+        "12": 4,
+        "13": 5
+      }
     },
     {
       "id": "asgn-028",
@@ -1523,7 +1808,20 @@
       "batchId": "co-huu-bs-1",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "TH"
+      "roomType": "TH",
+      "weeklyHours": {
+        "1": 4,
+        "2": 4,
+        "3": 4,
+        "4": 4,
+        "5": 4,
+        "6": 4,
+        "8": 4,
+        "9": 4,
+        "10": 4,
+        "12": 4,
+        "13": 5
+      }
     },
     {
       "id": "asgn-029",
@@ -1555,7 +1853,20 @@
       "batchId": "co-huu-bs-1",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "TH"
+      "roomType": "TH",
+      "weeklyHours": {
+        "1": 8,
+        "2": 4,
+        "3": 4,
+        "4": 4,
+        "5": 4,
+        "6": 4,
+        "8": 8,
+        "9": 8,
+        "10": 8,
+        "11": 8,
+        "12": 8
+      }
     },
     {
       "id": "asgn-030",
@@ -1587,7 +1898,17 @@
       "batchId": "co-huu-bs-1",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "LT"
+      "roomType": "LT",
+      "weeklyHours": {
+        "1": 8,
+        "2": 8,
+        "3": 8,
+        "4": 8,
+        "5": 8,
+        "6": 8,
+        "7": 8,
+        "8": 4
+      }
     },
     {
       "id": "asgn-031",
@@ -1650,7 +1971,20 @@
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "TH"
+      "roomType": "TH",
+      "weeklyHours": {
+        "1": 4,
+        "2": 4,
+        "3": 4,
+        "4": 4,
+        "5": 4,
+        "6": 4,
+        "7": 4,
+        "8": 4,
+        "9": 4,
+        "10": 4,
+        "11": 5
+      }
     },
     {
       "id": "asgn-033",
@@ -1682,7 +2016,17 @@
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "TH"
+      "roomType": "TH",
+      "weeklyHours": {
+        "1": 8,
+        "2": 8,
+        "3": 8,
+        "4": 8,
+        "5": 8,
+        "6": 8,
+        "7": 8,
+        "8": 4
+      }
     },
     {
       "id": "asgn-034",
@@ -1714,7 +2058,25 @@
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "TH"
+      "roomType": "TH",
+      "weeklyHours": {
+        "1": 8,
+        "2": 8,
+        "3": 8,
+        "4": 8,
+        "5": 8,
+        "6": 8,
+        "7": 8,
+        "8": 8,
+        "9": 8,
+        "10": 8,
+        "11": 8,
+        "12": 8,
+        "13": 8,
+        "14": 8,
+        "15": 8,
+        "16": 8
+      }
     },
     {
       "id": "asgn-035",
@@ -1746,7 +2108,15 @@
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "TH"
+      "roomType": "TH",
+      "weeklyHours": {
+        "10": 8,
+        "11": 8,
+        "12": 16,
+        "13": 16,
+        "14": 16,
+        "15": 11
+      }
     },
     {
       "id": "asgn-036",
@@ -1778,7 +2148,19 @@
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "TH"
+      "roomType": "TH",
+      "weeklyHours": {
+        "10": 12,
+        "11": 4,
+        "12": 12,
+        "13": 12,
+        "14": 12,
+        "15": 12,
+        "16": 12,
+        "17": 12,
+        "18": 12,
+        "19": 9
+      }
     },
     {
       "id": "asgn-037",
@@ -1810,7 +2192,19 @@
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "TH"
+      "roomType": "TH",
+      "weeklyHours": {
+        "10": 12,
+        "11": 4,
+        "12": 12,
+        "13": 12,
+        "14": 12,
+        "15": 12,
+        "16": 12,
+        "17": 12,
+        "18": 12,
+        "19": 9
+      }
     },
     {
       "id": "asgn-038",
@@ -1842,7 +2236,19 @@
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "TH"
+      "roomType": "TH",
+      "weeklyHours": {
+        "1": 12,
+        "2": 12,
+        "3": 12,
+        "4": 12,
+        "5": 12,
+        "6": 12,
+        "7": 12,
+        "8": 12,
+        "9": 12,
+        "10": 12
+      }
     },
     {
       "id": "asgn-039",
@@ -1874,7 +2280,17 @@
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "TH"
+      "roomType": "TH",
+      "weeklyHours": {
+        "11": 12,
+        "12": 16,
+        "13": 16,
+        "14": 16,
+        "15": 16,
+        "16": 16,
+        "17": 12,
+        "18": 5
+      }
     },
     {
       "id": "asgn-040",
@@ -1906,7 +2322,19 @@
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "TH"
+      "roomType": "TH",
+      "weeklyHours": {
+        "1": 8,
+        "2": 4,
+        "3": 8,
+        "4": 8,
+        "5": 8,
+        "6": 8,
+        "7": 8,
+        "8": 8,
+        "9": 8,
+        "10": 7
+      }
     },
     {
       "id": "asgn-041",
@@ -1938,7 +2366,29 @@
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "TH"
+      "roomType": "TH",
+      "weeklyHours": {
+        "1": 4,
+        "2": 4,
+        "3": 4,
+        "4": 4,
+        "5": 4,
+        "6": 4,
+        "7": 4,
+        "8": 4,
+        "9": 4,
+        "10": 4,
+        "11": 4,
+        "12": 4,
+        "13": 4,
+        "14": 4,
+        "15": 4,
+        "16": 4,
+        "17": 4,
+        "18": 4,
+        "19": 4,
+        "20": 3
+      }
     },
     {
       "id": "asgn-042",
@@ -1970,7 +2420,25 @@
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "TH"
+      "roomType": "TH",
+      "weeklyHours": {
+        "1": 8,
+        "2": 8,
+        "3": 8,
+        "4": 8,
+        "5": 8,
+        "6": 8,
+        "7": 8,
+        "8": 8,
+        "9": 8,
+        "10": 8,
+        "11": 8,
+        "12": 8,
+        "13": 8,
+        "14": 8,
+        "15": 8,
+        "16": 4
+      }
     },
     {
       "id": "asgn-043",
@@ -2002,7 +2470,21 @@
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "TH"
+      "roomType": "TH",
+      "weeklyHours": {
+        "1": 4,
+        "2": 4,
+        "3": 4,
+        "4": 4,
+        "5": 4,
+        "6": 4,
+        "7": 4,
+        "9": 4,
+        "10": 4,
+        "11": 4,
+        "12": 4,
+        "13": 5
+      }
     },
     {
       "id": "asgn-044",
@@ -2034,7 +2516,24 @@
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "TH"
+      "roomType": "TH",
+      "weeklyHours": {
+        "1": 4,
+        "2": 4,
+        "3": 4,
+        "4": 4,
+        "5": 4,
+        "6": 4,
+        "7": 4,
+        "8": 4,
+        "9": 4,
+        "10": 4,
+        "12": 4,
+        "13": 4,
+        "14": 4,
+        "15": 4,
+        "16": 4
+      }
     },
     {
       "id": "asgn-045",
@@ -2066,7 +2565,28 @@
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "TH"
+      "roomType": "TH",
+      "weeklyHours": {
+        "1": 4,
+        "2": 4,
+        "3": 4,
+        "4": 4,
+        "5": 4,
+        "6": 4,
+        "7": 4,
+        "8": 4,
+        "9": 4,
+        "10": 4,
+        "11": 4,
+        "12": 4,
+        "13": 4,
+        "14": 4,
+        "15": 4,
+        "16": 4,
+        "17": 4,
+        "18": 4,
+        "19": 3
+      }
     },
     {
       "id": "asgn-046",
@@ -2098,7 +2618,18 @@
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "TH"
+      "roomType": "TH",
+      "weeklyHours": {
+        "1": 12,
+        "2": 12,
+        "3": 12,
+        "4": 12,
+        "5": 12,
+        "6": 12,
+        "7": 12,
+        "8": 12,
+        "9": 9
+      }
     },
     {
       "id": "asgn-047",
@@ -2130,7 +2661,17 @@
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "TH"
+      "roomType": "TH",
+      "weeklyHours": {
+        "13": 4,
+        "14": 4,
+        "15": 4,
+        "16": 8,
+        "17": 4,
+        "18": 8,
+        "19": 12,
+        "20": 16
+      }
     },
     {
       "id": "asgn-048",
@@ -2162,7 +2703,15 @@
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "TH"
+      "roomType": "TH",
+      "weeklyHours": {
+        "13": 4,
+        "14": 12,
+        "15": 16,
+        "16": 12,
+        "17": 8,
+        "18": 8
+      }
     },
     {
       "id": "asgn-049",
@@ -2232,7 +2781,17 @@
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "TH"
+      "roomType": "TH",
+      "weeklyHours": {
+        "1": 8,
+        "2": 8,
+        "3": 8,
+        "4": 8,
+        "5": 8,
+        "6": 8,
+        "7": 8,
+        "8": 4
+      }
     },
     {
       "id": "asgn-051",
@@ -2326,7 +2885,24 @@
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "LT"
+      "roomType": "LT",
+      "weeklyHours": {
+        "1": 8,
+        "2": 4,
+        "3": 4,
+        "4": 4,
+        "5": 4,
+        "6": 4,
+        "7": 8,
+        "8": 8,
+        "9": 8,
+        "10": 8,
+        "11": 8,
+        "12": 8,
+        "13": 8,
+        "14": 8,
+        "15": 2
+      }
     },
     {
       "id": "asgn-054",
@@ -2358,7 +2934,15 @@
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "TH"
+      "roomType": "TH",
+      "weeklyHours": {
+        "15": 8,
+        "16": 8,
+        "17": 8,
+        "18": 16,
+        "19": 16,
+        "20": 19
+      }
     },
     {
       "id": "asgn-055",
@@ -2453,7 +3037,18 @@
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "TH"
+      "roomType": "TH",
+      "weeklyHours": {
+        "11": 4,
+        "12": 8,
+        "13": 8,
+        "14": 8,
+        "15": 8,
+        "16": 8,
+        "17": 4,
+        "18": 16,
+        "19": 11
+      }
     },
     {
       "id": "asgn-058",
@@ -2485,7 +3080,17 @@
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "LT"
+      "roomType": "LT",
+      "weeklyHours": {
+        "10": 12,
+        "11": 8,
+        "12": 12,
+        "13": 12,
+        "14": 12,
+        "15": 12,
+        "16": 8,
+        "17": 3
+      }
     },
     {
       "id": "asgn-059",
@@ -2517,7 +3122,17 @@
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "LT"
+      "roomType": "LT",
+      "weeklyHours": {
+        "1": 8,
+        "2": 8,
+        "3": 8,
+        "4": 8,
+        "5": 8,
+        "6": 8,
+        "7": 8,
+        "8": 4
+      }
     },
     {
       "id": "asgn-060",
@@ -2549,7 +3164,17 @@
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "TH"
+      "roomType": "TH",
+      "weeklyHours": {
+        "1": 8,
+        "2": 8,
+        "3": 8,
+        "4": 8,
+        "5": 8,
+        "6": 8,
+        "7": 8,
+        "8": 4
+      }
     },
     {
       "id": "asgn-061",
@@ -2581,7 +3206,21 @@
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "TH"
+      "roomType": "TH",
+      "weeklyHours": {
+        "9": 4,
+        "10": 4,
+        "11": 4,
+        "12": 4,
+        "13": 4,
+        "14": 4,
+        "15": 4,
+        "16": 8,
+        "17": 8,
+        "18": 8,
+        "19": 8,
+        "20": 4
+      }
     },
     {
       "id": "asgn-062",
@@ -2613,7 +3252,21 @@
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "LT"
+      "roomType": "LT",
+      "weeklyHours": {
+        "1": 8,
+        "2": 4,
+        "3": 8,
+        "4": 4,
+        "5": 8,
+        "6": 8,
+        "7": 8,
+        "8": 8,
+        "10": 8,
+        "12": 8,
+        "13": 4,
+        "15": 3
+      }
     },
     {
       "id": "asgn-063",
@@ -2645,7 +3298,22 @@
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "LT"
+      "roomType": "LT",
+      "weeklyHours": {
+        "1": 8,
+        "2": 4,
+        "3": 8,
+        "4": 4,
+        "5": 8,
+        "6": 4,
+        "7": 8,
+        "8": 8,
+        "10": 8,
+        "11": 4,
+        "12": 8,
+        "13": 8,
+        "14": 3
+      }
     },
     {
       "id": "asgn-064",
@@ -2708,7 +3376,23 @@
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "TH"
+      "roomType": "TH",
+      "weeklyHours": {
+        "1": 4,
+        "2": 4,
+        "3": 4,
+        "4": 4,
+        "5": 4,
+        "6": 4,
+        "7": 4,
+        "8": 4,
+        "9": 4,
+        "10": 4,
+        "12": 4,
+        "13": 4,
+        "14": 8,
+        "15": 4
+      }
     },
     {
       "id": "asgn-066",
@@ -2740,7 +3424,22 @@
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "LT"
+      "roomType": "LT",
+      "weeklyHours": {
+        "1": 4,
+        "2": 4,
+        "3": 4,
+        "4": 4,
+        "5": 4,
+        "6": 4,
+        "7": 4,
+        "8": 4,
+        "9": 4,
+        "10": 4,
+        "12": 8,
+        "13": 8,
+        "14": 4
+      }
     },
     {
       "id": "asgn-067",
@@ -2772,7 +3471,16 @@
       "batchId": "hop-dong-chinh",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "TH"
+      "roomType": "TH",
+      "weeklyHours": {
+        "13": 8,
+        "14": 8,
+        "15": 8,
+        "16": 16,
+        "17": 8,
+        "18": 16,
+        "19": 11
+      }
     },
     {
       "id": "asgn-068",
@@ -2836,7 +3544,18 @@
       "batchId": "hop-dong-bs-2",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "LT"
+      "roomType": "LT",
+      "weeklyHours": {
+        "10": 4,
+        "11": 4,
+        "12": 4,
+        "13": 8,
+        "14": 12,
+        "15": 12,
+        "16": 12,
+        "17": 8,
+        "18": 11
+      }
     },
     {
       "id": "asgn-070",
@@ -2868,7 +3587,11 @@
       "batchId": "hop-dong-bs-2",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "LT"
+      "roomType": "LT",
+      "weeklyHours": {
+        "19": 48,
+        "20": 27
+      }
     },
     {
       "id": "asgn-071",
@@ -2908,7 +3631,15 @@
       "batchId": "hop-dong-bs-2",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "LT"
+      "roomType": "LT",
+      "weeklyHours": {
+        "14": 8,
+        "15": 8,
+        "16": 16,
+        "17": 8,
+        "18": 12,
+        "20": 12
+      }
     },
     {
       "id": "asgn-076",
@@ -2939,7 +3670,16 @@
       "batchId": "hop-dong-bs-3",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "LT"
+      "roomType": "LT",
+      "weeklyHours": {
+        "14": 8,
+        "15": 8,
+        "16": 8,
+        "17": 8,
+        "18": 4,
+        "19": 16,
+        "20": 23
+      }
     },
     {
       "id": "asgn-077",
@@ -2970,7 +3710,16 @@
       "batchId": "hop-dong-bs-3",
       "activeInProgress": true,
       "supersededByBatchId": null,
-      "roomType": "LT"
+      "roomType": "LT",
+      "weeklyHours": {
+        "14": 4,
+        "15": 4,
+        "16": 4,
+        "17": 4,
+        "18": 4,
+        "19": 4,
+        "20": 4
+      }
     },
     {
       "id": "asgn-072",
