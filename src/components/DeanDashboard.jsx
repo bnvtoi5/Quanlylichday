@@ -1,7 +1,9 @@
 import React, { useMemo, useState } from 'react';
 import {
   AlertTriangle,
+  ArrowUpDown,
   Calendar,
+  CalendarCheck,
   CheckCircle2,
   ChevronDown,
   ChevronLeft,
@@ -16,12 +18,19 @@ import {
   TrendingUp,
   UserCheck,
   Users,
+  X,
 } from 'lucide-react';
 import {
+  addDays,
   buildWeeks,
+  classifyAssignmentByCutoff,
+  compareByCutoff,
   computeAssignmentProgress,
   detectConflicts,
   formatFullDate,
+  formatShortDate,
+  parseISODate,
+  toISODate,
 } from '../utils/calendar';
 
 const STATE_BADGE = {
@@ -64,6 +73,8 @@ export default function DeanDashboard({
   const [search, setSearch] = useState('');
   const [typeFilter, setTypeFilter] = useState('ALL'); // ALL | co_huu | hop_dong
   const [stateFilter, setStateFilter] = useState('ALL'); // ALL | completed | in_progress | unscheduled | upcoming
+  const [cutoffDate, setCutoffDate] = useState(''); // 'YYYY-MM-DD' — sort/filter courses finishing 100% before this date (NEVER alters % labels!)
+  const [cutoffMode, setCutoffMode] = useState('sort'); // 'sort' | 'only_soon' | 'only_before'
   const [expandedIds, setExpandedIds] = useState(() => new Set());
 
   const currentWeek = data.meta.currentWeek == null ? 1 : Number(data.meta.currentWeek);
@@ -72,12 +83,38 @@ export default function DeanDashboard({
   const { weeks } = useMemo(() => buildWeeks(data.calendar), [data.calendar]);
   const weekInfo = currentWeek === 0 ? null : weeks.find((w) => w.weekNum === currentWeek) || weeks[0];
 
+  // Quick cutoff date presets (Monday of next week, +2 weeks, end of semester)
+  const cutoffPresets = useMemo(() => {
+    const baseStart = parseISODate(data.calendar?.startDate || '2026-09-07');
+    const progWks = Number(data.calendar?.progressWeeks || data.calendar?.totalWeeks || 20);
+    const nextW = Math.min(progWks + 1, Math.max(2, currentWeek + 1));
+    const plus2W = Math.min(progWks + 1, Math.max(3, currentWeek + 2));
+    const endW = progWks + 1;
+    const mk = (label, wkNum) => {
+      const dt = addDays(baseStart, (wkNum - 1) * 7);
+      return { label, iso: toISODate(dt), short: formatShortDate(dt) };
+    };
+    const list = [mk('Đầu tuần sau', nextW), mk('+2 tuần', plus2W), mk('Cuối HK', endW)];
+    const seen = new Set();
+    return list.filter((p) => {
+      if (seen.has(p.iso)) return false;
+      seen.add(p.iso);
+      return true;
+    });
+  }, [data.calendar, currentWeek]);
+
+  const cutoffDateLabel = useMemo(() => {
+    if (!cutoffDate) return '';
+    return formatFullDate(parseISODate(cutoffDate));
+  }, [cutoffDate]);
+
   const teacherMap = useMemo(
     () => Object.fromEntries(data.teachers.map((t) => [t.id, t])),
     [data.teachers]
   );
 
   // Enrich every active non-transfer assignment with automatic progress as of currentWeek
+  // plus projected completion date & cutoff classification (progress % is NEVER modified!)
   const enrichedCourses = useMemo(() => {
     return data.assignments
       .filter((a) => a.activeInProgress && a.status !== 'transfer')
@@ -89,9 +126,26 @@ export default function DeanDashboard({
           type: 'hop_dong',
         };
         const prog = computeAssignmentProgress(a, currentWeek, data.calendar);
-        return { assignment: a, teacher, prog };
+        const cutoff = classifyAssignmentByCutoff(a, prog, data.calendar, cutoffDate);
+        return { assignment: a, teacher, prog, cutoff };
       });
-  }, [data.assignments, teacherMap, currentWeek, data.calendar]);
+  }, [data.assignments, teacherMap, currentWeek, data.calendar, cutoffDate]);
+
+  // Summary counts for the selected cutoff date
+  const cutoffStats = useMemo(() => {
+    if (!cutoffDate) return null;
+    let soon100 = 0;
+    let already100 = 0;
+    let shortHours = 0;
+    let afterCutoff = 0;
+    for (const item of enrichedCourses) {
+      if (item.cutoff.bucket === 'soon_100') soon100++;
+      else if (item.cutoff.bucket === 'already_100') already100++;
+      else if (item.cutoff.bucket === 'short_hours') shortHours++;
+      else if (item.cutoff.bucket === 'after_cutoff') afterCutoff++;
+    }
+    return { soon100, already100, total100: soon100 + already100, shortHours, afterCutoff };
+  }, [enrichedCourses, cutoffDate]);
 
   // Aggregate weekly progress per Teacher
   const teacherReports = useMemo(() => {
@@ -110,6 +164,10 @@ export default function DeanDashboard({
           unscheduledCount: 0,
           upcomingCount: 0,
           missedHours: 0,
+          soon100Count: 0,
+          already100BeforeCount: 0,
+          shortBeforeCount: 0,
+          earliestSoonIso: '9999-99-99',
         });
       }
       const grp = map.get(tid);
@@ -122,6 +180,15 @@ export default function DeanDashboard({
       else if (item.prog.state === 'unscheduled') grp.unscheduledCount++;
       else grp.upcomingCount++;
       grp.missedHours += item.prog.disruptions?.totalMissedHours || 0;
+      if (item.cutoff?.bucket === 'soon_100') {
+        grp.soon100Count++;
+        const iso = item.cutoff.completion?.endDateISO || '9999-99-99';
+        if (iso < grp.earliestSoonIso) grp.earliestSoonIso = iso;
+      } else if (item.cutoff?.bucket === 'already_100') {
+        grp.already100BeforeCount++;
+      } else if (item.cutoff?.bucket === 'short_hours') {
+        grp.shortBeforeCount++;
+      }
     }
 
     const list = [...map.values()].map((g) => {
@@ -139,8 +206,13 @@ export default function DeanDashboard({
         summaryState = 'in_progress';
       }
 
+      const sortedCourses = cutoffDate
+        ? [...g.courses].sort((a, b) => compareByCutoff(a.cutoff, b.cutoff))
+        : g.courses;
+
       return {
         ...g,
+        courses: sortedCourses,
         totalHours,
         taughtHours,
         remainingHours,
@@ -150,8 +222,22 @@ export default function DeanDashboard({
       };
     });
 
-    // Sort: Cơ hữu first, then by % descending, then name
+    // Sort: if cutoffDate is active, prioritize teachers with courses finishing before cutoff!
     list.sort((a, b) => {
+      if (cutoffDate) {
+        const aHasSoon = a.soon100Count > 0 ? 1 : 0;
+        const bHasSoon = b.soon100Count > 0 ? 1 : 0;
+        if (aHasSoon !== bHasSoon) return bHasSoon - aHasSoon;
+        if (aHasSoon && bHasSoon) {
+          if (a.earliestSoonIso !== b.earliestSoonIso) {
+            return a.earliestSoonIso.localeCompare(b.earliestSoonIso);
+          }
+          if (b.soon100Count !== a.soon100Count) return b.soon100Count - a.soon100Count;
+        }
+        const aHasDone = a.already100BeforeCount > 0 ? 1 : 0;
+        const bHasDone = b.already100BeforeCount > 0 ? 1 : 0;
+        if (aHasDone !== bHasDone) return bHasDone - aHasDone;
+      }
       if (a.teacher.type !== b.teacher.type) {
         return a.teacher.type === 'co_huu' ? -1 : 1;
       }
@@ -160,7 +246,7 @@ export default function DeanDashboard({
     });
 
     return list;
-  }, [enrichedCourses]);
+  }, [enrichedCourses, cutoffDate]);
 
   // Overall Faculty KPIs
   const facultyStats = useMemo(() => {
@@ -199,6 +285,10 @@ export default function DeanDashboard({
       if (stateFilter !== 'ALL' && stateFilter !== 'unscheduled' && tr.summaryState !== stateFilter) {
         return false;
       }
+      if (cutoffDate) {
+        if (cutoffMode === 'only_soon' && tr.soon100Count === 0) return false;
+        if (cutoffMode === 'only_before' && tr.soon100Count + tr.already100BeforeCount === 0) return false;
+      }
       if (!q) return true;
       return (
         tr.teacher.name.toLowerCase().includes(q) ||
@@ -209,14 +299,24 @@ export default function DeanDashboard({
         )
       );
     });
-  }, [teacherReports, search, typeFilter, stateFilter]);
+  }, [teacherReports, search, typeFilter, stateFilter, cutoffDate, cutoffMode]);
 
-  // Filtered flat courses list
+  // Filtered & sorted flat courses list (cutoff ONLY sorts/filters — NEVER alters real progress %!)
   const filteredCourses = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return enrichedCourses.filter((item) => {
+    const list = enrichedCourses.filter((item) => {
       if (typeFilter !== 'ALL' && item.teacher.type !== typeFilter) return false;
       if (stateFilter !== 'ALL' && item.prog.state !== stateFilter) return false;
+      if (cutoffDate) {
+        if (cutoffMode === 'only_soon' && item.cutoff.bucket !== 'soon_100') return false;
+        if (
+          cutoffMode === 'only_before' &&
+          item.cutoff.bucket !== 'soon_100' &&
+          item.cutoff.bucket !== 'already_100'
+        ) {
+          return false;
+        }
+      }
       if (!q) return true;
       return (
         item.teacher.name.toLowerCase().includes(q) ||
@@ -224,7 +324,16 @@ export default function DeanDashboard({
         item.assignment.className.toLowerCase().includes(q)
       );
     });
-  }, [enrichedCourses, search, typeFilter, stateFilter]);
+
+    if (cutoffDate) {
+      return [...list].sort((a, b) => {
+        const cmp = compareByCutoff(a.cutoff, b.cutoff);
+        if (cmp !== 0) return cmp;
+        return a.assignment.className.localeCompare(b.assignment.className, 'vi');
+      });
+    }
+    return list;
+  }, [enrichedCourses, search, typeFilter, stateFilter, cutoffDate, cutoffMode]);
 
   const conflicts = useMemo(
     () => detectConflicts(data.assignments, data.teachers),
@@ -545,6 +654,121 @@ export default function DeanDashboard({
           </div>
         </div>
 
+        {/* Cutoff Date Sort Bar: Find courses reaching 100% BEFORE a target date (e.g., exam/inspection date) without altering % labels */}
+        <div
+          className={`px-4 py-2.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2.5 text-xs transition-colors ${
+            cutoffDate ? 'bg-violet-50/80' : 'bg-white'
+          }`}
+        >
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 font-bold text-slate-700">
+              <CalendarCheck
+                className={`w-4 h-4 ${cutoffDate ? 'text-violet-700' : 'text-indigo-500'}`}
+              />
+              Môn đạt 100% trước ngày:
+            </span>
+            <input
+              type="date"
+              value={cutoffDate}
+              onChange={(e) => setCutoffDate(e.target.value)}
+              className={`px-2.5 py-1 text-xs rounded-lg border font-semibold focus:outline-none focus:ring-2 focus:ring-violet-500 ${
+                cutoffDate
+                  ? 'border-violet-400 bg-white text-violet-950'
+                  : 'border-slate-200 bg-slate-50 text-slate-700'
+              }`}
+              title="Chọn ngày mốc kiểm tra/thi — chỉ xếp ưu tiên (sort) môn xong trước ngày này, giữ nguyên nhãn % thực tế"
+            />
+            <div className="flex flex-wrap items-center gap-1">
+              {cutoffPresets.map((p) => {
+                const active = cutoffDate === p.iso;
+                return (
+                  <button
+                    key={p.iso}
+                    type="button"
+                    onClick={() => setCutoffDate(active ? '' : p.iso)}
+                    className={`px-2 py-1 rounded-md text-[11px] font-semibold border transition cursor-pointer ${
+                      active
+                        ? 'bg-violet-600 text-white border-violet-600'
+                        : 'bg-slate-50 hover:bg-violet-50 text-slate-600 hover:text-violet-800 border-slate-200'
+                    }`}
+                  >
+                    {p.label} ({p.short})
+                  </button>
+                );
+              })}
+            </div>
+            {cutoffDate && (
+              <button
+                type="button"
+                onClick={() => {
+                  setCutoffDate('');
+                  setCutoffMode('sort');
+                }}
+                className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold text-slate-600 hover:text-rose-700 hover:bg-rose-50 border border-slate-200 bg-white cursor-pointer"
+              >
+                <X className="w-3 h-3" />
+                Bỏ mốc
+              </button>
+            )}
+          </div>
+
+          {cutoffDate && cutoffStats ? (
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="inline-flex items-center rounded-lg border border-violet-200 bg-white overflow-hidden text-[11px] font-bold">
+                <button
+                  type="button"
+                  onClick={() => setCutoffMode('sort')}
+                  className={`px-2.5 py-1 inline-flex items-center gap-1 cursor-pointer transition ${
+                    cutoffMode === 'sort'
+                      ? 'bg-violet-600 text-white'
+                      : 'text-slate-600 hover:bg-violet-50'
+                  }`}
+                  title="Giữ đủ toàn bộ danh sách, chỉ đưa môn sắp/đã 100% trước ngày mốc lên đầu"
+                >
+                  <ArrowUpDown className="w-3 h-3" />
+                  Chỉ xếp lên đầu
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCutoffMode('only_soon')}
+                  className={`px-2.5 py-1 cursor-pointer transition border-l border-violet-200 ${
+                    cutoffMode === 'only_soon'
+                      ? 'bg-violet-600 text-white'
+                      : 'text-violet-800 hover:bg-violet-50'
+                  }`}
+                  title="Chỉ hiện các môn đang dạy (<100%) sẽ đạt 100% trước ngày mốc"
+                >
+                  Sắp 100% ({cutoffStats.soon100})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCutoffMode('only_before')}
+                  className={`px-2.5 py-1 cursor-pointer transition border-l border-violet-200 ${
+                    cutoffMode === 'only_before'
+                      ? 'bg-violet-600 text-white'
+                      : 'text-slate-700 hover:bg-violet-50'
+                  }`}
+                  title="Hiện tất cả môn sẽ hoặc đã đạt 100% trước ngày mốc"
+                >
+                  Đủ 100% trước {cutoffDateLabel.slice(0, 5)} ({cutoffStats.total100})
+                </button>
+              </div>
+              {cutoffStats.shortHours > 0 && (
+                <span className="px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300 text-[10.5px] font-bold">
+                  {cutoffStats.shortHours} môn hết lịch nhưng thiếu giờ
+                </span>
+              )}
+              <span className="text-[10.5px] text-slate-500 italic">
+                (Nhãn % giữ nguyên theo Tuần {displayCurrentWeek})
+              </span>
+            </div>
+          ) : (
+            <span className="text-[11px] text-slate-400">
+              Chọn ngày kiểm tra để đẩy môn sắp đạt 100% lên đầu mà không làm đổi nhãn %
+            </span>
+          )}
+        </div>
+
         {/* View 1: Grouped by Teacher (Expandable) */}
         {viewMode === 'by_teacher' ? (
           <div className="overflow-x-auto">
@@ -586,8 +810,13 @@ export default function DeanDashboard({
                               <ChevronDown className="w-4 h-4 text-slate-400 shrink-0" />
                             )}
                             <div>
-                              <div className="font-bold text-slate-900 text-[13px]">
-                                {tr.teacher.name}
+                              <div className="font-bold text-slate-900 text-[13px] flex flex-wrap items-center gap-1.5">
+                                <span>{tr.teacher.name}</span>
+                                {cutoffDate && tr.soon100Count > 0 && (
+                                  <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-violet-100 text-violet-800 border border-violet-300">
+                                    {tr.soon100Count} môn sắp 100% trước {cutoffDateLabel.slice(0, 5)}
+                                  </span>
+                                )}
                               </div>
                               {tr.hasUnscheduled && (
                                 <div className="text-[10.5px] text-rose-700 font-semibold">
@@ -652,19 +881,28 @@ export default function DeanDashboard({
                                     <th className="py-2 px-3 text-left font-bold">Môn học / Mô đun</th>
                                     <th className="py-2 px-3 text-center font-bold">Phòng · Buổi</th>
                                     <th className="py-2 px-3 text-center font-bold">Khung tuần</th>
+                                    <th className="py-2 px-3 text-center font-bold">Dự kiến xong</th>
                                     <th className="py-2 px-3 text-right font-bold">Đã dạy / Tổng</th>
                                     <th className="py-2 px-3 text-center font-bold w-36">Tiến độ</th>
                                     <th className="py-2 px-3 text-center font-bold">Chế độ</th>
                                   </tr>
                                 </thead>
                                 <tbody className="divide-y divide-slate-100">
-                                  {tr.courses.map(({ assignment: a, prog }) => {
+                                  {tr.courses.map(({ assignment: a, prog, cutoff }) => {
                                     const st = STATE_BADGE[prog.state] || STATE_BADGE.in_progress;
                                     const segRange = (a.segments || [])
-                                      .map((s) => `T${s.startWeek}→T${s.endWeek}`)
+                                      .map((s) => `T${s.startWeek + weekOffset}→T${s.endWeek + weekOffset}`)
                                       .join(', ');
+                                    const comp = cutoff?.completion;
                                     return (
-                                      <tr key={a.id} className="hover:bg-slate-50">
+                                      <tr
+                                        key={a.id}
+                                        className={
+                                          cutoff?.bucket === 'soon_100'
+                                            ? 'bg-violet-50/50 hover:bg-violet-50'
+                                            : 'hover:bg-slate-50'
+                                        }
+                                      >
                                         <td className="py-2 px-3 font-bold text-slate-800 whitespace-nowrap">
                                           {a.className}{' '}
                                           <span className="text-[10px] font-semibold text-slate-500">
@@ -685,6 +923,36 @@ export default function DeanDashboard({
                                         </td>
                                         <td className="py-2 px-3 text-center font-mono text-slate-600">
                                           {segRange || '—'}
+                                        </td>
+                                        <td className="py-2 px-3 text-center whitespace-nowrap">
+                                          {comp ? (
+                                            <div className="inline-flex flex-col items-center gap-0.5">
+                                              <span
+                                                className={`font-mono font-semibold ${
+                                                  cutoff?.bucket === 'soon_100'
+                                                    ? 'text-violet-800'
+                                                    : cutoff?.bucket === 'after_cutoff'
+                                                    ? 'text-slate-400'
+                                                    : 'text-slate-700'
+                                                }`}
+                                                title={`Dự kiến kết thúc ${comp.dayShort}, ${comp.endDateFull} (Tuần ${comp.displayEndWeek})`}
+                                              >
+                                                {comp.dayShort} {comp.endDateShort}
+                                              </span>
+                                              {cutoff?.bucket === 'soon_100' && (
+                                                <span className="px-1.5 py-0.2 rounded bg-violet-100 text-violet-800 border border-violet-300 text-[9px] font-bold">
+                                                  Sắp 100%
+                                                </span>
+                                              )}
+                                              {cutoff?.bucket === 'short_hours' && (
+                                                <span className="px-1.5 py-0.2 rounded bg-amber-100 text-amber-900 border border-amber-300 text-[9px] font-bold">
+                                                  Thiếu giờ ({comp.projectedFinalPercent}%)
+                                                </span>
+                                              )}
+                                            </div>
+                                          ) : (
+                                            <span className="text-slate-400">—</span>
+                                          )}
                                         </td>
                                         <td className="py-2 px-3 text-right font-mono font-bold text-slate-800 whitespace-nowrap">
                                           <span className="text-sky-700">{prog.taughtHours}</span> / {prog.totalHours}G
@@ -764,6 +1032,7 @@ export default function DeanDashboard({
                   <th className="py-2.5 px-3 font-bold">Lớp / Nhóm</th>
                   <th className="py-2.5 px-3 font-bold">Môn học / Mô đun</th>
                   <th className="py-2.5 px-3 text-center font-bold">Khung tuần</th>
+                  <th className="py-2.5 px-3 text-center font-bold whitespace-nowrap">Dự kiến xong</th>
                   <th className="py-2.5 px-3 text-right font-bold">Đã dạy</th>
                   <th className="py-2.5 px-3 text-right font-bold">Tổng tiết</th>
                   <th className="py-2.5 px-3 text-right font-bold">Còn lại</th>
@@ -772,13 +1041,26 @@ export default function DeanDashboard({
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {filteredCourses.map(({ assignment: a, teacher, prog }, idx) => {
+                {filteredCourses.map(({ assignment: a, teacher, prog, cutoff }, idx) => {
                   const st = STATE_BADGE[prog.state] || STATE_BADGE.in_progress;
                   const segRange = (a.segments || [])
-                    .map((s) => `T${s.startWeek}→T${s.endWeek}`)
+                    .map((s) => `T${s.startWeek + weekOffset}→T${s.endWeek + weekOffset}`)
                     .join(', ');
+                  const comp = cutoff?.completion;
+                  const isSoon = cutoff?.bucket === 'soon_100';
+                  const isShort = cutoff?.bucket === 'short_hours';
+                  const isAfter = cutoff?.bucket === 'after_cutoff';
                   return (
-                    <tr key={a.id} className="hover:bg-slate-50">
+                    <tr
+                      key={a.id}
+                      className={
+                        isSoon
+                          ? 'bg-violet-50/50 hover:bg-violet-50/90'
+                          : isShort
+                          ? 'bg-amber-50/40 hover:bg-amber-50/80'
+                          : 'hover:bg-slate-50'
+                      }
+                    >
                       <td className="py-2 px-3 text-center text-slate-500 font-bold">{idx + 1}</td>
                       <td className="py-2 px-3 font-semibold text-slate-900 whitespace-nowrap">
                         {teacher.name}
@@ -788,6 +1070,43 @@ export default function DeanDashboard({
                       </td>
                       <td className="py-2 px-3 font-medium text-slate-900">{a.subject}</td>
                       <td className="py-2 px-3 text-center font-mono text-slate-600">{segRange || '—'}</td>
+                      <td className="py-2 px-3 text-center whitespace-nowrap">
+                        {comp ? (
+                          <div className="inline-flex flex-col items-center gap-0.5">
+                            <span
+                              className={`font-mono text-[11px] font-bold ${
+                                isSoon
+                                  ? 'text-violet-800'
+                                  : isShort
+                                  ? 'text-amber-800'
+                                  : isAfter
+                                  ? 'text-slate-400'
+                                  : 'text-slate-700'
+                              }`}
+                              title={`Dự kiến kết thúc ${comp.dayShort}, ${comp.endDateFull} (Tuần ${comp.displayEndWeek})`}
+                            >
+                              {comp.dayShort} {comp.endDateShort}
+                            </span>
+                            {isSoon && (
+                              <span className="px-1.5 py-0.5 rounded bg-violet-100 text-violet-800 border border-violet-300 text-[9px] font-bold leading-none">
+                                Sắp 100% trước {cutoffDateLabel.slice(0, 5)}
+                              </span>
+                            )}
+                            {cutoff?.bucket === 'already_100' && (
+                              <span className="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200 text-[9px] font-semibold leading-none">
+                                Trước {cutoffDateLabel.slice(0, 5)}
+                              </span>
+                            )}
+                            {isShort && (
+                              <span className="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300 text-[9px] font-bold leading-none">
+                                Thiếu giờ ({comp.projectedFinalPercent}%)
+                              </span>
+                            )}
+                          </div>
+                        ) : (
+                          <span className="text-slate-400">—</span>
+                        )}
+                      </td>
                       <td className="py-2 px-3 text-right font-mono font-bold text-sky-800">
                         {prog.taughtHours}
                       </td>

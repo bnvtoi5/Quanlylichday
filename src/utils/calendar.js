@@ -26,6 +26,14 @@ export function formatFullDate(date) {
   return `${d}/${m}/${date.getFullYear()}`;
 }
 
+export function toISODate(date) {
+  if (!(date instanceof Date) || Number.isNaN(date.getTime())) return '';
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
 /**
  * Generates array of weeks and month header groups from calendar config
  */
@@ -1359,4 +1367,133 @@ export function getWeekActivityType(assignment, weekNum, calendar) {
  */
 export function isActiveInWeek(assignment, weekNum, calendar) {
   return getWeekActivityType(assignment, weekNum, calendar) !== null;
+}
+
+/**
+ * Compute exact projected completion date of an assignment (WITHOUT changing its current progress %).
+ * Uses last active week (from weeklyHours or segments + spillover) and last teaching weekday in that week.
+ */
+export function getAssignmentCompletionInfo(assignment, calendar) {
+  if (!assignment || assignment.status === 'transfer' || assignment.status === 'unscheduled') {
+    return null;
+  }
+  const segs = (assignment.segments || []).filter((s) => !s.isTransfer);
+  if (!segs.length) return null;
+
+  const remInfo = getRemainderInfo(assignment, calendar);
+  let endWeek = Math.max(...segs.map((s) => Number(s.endWeek) || 0));
+
+  const whMap = assignment.weeklyHours;
+  if (whMap && typeof whMap === 'object' && Object.keys(whMap).length > 0) {
+    const positiveWeeks = Object.entries(whMap)
+      .filter(([, hrs]) => (Number(hrs) || 0) > 0)
+      .map(([wk]) => Number(wk))
+      .filter((wk) => !Number.isNaN(wk));
+    if (positiveWeeks.length > 0) {
+      endWeek = Math.max(endWeek, Math.max(...positiveWeeks));
+    }
+  } else if (remInfo.kind === 'next_week' && remInfo.spilloverWeek > endWeek) {
+    endWeek = remInfo.spilloverWeek;
+  }
+
+  if (endWeek <= 0) return null;
+
+  // Find last active segment to extract weekday of final session
+  const lastSeg = [...segs].sort((a, b) => (Number(b.endWeek) || 0) - (Number(a.endWeek) || 0))[0];
+  const slotStr = lastSeg?.slot || assignment.scheduleSlot || '';
+  const slotSet = parseScheduleSlots(slotStr);
+
+  // Exclude whole-day school holidays on endWeek if any
+  const endWeekDayOffs = (calendar?.dayOffs || []).filter((d) => Number(d.week) === endWeek);
+  const activeDays = [];
+  for (const s of slotSet) {
+    const sess = s[0];
+    const day = Number(s.slice(1));
+    if (day < 2 || day > 7) continue;
+    const blocked = endWeekDayOffs.some(
+      (d) => Number(d.day) === day && (d.session === 'SC' || d.session === sess)
+    );
+    if (!blocked) activeDays.push(day);
+  }
+
+  let endDayOfWeek = 7; // Default Thứ 7 (conservative end of teaching week)
+  if (activeDays.length > 0) {
+    endDayOfWeek = Math.max(...activeDays);
+  } else if (slotSet.size > 0) {
+    const allDays = [...slotSet].map((s) => Number(s.slice(1))).filter((d) => d >= 2 && d <= 7);
+    if (allDays.length > 0) endDayOfWeek = Math.max(...allDays);
+  }
+
+  const calStart = parseISODate(calendar?.startDate || '2026-09-07');
+  const weekMonday = addDays(calStart, (endWeek - 1) * 7);
+  const endDate = addDays(weekMonday, endDayOfWeek - 2);
+  const endDateISO = toISODate(endDate);
+  const weekOffset = Number(calendar?.weekNumberOffset) || 0;
+  const displayEndWeek = endWeek + weekOffset;
+
+  // Check whether this course actually reaches 100% by endWeek (flags under-scheduled courses honestly)
+  const projectedProg = computeAssignmentProgress(assignment, endWeek, calendar);
+  const reachesFull100 = projectedProg.percent >= 100;
+
+  return {
+    endWeek,
+    displayEndWeek,
+    endDayOfWeek,
+    dayShort: `T${endDayOfWeek}`,
+    endDate,
+    endDateISO,
+    endDateShort: formatShortDate(endDate),
+    endDateFull: formatFullDate(endDate),
+    reachesFull100,
+    projectedFinalPercent: projectedProg.percent,
+  };
+}
+
+/**
+ * Classify an assignment against a user-chosen cutoff date ('YYYY-MM-DD') for sorting/filtering.
+ * NEVER mutates or overrides the real current progress (`prog.percent` / `prog.state`).
+ * Strict "trước ngày X": endDateISO < cutoffDateISO (finished on or before day X-1).
+ */
+export function classifyAssignmentByCutoff(assignment, prog, calendar, cutoffDateISO) {
+  const completion = getAssignmentCompletionInfo(assignment, calendar);
+  if (!cutoffDateISO) {
+    return { completion, bucket: 'none', sortRank: 0, isBeforeCutoff: false };
+  }
+  if (!completion) {
+    return { completion: null, bucket: 'unscheduled', sortRank: 4, isBeforeCutoff: false };
+  }
+  const isBeforeCutoff = completion.endDateISO < cutoffDateISO;
+  if (isBeforeCutoff) {
+    if (!completion.reachesFull100) {
+      return { completion, bucket: 'short_hours', sortRank: 2, isBeforeCutoff: true };
+    }
+    if (prog?.state === 'completed') {
+      return { completion, bucket: 'already_100', sortRank: 1, isBeforeCutoff: true };
+    }
+    return { completion, bucket: 'soon_100', sortRank: 0, isBeforeCutoff: true };
+  }
+  return { completion, bucket: 'after_cutoff', sortRank: 3, isBeforeCutoff: false };
+}
+
+/**
+ * Deterministic comparator for sorting assignments when a cutoff date is active:
+ * 0: soon_100 (currently <100%, will reach 100% before cutoff) -> earliest endDate first
+ * 1: already_100 (already 100% before cutoff) -> most recent endDate first (closest to cutoff!)
+ * 2: short_hours (ends before cutoff but under-scheduled <100%) -> earliest endDate first
+ * 3: after_cutoff (ends on/after cutoff) -> earliest endDate first
+ * 4: unscheduled / no date
+ */
+export function compareByCutoff(aCutoff, bCutoff) {
+  if (aCutoff.sortRank !== bCutoff.sortRank) {
+    return aCutoff.sortRank - bCutoff.sortRank;
+  }
+  const aIso = aCutoff.completion?.endDateISO || '9999-99-99';
+  const bIso = bCutoff.completion?.endDateISO || '9999-99-99';
+  if (aCutoff.bucket === 'already_100') {
+    // Most recently completed courses (closest to cutoff date) first
+    if (aIso !== bIso) return bIso.localeCompare(aIso);
+  } else if (aIso !== bIso) {
+    return aIso.localeCompare(bIso);
+  }
+  return 0;
 }

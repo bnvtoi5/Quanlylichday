@@ -1,4 +1,14 @@
-﻿## [2026-12-14 10:35] Sửa lỗi hiển thị `100%` sớm ở 12 môn HK1 chưa dạy xong & nạp giờ thực tế `weeklyHours` từ `lichtest` (`HK1 v5 → v6`)
+﻿## [2026-12-14 10:42] Thêm bộ sắp xếp (Sort) môn dự kiến đạt `100%` trước ngày kiểm tra (giữ nguyên nhãn `%` tiến độ thực tế)
+- **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
+- **Đã hoàn tất:**
+  1. **Tiện ích tính ngày kết thúc & phân nhóm mốc ngày (`src/utils/calendar.js`):** Thêm `toISODate()`, `getAssignmentCompletionInfo()` (tính chính xác ngày kết thúc theo tuần cuối + thứ cuối trong lịch giảng, trừ ngày nghỉ lễ, đồng thời kiểm tra `reachesFull100` để không báo nhầm môn thiếu giờ), `classifyAssignmentByCutoff()`, và `compareByCutoff()`. **Tuyệt đối không làm thay đổi `prog.percent` hay trạng thái `%` thực tế.**
+  2. **Tab Tổng quan & Báo cáo tuần (`src/components/DeanDashboard.jsx`):** Thêm thanh chọn **"Môn đạt 100% trước ngày"** (ô chọn ngày + 3 nút nhanh `Đầu tuần sau`, `+2 tuần`, `Cuối HK`), mặc định chế độ **`Chỉ xếp lên đầu (Sort)`** (kèm tùy chọn thu gọn `Sắp 100%` hoặc `Đủ 100% trước mốc`), bổ sung cột **`Dự kiến xong`** ở cả bảng *Chi tiết từng Môn* và bảng con *Tổng hợp theo GV*.
+  3. **Tab Tiến độ theo lớp (`src/components/TienDoLopView.jsx`):** Tích hợp cùng bộ chọn **"Xong trước ngày"** ngay trên thanh công cụ — tự động đưa các lớp và môn sắp đạt `100%` trước ngày kiểm tra lên đầu bảng mà giữ nguyên hoàn toàn ô nhãn `%` (`SubjectProgressCell`).
+  4. **Kiểm định & đồng bộ:** `npm run build` sạch `0 lỗi` & `git push origin main`.
+
+---
+
+## [2026-12-14 10:35] Sửa lỗi hiển thị `100%` sớm ở 12 môn HK1 chưa dạy xong & nạp giờ thực tế `weeklyHours` từ `lichtest` (`HK1 v5 → v6`)
 - **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
 - **Nguyên nhân lỗi:** `computeAssignmentProgress()` trong `src/utils/calendar.js` trước đây nhân đều `số tuần đã qua × giờ/tuần` và cắt trần bằng `totalHours`, nên 12 môn HK1 kết thúc ở `T16–T19` (có tuần nghỉ 20/11, thay đổi số tiết theo tuần, hoặc đồng giảng chia giờ) bị cộng vượt tổng giờ sớm tại `T15` và nhảy thành **`100%` / `completed`**.
 - **Đã hoàn tất:**

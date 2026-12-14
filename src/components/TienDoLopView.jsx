@@ -1,5 +1,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import {
+  ArrowUpDown,
+  CalendarCheck,
   Download,
   Edit3,
   Filter,
@@ -9,12 +11,20 @@ import {
   Search,
   Trash2,
   UserRoundPen,
+  X,
 } from 'lucide-react';
 import {
+  addDays,
   buildWeeks,
+  classifyAssignmentByCutoff,
+  compareByCutoff,
   computeAssignmentProgress,
   formatAssignmentSlotDisplay,
+  formatFullDate,
+  formatShortDate,
   getRemainderInfo,
+  parseISODate,
+  toISODate,
 } from '../utils/calendar';
 import {
   GanttHeaderDateRow,
@@ -42,6 +52,8 @@ export default function TienDoLopView({
   const [onlyChanged, setOnlyChanged] = useState(false);
   const [showRemainderHints, setShowRemainderHints] = useState(true);
   const [search, setSearch] = useState('');
+  const [cutoffDate, setCutoffDate] = useState(''); // 'YYYY-MM-DD' — sort/filter courses finishing 100% before date (NEVER alters % label!)
+  const [cutoffMode, setCutoffMode] = useState('sort'); // 'sort' | 'only_soon' | 'only_before'
 
   const containerRef = useRef(null);
   const tableRef = useRef(null);
@@ -49,6 +61,33 @@ export default function TienDoLopView({
   React.useEffect(() => {
     setClassFilter(initialClassFilter);
   }, [initialClassFilter]);
+
+  const currentWeek = data.meta.currentWeek == null ? 1 : Number(data.meta.currentWeek);
+  const weekOffset = Number(data.calendar?.weekNumberOffset) || 0;
+  const displayCurrentWeek = currentWeek === 0 ? 0 : currentWeek + weekOffset;
+
+  const cutoffPresets = useMemo(() => {
+    const baseStart = parseISODate(data.calendar?.startDate || '2026-09-07');
+    const progWks = Number(data.calendar?.progressWeeks || data.calendar?.totalWeeks || 20);
+    const nextW = Math.min(progWks + 1, Math.max(2, currentWeek + 1));
+    const plus2W = Math.min(progWks + 1, Math.max(3, currentWeek + 2));
+    const mk = (label, wkNum) => {
+      const dt = addDays(baseStart, (wkNum - 1) * 7);
+      return { label, iso: toISODate(dt), short: formatShortDate(dt) };
+    };
+    const list = [mk('Tuần sau', nextW), mk('+2 tuần', plus2W)];
+    const seen = new Set();
+    return list.filter((p) => {
+      if (seen.has(p.iso)) return false;
+      seen.add(p.iso);
+      return true;
+    });
+  }, [data.calendar, currentWeek]);
+
+  const cutoffDateLabel = useMemo(
+    () => (cutoffDate ? formatFullDate(parseISODate(cutoffDate)) : ''),
+    [cutoffDate]
+  );
 
   const weekCount = data.calendar.progressWeeks || data.calendar.totalWeeks || 23;
   const { weeks, monthGroups } = useMemo(
@@ -62,6 +101,8 @@ export default function TienDoLopView({
     statusFilter,
     onlyChanged,
     search,
+    cutoffDate,
+    cutoffMode,
   ]);
 
   const teacherMap = useMemo(
@@ -69,38 +110,106 @@ export default function TienDoLopView({
     [data.teachers]
   );
 
+  const cutoffStats = useMemo(() => {
+    if (!cutoffDate) return null;
+    let soon100 = 0;
+    let already100 = 0;
+    let shortHours = 0;
+    for (const a of data.assignments) {
+      if (!a.activeInProgress || a.status === 'transfer') continue;
+      const prog = computeAssignmentProgress(a, currentWeek, data.calendar);
+      const info = classifyAssignmentByCutoff(a, prog, data.calendar, cutoffDate);
+      if (info.bucket === 'soon_100') soon100++;
+      else if (info.bucket === 'already_100') already100++;
+      else if (info.bucket === 'short_hours') shortHours++;
+    }
+    return { soon100, already100, total100: soon100 + already100, shortHours };
+  }, [data.assignments, currentWeek, data.calendar, cutoffDate]);
+
   const groupedByClass = useMemo(() => {
     const q = search.trim().toLowerCase();
     const active = data.assignments.filter((a) => a.activeInProgress);
 
-    return data.classes
+    const groups = data.classes
       .filter((cls) => classFilter === 'ALL' || cls === classFilter)
       .map((cls, idx) => {
-        const rows = active.filter((a) => {
-          if (a.className !== cls) return false;
-          const prog = computeAssignmentProgress(a, data.meta.currentWeek, data.calendar);
-          if (statusFilter !== 'ALL' && prog.state !== statusFilter) return false;
-          if (onlyChanged && !a.isTeacherChanged) return false;
-          if (q) {
-            const tname = (teacherMap[a.teacherId]?.name || '').toLowerCase();
-            return (
-              a.subject.toLowerCase().includes(q) ||
-              tname.includes(q) ||
-              cls.toLowerCase().includes(q) ||
-              (a.room || '').toLowerCase().includes(q) ||
-              (a.scheduleSlot || '').toLowerCase().includes(q)
-            );
-          }
-          return true;
-        });
-        const totalHours = rows.reduce(
-          (sum, r) => sum + (Number(r.theoryHours) || 0) + (Number(r.practiceHours) || 0),
+        const enrichedRows = active
+          .filter((a) => a.className === cls)
+          .map((a) => {
+            const prog = computeAssignmentProgress(a, currentWeek, data.calendar);
+            const cutoff = classifyAssignmentByCutoff(a, prog, data.calendar, cutoffDate);
+            return { a, prog, cutoff };
+          })
+          .filter(({ a, prog, cutoff }) => {
+            if (statusFilter !== 'ALL' && prog.state !== statusFilter) return false;
+            if (onlyChanged && !a.isTeacherChanged) return false;
+            if (cutoffDate) {
+              if (cutoffMode === 'only_soon' && cutoff.bucket !== 'soon_100') return false;
+              if (
+                cutoffMode === 'only_before' &&
+                cutoff.bucket !== 'soon_100' &&
+                cutoff.bucket !== 'already_100'
+              ) {
+                return false;
+              }
+            }
+            if (q) {
+              const tname = (teacherMap[a.teacherId]?.name || '').toLowerCase();
+              return (
+                a.subject.toLowerCase().includes(q) ||
+                tname.includes(q) ||
+                cls.toLowerCase().includes(q) ||
+                (a.room || '').toLowerCase().includes(q) ||
+                (a.scheduleSlot || '').toLowerCase().includes(q)
+              );
+            }
+            return true;
+          });
+
+        if (cutoffDate) {
+          enrichedRows.sort((x, y) => compareByCutoff(x.cutoff, y.cutoff));
+        }
+
+        const totalHours = enrichedRows.reduce(
+          (sum, r) => sum + (Number(r.a.theoryHours) || 0) + (Number(r.a.practiceHours) || 0),
           0
         );
-        return { cls, stt: idx + 1, rows, totalHours };
+        const bestRank = enrichedRows.length
+          ? Math.min(...enrichedRows.map((r) => r.cutoff.sortRank))
+          : 99;
+        const earliestSoonIso = enrichedRows
+          .filter((r) => r.cutoff.bucket === 'soon_100')
+          .map((r) => r.cutoff.completion?.endDateISO || '9999-99-99')
+          .sort()[0] || '9999-99-99';
+
+        return { cls, stt: idx + 1, rows: enrichedRows, totalHours, bestRank, earliestSoonIso };
       })
       .filter((g) => g.rows.length > 0);
-  }, [data.assignments, data.classes, classFilter, statusFilter, onlyChanged, search, teacherMap]);
+
+    if (cutoffDate) {
+      groups.sort((a, b) => {
+        if (a.bestRank !== b.bestRank) return a.bestRank - b.bestRank;
+        if (a.earliestSoonIso !== b.earliestSoonIso) {
+          return a.earliestSoonIso.localeCompare(b.earliestSoonIso);
+        }
+        return a.stt - b.stt;
+      });
+    }
+
+    return groups;
+  }, [
+    data.assignments,
+    data.classes,
+    data.calendar,
+    currentWeek,
+    classFilter,
+    statusFilter,
+    onlyChanged,
+    search,
+    teacherMap,
+    cutoffDate,
+    cutoffMode,
+  ]);
 
   const grandTotalHours = groupedByClass.reduce((s, g) => s + g.totalHours, 0);
   const grandTotalRows = groupedByClass.reduce((s, g) => s + g.rows.length, 0);
@@ -177,6 +286,60 @@ export default function TienDoLopView({
             />
             Tiết lẻ
           </label>
+
+          {/* Cutoff Date Sort Control (NEVER alters real % labels!) */}
+          <div
+            className={`inline-flex flex-wrap items-center gap-1.5 px-2 py-1 rounded-lg border text-xs ${
+              cutoffDate
+                ? 'bg-violet-50 border-violet-300 text-violet-950'
+                : 'bg-slate-50 border-slate-200 text-slate-700'
+            }`}
+          >
+            <CalendarCheck className={`w-3.5 h-3.5 ${cutoffDate ? 'text-violet-700' : 'text-indigo-500'}`} />
+            <span className="font-semibold whitespace-nowrap">Xong trước:</span>
+            <input
+              type="date"
+              value={cutoffDate}
+              onChange={(e) => setCutoffDate(e.target.value)}
+              className="text-xs bg-white border border-slate-200 rounded px-1.5 py-0.5 font-semibold text-slate-800 focus:outline-none focus:ring-1 focus:ring-violet-500"
+              title="Chọn ngày kiểm tra — chỉ sort môn đạt 100% trước ngày này lên đầu, không đổi nhãn %"
+            />
+            {!cutoffDate &&
+              cutoffPresets.map((p) => (
+                <button
+                  key={p.iso}
+                  type="button"
+                  onClick={() => setCutoffDate(p.iso)}
+                  className="px-1.5 py-0.5 rounded bg-white hover:bg-violet-100 text-[10.5px] font-semibold text-slate-600 hover:text-violet-800 border border-slate-200 cursor-pointer"
+                >
+                  {p.short}
+                </button>
+              ))}
+            {cutoffDate && cutoffStats && (
+              <>
+                <select
+                  value={cutoffMode}
+                  onChange={(e) => setCutoffMode(e.target.value)}
+                  className="text-[11px] font-bold bg-white border border-violet-300 rounded px-1.5 py-0.5 text-violet-900"
+                >
+                  <option value="sort">Xếp lên đầu (Sort)</option>
+                  <option value="only_soon">Chỉ sắp 100% ({cutoffStats.soon100})</option>
+                  <option value="only_before">Đủ 100% trước mốc ({cutoffStats.total100})</option>
+                </select>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCutoffDate('');
+                    setCutoffMode('sort');
+                  }}
+                  title="Bỏ mốc ngày"
+                  className="p-0.5 rounded hover:bg-rose-100 text-slate-500 hover:text-rose-700 cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </>
+            )}
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -214,6 +377,32 @@ export default function TienDoLopView({
           </button>
         </div>
       </div>
+
+      {/* Cutoff Date Active Ribbon */}
+      {cutoffDate && cutoffStats && (
+        <div className="no-print bg-violet-50 border border-violet-200 rounded-xl px-3 py-2 text-xs flex flex-wrap items-center justify-between gap-2 text-violet-950">
+          <div className="flex flex-wrap items-center gap-2">
+            <ArrowUpDown className="w-3.5 h-3.5 text-violet-700 shrink-0" />
+            <span>
+              Đang {cutoffMode === 'sort' ? 'xếp ưu tiên' : 'lọc'} các môn kết thúc <strong>100% trước ngày {cutoffDateLabel}</strong>:
+            </span>
+            <span className="px-2 py-0.5 rounded bg-violet-200/80 text-violet-950 font-bold">
+              {cutoffStats.soon100} môn sắp 100%
+            </span>
+            <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-semibold border border-emerald-200">
+              {cutoffStats.already100} môn đã 100%
+            </span>
+            {cutoffStats.shortHours > 0 && (
+              <span className="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-semibold border border-amber-300">
+                {cutoffStats.shortHours} môn thiếu giờ
+              </span>
+            )}
+          </div>
+          <span className="text-[11px] text-violet-700 italic">
+            Nhãn % tiến độ giữ nguyên thực tế theo Tuần {displayCurrentWeek}
+          </span>
+        </div>
+      )}
 
       {/* Legend Bar */}
       {!zoom.isFullscreen && (
@@ -366,13 +555,24 @@ export default function TienDoLopView({
             <tbody>
               {groupedByClass.map((grp) => (
                 <React.Fragment key={grp.cls}>
-                  {grp.rows.map((a, idx) => {
+                  {grp.rows.map(({ a, prog, cutoff }, idx) => {
                     const teacher = teacherMap[a.teacherId];
                     const hrs = (Number(a.theoryHours) || 0) + (Number(a.practiceHours) || 0);
-                    const prog = computeAssignmentProgress(a, data.meta.currentWeek, data.calendar);
+                    const comp = cutoff?.completion;
+                    const isSoon = cutoff?.bucket === 'soon_100';
+                    const isShort = cutoff?.bucket === 'short_hours';
 
                     return (
-                      <tr key={a.id} className="hover:bg-indigo-50/30 transition-colors group">
+                      <tr
+                        key={a.id}
+                        className={`transition-colors group ${
+                          isSoon
+                            ? 'bg-violet-50/45 hover:bg-violet-50/85'
+                            : isShort
+                            ? 'bg-amber-50/40 hover:bg-amber-50/80'
+                            : 'hover:bg-indigo-50/30'
+                        }`}
+                      >
                         {idx === 0 && (
                           <td
                             rowSpan={grp.rows.length + 1}
@@ -449,7 +649,29 @@ export default function TienDoLopView({
                           {teacher?.shortName || a.originalTeacherShort || ''}
                         </td>
                         <td className="text-center font-semibold text-indigo-700 whitespace-pre-line leading-tight text-[10.5px] px-1">
-                          {formatAssignmentSlotDisplay(a, Number(data.calendar?.weekNumberOffset) || 0)}
+                          <div>
+                            {formatAssignmentSlotDisplay(a, Number(data.calendar?.weekNumberOffset) || 0)}
+                          </div>
+                          {cutoffDate && comp && (
+                            <div
+                              className={`mt-0.5 text-[9.5px] font-bold rounded px-1 inline-block ${
+                                isSoon
+                                  ? 'bg-violet-100 text-violet-800 border border-violet-300'
+                                  : isShort
+                                  ? 'bg-amber-100 text-amber-900 border border-amber-300'
+                                  : cutoff?.bucket === 'already_100'
+                                  ? 'bg-slate-100 text-slate-600'
+                                  : 'text-slate-400 font-normal'
+                              }`}
+                              title={`Dự kiến xong ${comp.dayShort}, ${comp.endDateFull} (Tuần ${comp.displayEndWeek})`}
+                            >
+                              {isSoon
+                                ? `Sắp 100%: ${comp.dayShort} ${comp.endDateShort}`
+                                : isShort
+                                ? `Thiếu giờ (${comp.projectedFinalPercent}%)`
+                                : `Xong ${comp.dayShort} ${comp.endDateShort}`}
+                            </div>
+                          )}
                         </td>
                         <td className="no-print text-center px-0.5 whitespace-nowrap">
                           <div className="inline-flex items-center gap-0.5">
