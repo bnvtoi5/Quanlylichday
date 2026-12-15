@@ -1,4 +1,22 @@
-﻿## [2026-12-14 11:55] Sửa cột **`GV DẠY`** trên Web & Excel hiện đúng **GV thực dạy** (`T.Ái / T.Hải / T.Tuấn / T.Đức / T.Lộc / T.Học` thay vì tên đứng tên `T.Huy / T.Thông / T.Bảo / T.Thiện / T.Đại`)
+﻿## [2026-12-15 08:20] Sắp xếp lại toàn bộ HK2 theo phân công thực dạy mới (`HK2 v22 → v23`): T.Ái đứng tên C.Duyên dạy LAN, C.Tuyết Anh nhận K25, T.Bảo nhận QTM26 CSDL, T.Thông nhận QTM26 SQL
+- **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
+- **Ma trận năng lực giảng dạy đã chốt (lưu chuẩn dùng lâu dài):**
+  - `T. Thanh Tuấn`: CSDL, NLHĐH, HĐH WinServer, Tin học, PTTK HTTT.
+  - `C. Kim Liên` & `C. Như Nguyện`: Full Lập trình + full CSDL/SQL, Mạng CB, Quản trị Mạng, PTTK HTTT, HĐH WinServer.
+  - `C. Vũ Thị Hạnh`: Tin học, CTDL & GT, KTLT.
+  - `T. Hoàng Văn Nhân`: Full CSDL, PTTK HTTT, CTDL & GT, các môn Lập trình.
+  - `C. Phạm Thị Duyên`: Chỉ thực dạy Đồ họa ứng dụng & Photoshop; các môn khác đứng tên C.Duyên (như `TK XD Mạng LAN`) do **T. Lê Quang Ái** thực dạy (`realTeacherId: "le-quang-ai"`).
+- **Điều chuyển phân công & sắp lịch `v23`:**
+  1. **`QTM25 N1, N2 · TK XD Mạng LAN` (`180G`, đứng tên C.Duyên):** Gắn `realTeacherId: "le-quang-ai"`, chuyển về **`P.3.6`** (`T24–T31 S5,6,7` & `C5,6,7`), nối thẳng lên `QTM25 N1, N2 · Quản trị mạng` (`T32–T43 S5,6,7` & `C5,6,7`) → **hết triệt để đụng lịch T.Ái ↔ C.Duyên**, xong sớm ở `T43`.
+  2. **`QTM26 N1, N2 · HQT CSDL SQL` (`150G`, TH):** Chuyển từ C.Tuyết Anh → **`T.Thông` (T.Ái thực dạy, `P.3.6`)**: N2 `T24–T29 S2,3,4`, N1 `T37 + T39–T43 S2,3,4` (`T.Thông = 245G`, T.Ái peak đúng `40G/tuần`).
+  3. **`LTMT25 · Quản trị mạng` (`120G`, TH) & `CNTT25 N1, N2 · QTCSDL SQL` (`150G`, TH):** Chuyển về **`C.Tuyết Anh`** (`270G`), gom gọn **100% trong `P.3.4` (`T5–6–7`)**, chạy đều `T24–T44` (peak chỉ `24G/tuần`).
+  4. **`QTM26 N1, N2 · Cơ sở dữ liệu` (`150G`, LT):** Chuyển từ C.Liên/C.Tuyết Anh → **`T.Bảo` (T.Hải thực dạy)**: N1 `T24–T29 S2,3,4 (P.3.5)`, N2 `T40–T43 S2,3,4,5,6 (P.4.4)` (`T.Bảo = 265G`, T.Hải peak `36G/tuần`, C.Liên giảm nhẹ `465G → 390G`).
+  5. **`LTMT26 N2 · CTDL & GT` (`75G`, LT):** Chuyển từ `T.Huy (T.Ái)` → **`C.Hạnh`** (`T24–T29 S5,6,7`, `P.4.5`) để giải tải T5–6–7 cho T.Ái và dạy trọn cặp N1–N2 CTDL&GT (`C.Hạnh = 285G`, peak `24G/tuần`; `T.Huy` giảm còn `378G`).
+- **Kiểm định & đồng bộ:** Đạt **12/12 audit độc lập (`0 lỗi`) + 5/5 `verify_and_export` (`0 lỗi`)**, giữ nguyên **6 phòng TH (`57/71 = 80.3%`) + chỉ 2 phòng LT (`4.4: 7`, `3.8: 7`)**, **0 đứt quãng**, **0 chẻ khúc cùng giai đoạn**, đồng bộ MD5 cả 3 file HK2 vào `khgv-files/02_HK2_CHOT/` & `PHAN_CONG_HK2_26-27/03_KHGV_DAU_RA/`, nâng `STORAGE_KEY_MAP.HK2` (`v22 → v23`), `npm run build` & `git push origin main`.
+
+---
+
+## [2026-12-14 11:55] Sửa cột **`GV DẠY`** trên Web & Excel hiện đúng **GV thực dạy** (`T.Ái / T.Hải / T.Tuấn / T.Đức / T.Lộc / T.Học` thay vì tên đứng tên `T.Huy / T.Thông / T.Bảo / T.Thiện / T.Đại`)
 - **Nguồn cập nhật:** Máy chính (`Làm KHGV`)
 - **Nguyên nhân lỗi:**
   1. Cột `GV DẠY` ở `TIẾN ĐỘ LỚP` (`excelExport.js` & `TienDoLopView.jsx`) trước đây lấy `teacher.shortName` (tên đứng tên hợp đồng) trước nên hiện `T.Thông, T.Thiện, T.Huy, T.Đại, T.Bảo` thay vì người thực dạy như mẫu HK1 gốc.

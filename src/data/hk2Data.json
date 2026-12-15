@@ -285,7 +285,7 @@
       "defaultBatchId": "hop-dong-chinh",
       "standardHours": 0,
       "convertedStandardHours": 0,
-      "note": "GV Thỉnh giảng (Thực tập K24)"
+      "note": "GV Hợp đồng (Thực dạy Photoshop 120G + TTSX/TTTN 126G; TK XD Mạng LAN 180G do T.Ái đứng tên dạy)"
     },
     {
       "id": "nguyen-cao-thong",
@@ -295,7 +295,7 @@
       "defaultBatchId": "hop-dong-chinh",
       "standardHours": 0,
       "convertedStandardHours": 0,
-      "note": "GV Hợp đồng đứng tên (Thực dạy: T.Lê Quang Ái — 215G)"
+      "note": "GV Hợp đồng đứng tên (Thực dạy: T.Ái 245G)"
     },
     {
       "id": "vo-trieu-bao",
@@ -305,7 +305,7 @@
       "defaultBatchId": "hop-dong-chinh",
       "standardHours": 0,
       "convertedStandardHours": 0,
-      "note": "Đứng tên HĐ cho T. Trần Đào Minh Hải"
+      "note": "GV Hợp đồng đứng tên (Thực dạy: T.Hải 265G)"
     },
     {
       "id": "do-van-thien",
@@ -335,7 +335,7 @@
       "defaultBatchId": "hop-dong-chinh",
       "standardHours": 0,
       "convertedStandardHours": 0,
-      "note": "GV Hợp đồng đứng tên (Thực dạy: T.Lộc 195G + T.Học 120G + T.Ái 75G + TTTN 63G = 453G)"
+      "note": "GV Hợp đồng đứng tên (Thực dạy: T.Lộc 195G + T.Học 120G + TTTN 63G = 378G)"
     },
     {
       "id": "tran-nhu-nguyen",
@@ -366,7 +366,7 @@
       "defaultBatchId": "hop-dong-chinh",
       "standardHours": 0,
       "convertedStandardHours": 0,
-      "note": "GV Thỉnh giảng"
+      "note": "GV Thỉnh giảng (LTMT25 QTM 120G + CNTT25 N1,N2 SQL 150G = 270G)"
     },
     {
       "id": "vo-thi-kim-lien",
@@ -386,7 +386,7 @@
       "defaultBatchId": "hop-dong-chinh",
       "standardHours": 0,
       "convertedStandardHours": 0,
-      "note": "GV Thỉnh giảng"
+      "note": "GV Hợp đồng (Tin học + CTDL&GT LTMT26 N1,N2 = 285G)"
     },
     {
       "id": "dao-thuy-ha-quyen",
@@ -1066,27 +1066,27 @@
       "theoryHours": 36,
       "practiceHours": 84,
       "roomType": "TH",
-      "room": "3.6",
-      "teacherId": "nguyen-cao-thong",
-      "realTeacherId": "le-quang-ai",
-      "originalTeacherShort": "T.Ái",
+      "room": "3.4",
+      "teacherId": "nguyen-thi-tuyet-anh",
+      "realTeacherId": "nguyen-thi-tuyet-anh",
+      "originalTeacherShort": "C.T.Anh",
       "scheduleSlot": "C5,6,7",
       "teacherAvailableSlot": "C5,6,7",
       "segments": [
         {
-          "startWeek": 12,
+          "startWeek": 7,
           "endWeek": 14,
-          "weeks": 3,
+          "weeks": 8,
           "hoursPerWeek": 12,
-          "label": "3T x 12G = 36G",
+          "label": "8T x 12G - 12G lễ = 84G",
           "slot": "C5,6,7"
         },
         {
           "startWeek": 16,
-          "endWeek": 22,
-          "weeks": 7,
+          "endWeek": 18,
+          "weeks": 3,
           "hoursPerWeek": 12,
-          "label": "7T x 12G = 84G",
+          "label": "3T x 12G = 36G",
           "slot": "C5,6,7"
         }
       ],
@@ -1363,15 +1363,15 @@
       "practiceHours": 45,
       "roomType": "TH",
       "room": "3.4",
-      "teacherId": "vo-trieu-bao",
-      "realTeacherId": "tran-dao-minh-hai",
-      "originalTeacherShort": "T.Hải",
+      "teacherId": "nguyen-thi-tuyet-anh",
+      "realTeacherId": "nguyen-thi-tuyet-anh",
+      "originalTeacherShort": "C.T.Anh",
       "scheduleSlot": "S5,6,7",
       "teacherAvailableSlot": "S5,6,7",
       "segments": [
         {
-          "startWeek": 17,
-          "endWeek": 22,
+          "startWeek": 16,
+          "endWeek": 21,
           "weeks": 6,
           "hoursPerWeek": 12,
           "label": "6T x 12G = 72G",
@@ -1398,9 +1398,9 @@
       "practiceHours": 45,
       "roomType": "TH",
       "room": "3.4",
-      "teacherId": "vo-trieu-bao",
-      "realTeacherId": "tran-dao-minh-hai",
-      "originalTeacherShort": "T.Hải",
+      "teacherId": "nguyen-thi-tuyet-anh",
+      "realTeacherId": "nguyen-thi-tuyet-anh",
+      "originalTeacherShort": "C.T.Anh",
       "scheduleSlot": "C5,6,7",
       "teacherAvailableSlot": "C5,6,7",
       "segments": [
@@ -1510,19 +1510,19 @@
       "teacherAvailableSlot": "S5,6,7",
       "segments": [
         {
-          "startWeek": 11,
+          "startWeek": 9,
           "endWeek": 14,
-          "weeks": 4,
+          "weeks": 6,
           "hoursPerWeek": 12,
-          "label": "4T x 12G - 8G lễ = 40G",
+          "label": "6T x 12G - 12G lễ = 60G",
           "slot": "S5,6,7"
         },
         {
           "startWeek": 16,
-          "endWeek": 22,
-          "weeks": 7,
+          "endWeek": 20,
+          "weeks": 5,
           "hoursPerWeek": 12,
-          "label": "7T x 12G = 84G",
+          "label": "5T x 12G = 60G",
           "slot": "S5,6,7"
         }
       ],
@@ -1553,11 +1553,19 @@
       "teacherAvailableSlot": "C5,6,7",
       "segments": [
         {
-          "startWeek": 1,
-          "endWeek": 11,
-          "weeks": 11,
+          "startWeek": 9,
+          "endWeek": 14,
+          "weeks": 6,
           "hoursPerWeek": 12,
-          "label": "11T x 12G - 12G lễ = 120G",
+          "label": "6T x 12G - 12G lễ = 60G",
+          "slot": "C5,6,7"
+        },
+        {
+          "startWeek": 16,
+          "endWeek": 20,
+          "weeks": 5,
+          "hoursPerWeek": 12,
+          "label": "5T x 12G = 60G",
           "slot": "C5,6,7"
         }
       ],
@@ -1580,19 +1588,19 @@
       "theoryHours": 40,
       "practiceHours": 50,
       "roomType": "TH",
-      "room": "4.5",
+      "room": "3.6",
       "teacherId": "pham-thi-duyen",
-      "realTeacherId": "pham-thi-duyen",
-      "originalTeacherShort": "C.Duyên",
+      "realTeacherId": "le-quang-ai",
+      "originalTeacherShort": "T.Ái",
       "scheduleSlot": "S5,6,7",
       "teacherAvailableSlot": "S5,6,7",
       "segments": [
         {
-          "startWeek": 2,
-          "endWeek": 9,
+          "startWeek": 1,
+          "endWeek": 8,
           "weeks": 8,
           "hoursPerWeek": 12,
-          "label": "8T x 12G - 4G lễ = 92G",
+          "label": "8T x 12G = 96G",
           "slot": "S5,6,7"
         }
       ],
@@ -1615,28 +1623,20 @@
       "theoryHours": 40,
       "practiceHours": 50,
       "roomType": "TH",
-      "room": "4.5",
+      "room": "3.6",
       "teacherId": "pham-thi-duyen",
-      "realTeacherId": "pham-thi-duyen",
-      "originalTeacherShort": "C.Duyên",
-      "scheduleSlot": "S5,6,7",
+      "realTeacherId": "le-quang-ai",
+      "originalTeacherShort": "T.Ái",
+      "scheduleSlot": "C5,6,7",
       "teacherAvailableSlot": "S5,6,7",
       "segments": [
         {
-          "startWeek": 10,
-          "endWeek": 14,
-          "weeks": 5,
+          "startWeek": 1,
+          "endWeek": 8,
+          "weeks": 8,
           "hoursPerWeek": 12,
-          "label": "5T x 12G - 8G lễ = 52G",
-          "slot": "S5,6,7"
-        },
-        {
-          "startWeek": 16,
-          "endWeek": 18,
-          "weeks": 3,
-          "hoursPerWeek": 12,
-          "label": "3T x 12G = 36G",
-          "slot": "S5,6,7"
+          "label": "8T x 12G = 96G",
+          "slot": "C5,6,7"
         }
       ],
       "absences": [],
@@ -1658,7 +1658,7 @@
       "theoryHours": 30,
       "practiceHours": 45,
       "roomType": "TH",
-      "room": "3.4",
+      "room": "4.5",
       "teacherId": "tran-dao-minh-hai",
       "realTeacherId": "tran-dao-minh-hai",
       "originalTeacherShort": "T.Hải",
@@ -1666,11 +1666,11 @@
       "teacherAvailableSlot": "C5,6,7",
       "segments": [
         {
-          "startWeek": 8,
-          "endWeek": 14,
-          "weeks": 7,
+          "startWeek": 17,
+          "endWeek": 22,
+          "weeks": 6,
           "hoursPerWeek": 12,
-          "label": "7T x 12G - 12G lễ = 72G",
+          "label": "6T x 12G = 72G",
           "slot": "C5,6,7"
         }
       ],
@@ -1693,20 +1693,20 @@
       "theoryHours": 20,
       "practiceHours": 45,
       "roomType": "TH",
-      "room": "3.4",
+      "room": "4.5",
       "teacherId": "tran-dao-minh-hai",
       "realTeacherId": "tran-dao-minh-hai",
       "originalTeacherShort": "T.Hải",
-      "scheduleSlot": "C5,6,7",
+      "scheduleSlot": "S5,6,7",
       "teacherAvailableSlot": "C5,6,7",
       "segments": [
         {
-          "startWeek": 17,
-          "endWeek": 22,
-          "weeks": 6,
+          "startWeek": 7,
+          "endWeek": 13,
+          "weeks": 7,
           "hoursPerWeek": 12,
-          "label": "6T x 12G = 72G",
-          "slot": "C5,6,7"
+          "label": "7T x 12G - 12G lễ = 72G",
+          "slot": "S5,6,7"
         }
       ],
       "absences": [],
@@ -1732,16 +1732,16 @@
       "teacherId": "vo-trieu-bao",
       "realTeacherId": "tran-dao-minh-hai",
       "originalTeacherShort": "T.Hải",
-      "scheduleSlot": "C5,6,7",
+      "scheduleSlot": "S5,6,7",
       "teacherAvailableSlot": "C5,6,7",
       "segments": [
         {
-          "startWeek": 16,
-          "endWeek": 16,
+          "startWeek": 14,
+          "endWeek": 14,
           "weeks": 1,
           "hoursPerWeek": 12,
-          "label": "10G",
-          "slot": "C5,6,7"
+          "label": "1T x 12G = 12G",
+          "slot": "S5,6,7"
         }
       ],
       "absences": [],
@@ -1880,7 +1880,7 @@
       "teacherId": "vo-thi-kim-lien",
       "realTeacherId": "vo-thi-kim-lien",
       "originalTeacherShort": "C.Liên",
-      "scheduleSlot": "S4,6,7",
+      "scheduleSlot": "S4; C4,5",
       "teacherAvailableSlot": "S4,6; C4",
       "segments": [
         {
@@ -1889,7 +1889,7 @@
           "weeks": 5,
           "hoursPerWeek": 12,
           "label": "5T x 12G = 60G",
-          "slot": "S4,6,7"
+          "slot": "S4; C4,5"
         }
       ],
       "absences": [],
@@ -2028,7 +2028,7 @@
       "teacherId": "le-pham-ba-hoc",
       "realTeacherId": "le-pham-ba-hoc",
       "originalTeacherShort": "T.Học",
-      "scheduleSlot": "S7 -> C4,5,6",
+      "scheduleSlot": "S7 -> S7; C6,7",
       "teacherAvailableSlot": "S5,7; C5,6,7",
       "segments": [
         {
@@ -2045,7 +2045,7 @@
           "weeks": 4,
           "hoursPerWeek": 12,
           "label": "4T x 12G = 48G",
-          "slot": "C4,5,6"
+          "slot": "S7; C6,7"
         }
       ],
       "absences": [],
@@ -2170,10 +2170,10 @@
       "theoryHours": 30,
       "practiceHours": 45,
       "roomType": "LT",
-      "room": "3.6",
-      "teacherId": "nguyen-gia-huy",
-      "realTeacherId": "le-quang-ai",
-      "originalTeacherShort": "T.Ái",
+      "room": "4.5",
+      "teacherId": "vu-thi-hanh",
+      "realTeacherId": "vu-thi-hanh",
+      "originalTeacherShort": "C.Hạnh",
       "scheduleSlot": "S5,6,7",
       "teacherAvailableSlot": "S5,6,7",
       "segments": [
@@ -2209,7 +2209,7 @@
       "teacherId": "nguyen-gia-huy",
       "realTeacherId": "nguyen-thanh-loc",
       "originalTeacherShort": "T.Lộc",
-      "scheduleSlot": "S2,5; C2",
+      "scheduleSlot": "S2,3,5",
       "teacherAvailableSlot": "S5; C5,6",
       "segments": [
         {
@@ -2218,7 +2218,7 @@
           "weeks": 5,
           "hoursPerWeek": 12,
           "label": "5T x 12G = 60G",
-          "slot": "S2,5; C2"
+          "slot": "S2,3,5"
         }
       ],
       "absences": [],
@@ -2240,11 +2240,11 @@
       "theoryHours": 15,
       "practiceHours": 45,
       "roomType": "LT",
-      "room": "4.4",
+      "room": "3.5",
       "teacherId": "nguyen-gia-huy",
       "realTeacherId": "le-pham-ba-hoc",
       "originalTeacherShort": "T.Học",
-      "scheduleSlot": "S4,6,7",
+      "scheduleSlot": "S6; C4,5",
       "teacherAvailableSlot": "S4,6; C4",
       "segments": [
         {
@@ -2253,7 +2253,7 @@
           "weeks": 5,
           "hoursPerWeek": 12,
           "label": "5T x 12G = 60G",
-          "slot": "S4,6,7"
+          "slot": "S6; C4,5"
         }
       ],
       "absences": [],
@@ -2279,7 +2279,7 @@
       "teacherId": "vo-thi-kim-lien",
       "realTeacherId": "vo-thi-kim-lien",
       "originalTeacherShort": "C.Liên",
-      "scheduleSlot": "C6,7 -> C5,6,7",
+      "scheduleSlot": "C6,7 -> S6; C3,6",
       "teacherAvailableSlot": "C6,7 → S2,7; C7",
       "segments": [
         {
@@ -2296,7 +2296,7 @@
           "weeks": 2,
           "hoursPerWeek": 12,
           "label": "2T x 12G = 24G",
-          "slot": "C5,6,7"
+          "slot": "S6; C3,6"
         }
       ],
       "absences": [],
@@ -2365,7 +2365,7 @@
       "teacherId": "pham-thi-duyen",
       "realTeacherId": "pham-thi-duyen",
       "originalTeacherShort": "C.Duyên",
-      "scheduleSlot": "S3,4; C4",
+      "scheduleSlot": "S4,7; C4",
       "teacherAvailableSlot": "S3,4; C4",
       "segments": [
         {
@@ -2374,7 +2374,7 @@
           "weeks": 5,
           "hoursPerWeek": 12,
           "label": "5T x 12G = 60G",
-          "slot": "S3,4; C4"
+          "slot": "S4,7; C4"
         }
       ],
       "absences": [],
@@ -2400,7 +2400,7 @@
       "teacherId": "pham-thi-duyen",
       "realTeacherId": "pham-thi-duyen",
       "originalTeacherShort": "C.Duyên",
-      "scheduleSlot": "C6,7 → S2; C5",
+      "scheduleSlot": "C6,7 -> S2,3",
       "teacherAvailableSlot": "C6,7 → S2; C5",
       "segments": [
         {
@@ -2417,7 +2417,7 @@
           "weeks": 5,
           "hoursPerWeek": 8,
           "label": "5T x 8G = 40G",
-          "slot": "S2; C5"
+          "slot": "S2,3"
         }
       ],
       "absences": [],
@@ -2585,8 +2585,8 @@
       "teacherAvailableSlot": "S2,3,4",
       "segments": [
         {
-          "startWeek": 1,
-          "endWeek": 5,
+          "startWeek": 7,
+          "endWeek": 11,
           "weeks": 5,
           "hoursPerWeek": 12,
           "label": "5T x 12G = 60G",
@@ -2648,19 +2648,19 @@
       "practiceHours": 45,
       "roomType": "LT",
       "room": "3.5",
-      "teacherId": "vo-thi-kim-lien",
-      "realTeacherId": "vo-thi-kim-lien",
-      "originalTeacherShort": "C.Liên",
-      "scheduleSlot": "C2,3",
+      "teacherId": "vo-trieu-bao",
+      "realTeacherId": "tran-dao-minh-hai",
+      "originalTeacherShort": "T.Hải",
+      "scheduleSlot": "S2,3,4",
       "teacherAvailableSlot": "C2,3",
       "segments": [
         {
           "startWeek": 1,
-          "endWeek": 9,
-          "weeks": 9,
-          "hoursPerWeek": 8,
-          "label": "9T x 8G = 72G",
-          "slot": "C2,3"
+          "endWeek": 6,
+          "weeks": 6,
+          "hoursPerWeek": 12,
+          "label": "6T x 12G = 72G",
+          "slot": "S2,3,4"
         }
       ],
       "absences": [],
@@ -2683,27 +2683,19 @@
       "practiceHours": 45,
       "roomType": "LT",
       "room": "4.4",
-      "teacherId": "nguyen-thi-tuyet-anh",
-      "realTeacherId": "nguyen-thi-tuyet-anh",
-      "originalTeacherShort": "C.T.Anh",
-      "scheduleSlot": "C2,3 -> S2; C7",
+      "teacherId": "vo-trieu-bao",
+      "realTeacherId": "tran-dao-minh-hai",
+      "originalTeacherShort": "T.Hải",
+      "scheduleSlot": "S2,3,4,5,6",
       "teacherAvailableSlot": "C2,3 → S3; C2,3",
       "segments": [
         {
-          "startWeek": 9,
-          "endWeek": 14,
-          "weeks": 6,
-          "hoursPerWeek": 8,
-          "label": "6T x 8G = 48G",
-          "slot": "C2,3"
-        },
-        {
-          "startWeek": 16,
-          "endWeek": 18,
-          "weeks": 3,
-          "hoursPerWeek": 8,
-          "label": "3T x 8G = 24G",
-          "slot": "S2; C7"
+          "startWeek": 17,
+          "endWeek": 20,
+          "weeks": 4,
+          "hoursPerWeek": 20,
+          "label": "4T x 20G = 80G",
+          "slot": "S2,3,4,5,6"
         }
       ],
       "absences": [],
@@ -2725,28 +2717,28 @@
       "theoryHours": 30,
       "practiceHours": 45,
       "roomType": "TH",
-      "room": "3.5",
-      "teacherId": "nguyen-thi-tuyet-anh",
-      "realTeacherId": "nguyen-thi-tuyet-anh",
-      "originalTeacherShort": "C.T.Anh",
-      "scheduleSlot": "S2,3,4 -> SC5",
+      "room": "3.6",
+      "teacherId": "nguyen-cao-thong",
+      "realTeacherId": "le-quang-ai",
+      "originalTeacherShort": "T.Ái",
+      "scheduleSlot": "S2,3,4",
       "teacherAvailableSlot": "S5,6; C4,5",
       "segments": [
         {
-          "startWeek": 12,
+          "startWeek": 14,
           "endWeek": 14,
-          "weeks": 3,
+          "weeks": 1,
           "hoursPerWeek": 12,
-          "label": "3T x 12G = 36G",
+          "label": "1T x 12G = 12G",
           "slot": "S2,3,4"
         },
         {
           "startWeek": 16,
           "endWeek": 20,
           "weeks": 5,
-          "hoursPerWeek": 8,
-          "label": "5T x 8G = 40G",
-          "slot": "SC5"
+          "hoursPerWeek": 12,
+          "label": "5T x 12G = 60G",
+          "slot": "S2,3,4"
         }
       ],
       "absences": [],
@@ -2768,10 +2760,10 @@
       "theoryHours": 30,
       "practiceHours": 45,
       "roomType": "TH",
-      "room": "2.6",
-      "teacherId": "nguyen-thi-tuyet-anh",
-      "realTeacherId": "nguyen-thi-tuyet-anh",
-      "originalTeacherShort": "C.T.Anh",
+      "room": "3.6",
+      "teacherId": "nguyen-cao-thong",
+      "realTeacherId": "le-quang-ai",
+      "originalTeacherShort": "T.Ái",
       "scheduleSlot": "S2,3,4",
       "teacherAvailableSlot": "S2,3,4",
       "segments": [
@@ -2807,24 +2799,16 @@
       "teacherId": "hoang-van-nhan",
       "realTeacherId": "hoang-van-nhan",
       "originalTeacherShort": "T.Nhân",
-      "scheduleSlot": "C2,3 -> S6; C4",
+      "scheduleSlot": "C2,3",
       "teacherAvailableSlot": "S2,3,4; C2,3 → S2,7; C7",
       "segments": [
         {
-          "startWeek": 10,
-          "endWeek": 14,
-          "weeks": 5,
+          "startWeek": 1,
+          "endWeek": 9,
+          "weeks": 9,
           "hoursPerWeek": 8,
-          "label": "5T x 8G = 40G",
+          "label": "9T x 8G = 72G",
           "slot": "C2,3"
-        },
-        {
-          "startWeek": 16,
-          "endWeek": 19,
-          "weeks": 4,
-          "hoursPerWeek": 8,
-          "label": "4T x 8G = 32G",
-          "slot": "S6; C4"
         }
       ],
       "absences": [],
@@ -2881,20 +2865,28 @@
       "theoryHours": 30,
       "practiceHours": 45,
       "roomType": "LT",
-      "room": "3.5",
+      "room": "4.4",
       "teacherId": "nguyen-thanh-loc",
       "realTeacherId": "nguyen-thanh-loc",
       "originalTeacherShort": "T.Lộc",
-      "scheduleSlot": "S2,3,4",
+      "scheduleSlot": "C2,3 -> C4,5",
       "teacherAvailableSlot": "S2,3,4",
       "segments": [
         {
-          "startWeek": 6,
-          "endWeek": 11,
-          "weeks": 6,
-          "hoursPerWeek": 12,
-          "label": "6T x 12G = 72G",
-          "slot": "S2,3,4"
+          "startWeek": 10,
+          "endWeek": 14,
+          "weeks": 5,
+          "hoursPerWeek": 8,
+          "label": "5T x 8G = 40G",
+          "slot": "C2,3"
+        },
+        {
+          "startWeek": 16,
+          "endWeek": 19,
+          "weeks": 4,
+          "hoursPerWeek": 8,
+          "label": "4T x 8G = 32G",
+          "slot": "C4,5"
         }
       ],
       "absences": [],
@@ -2920,7 +2912,7 @@
       "teacherId": "nguyen-gia-huy",
       "realTeacherId": "nguyen-thanh-loc",
       "originalTeacherShort": "T.Lộc",
-      "scheduleSlot": "S2,3,4 -> S3; C3,4",
+      "scheduleSlot": "S2,3,4 -> S7; C2,7",
       "teacherAvailableSlot": "SC2,3,7",
       "segments": [
         {
@@ -2937,7 +2929,7 @@
           "weeks": 4,
           "hoursPerWeek": 12,
           "label": "4T x 12G = 48G",
-          "slot": "S3; C3,4"
+          "slot": "S7; C2,7"
         }
       ],
       "absences": [],
@@ -3313,16 +3305,24 @@
       "teacherId": "nguyen-thanh-tuan",
       "realTeacherId": "nguyen-thanh-tuan",
       "originalTeacherShort": "T.Th.Tuấn",
-      "scheduleSlot": "C2,3,6,7",
+      "scheduleSlot": "S5,6,7 -> S5,6; C2,3",
       "teacherAvailableSlot": "C2,3,6,7",
       "segments": [
         {
+          "startWeek": 14,
+          "endWeek": 14,
+          "weeks": 1,
+          "hoursPerWeek": 12,
+          "label": "1T x 12G = 12G",
+          "slot": "S5,6,7"
+        },
+        {
           "startWeek": 16,
-          "endWeek": 18,
-          "weeks": 3,
+          "endWeek": 17,
+          "weeks": 2,
           "hoursPerWeek": 16,
-          "label": "3T x 16G = 48G",
-          "slot": "C2,3,6,7"
+          "label": "2T x 16G = 32G",
+          "slot": "S5,6; C2,3"
         }
       ],
       "absences": [],
@@ -3348,16 +3348,16 @@
       "teacherId": "nguyen-thanh-tuan",
       "realTeacherId": "nguyen-thanh-tuan",
       "originalTeacherShort": "T.Th.Tuấn",
-      "scheduleSlot": "S5,6,7; C3,6,7",
+      "scheduleSlot": "S5,6; C2,3",
       "teacherAvailableSlot": "S5,6,7; C3,6,7",
       "segments": [
         {
-          "startWeek": 19,
+          "startWeek": 18,
           "endWeek": 20,
-          "weeks": 2,
-          "hoursPerWeek": 24,
-          "label": "2T x 24G = 48G",
-          "slot": "S5,6,7; C3,6,7"
+          "weeks": 3,
+          "hoursPerWeek": 16,
+          "label": "3T x 16G = 48G",
+          "slot": "S5,6; C2,3"
         }
       ],
       "absences": [],
